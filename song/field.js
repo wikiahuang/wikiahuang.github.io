@@ -74,5 +74,27 @@
   new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)stop()}).observe($('.physical'));
   $('#finding').textContent=clips[0][1];
   show(7);
-  if(!reduce.matches&&!document.hidden&&$('.physical').getBoundingClientRect().top<innerHeight)start();
+  const reel = $('#reel'), motion = $('#motion');
+  let autoplay = !reduce.matches;
+  function updateMotion(){
+    motion.textContent=reel.paused?'▶':'Ⅱ';
+    motion.setAttribute('aria-label',reel.paused?'Play film':'Pause film');
+  }
+  reel.onplay=reel.onpause=updateMotion;
+  function playFilm(){reel.play().catch(updateMotion)}
+  motion.onclick=()=>{
+    autoplay=reel.paused;
+    if(autoplay)playFilm();else reel.pause();
+  };
+  new IntersectionObserver(([e])=>{
+    if(e.intersectionRatio<.35) reel.pause();
+    else if(autoplay) playFilm();
+  },{threshold:.35}).observe(reel);
+  const compareObserver=new IntersectionObserver(([e])=>{
+    if(e.intersectionRatio>.55 && !reduce.matches){
+      compareObserver.disconnect();
+      if(!running && !master.currentTime)start();
+    }
+  },{threshold:.55});
+  compareObserver.observe($('.physical'));
 }
