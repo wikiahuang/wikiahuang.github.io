@@ -112,3 +112,27 @@ select,.arrows button,#domain button{font-size:13px;padding:6px 8px}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
 .authors a{white-space:nowrap}
 @media(max-width:490px){#examples{gap:0;justify-content:space-between}#examples button{font-size:clamp(10px,3.05vw,13px)}.authors{max-width:320px}}
+.fieldHead,#situations,.physical{display:flex;align-items:center}
+.fieldHead{justify-content:space-between;gap:12px;margin:4px 0 14px}
+.fieldHead strong{font-size:17px;font-weight:650}
+.fieldHead strong span{font-size:14px;font-weight:400;color:var(--muted);border-left:1px solid #b7c6d3;margin-left:10px;padding-left:12px}
+#situations{gap:23px}
+#situations button{font-size:14px;color:var(--muted);border-bottom:2px solid transparent;padding:5px 0}
+#situations button[aria-pressed=true]{color:var(--blue);border-color:var(--blue);font-weight:600}
+.physical{gap:12px}
+.physical figure{position:relative;flex:1;min-width:0}
+.physical video{aspect-ratio:960/536}
+.physical figcaption{position:absolute;left:0;bottom:0;right:0;padding:32px 14px 10px;color:white;background:linear-gradient(transparent,#07121de0);font-weight:550;font-size:15px;pointer-events:none}
+.physical figure.finished figcaption:after{content:'End';font-size:12px;font-weight:400}
+#fieldTime{min-width:92px;text-align:right}
+#finding{font:normal 22px/1.4 var(--serif);margin:17px 0 7px}
+.demo .lead{margin-bottom:22px}
+@media(max-width:900px){.fieldHead{flex-direction:column;gap:8px}.physical{gap:8px}.physical figcaption{font-size:13px}.physical figure.finished figcaption:after{content:none}}
+@media(max-width:600px){
+.physical{display:grid;grid-template-columns:1fr;gap:5px}
+.physical video{max-height:32svh;object-fit:contain;background:#111}
+.physical figcaption{padding:18px 10px 6px}
+.fieldHead{gap:3px;margin-bottom:9px}.fieldHead strong{font-size:15px}.fieldHead strong span{font-size:13px}
+#situations{justify-content:space-between;width:100%;gap:4px}#situations button{font-size:13px}
+#finding{font-size:19px}.intro{padding-top:17px;padding-bottom:10px}
+}

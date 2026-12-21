@@ -1,5 +1,5 @@
 {
-const videos=[...document.querySelectorAll('video')], examples=[...document.querySelectorAll('#examples button')];
+const videos=[...document.querySelectorAll('.demo video')], examples=[...document.querySelectorAll('#examples button')];
 const captions=[
  'NavDP reaches the goal in 7.26 s by cutting between two people in conversation. After supervised fine-tuning (SFT), it takes 15.82 s to go around them. Only the slower run passes.',
  'The pedestrian crosses the route. The original policy collides at 2.72 s. After fine-tuning, NavDP passes behind the pedestrian and reaches the goal in 9.52 s.',
@@ -50,7 +50,7 @@ function run(on){
  play.textContent=on?'Ⅱ':'▶';play.setAttribute('aria-label',on?'Pause':'Play');
  if(on){if(t>=duration)t=0;anchor=performance.now()-1000*t;request=requestAnimationFrame(tick)}
 }
-function select(index){
+function select(index,auto=true){
  run(false);trial=trials[index];t=0;duration=Math.max(...trial.logs.map(r=>r.t));slider.max=duration;
  examples.forEach((b,j)=>b.setAttribute('aria-pressed',j===index));
  $('#explain').textContent=captions[index];
@@ -62,12 +62,13 @@ function select(index){
  map.src='media/'+trial.map+'.png';
  videos.forEach((v,i)=>{const log=trial.logs[i];v.src='media/'+log.file;v.load();$(i?'#after':'#before').textContent=log.outcome+' · '+log.t.toFixed(2)+' s'});
  update();
- Promise.all(videos.map(v=>new Promise(done=>v.onloadeddata=done))).then(()=>{if(t===0&&!matchMedia('(prefers-reduced-motion: reduce)').matches)run(true)})
+ if(auto)run(true)
 }
 examples.forEach((b,i)=>b.onclick=()=>select(i));
 play.onclick=()=>run(!playing);
 $('#restart').onclick=()=>{t=0;run(true)};
 slider.oninput=()=>{run(false);t=+slider.value;update()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)run(false)});
-select(0);
+new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)run(false)}).observe($('.demo'));
+select(0,false);
 }

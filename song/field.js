@@ -1,0 +1,78 @@
+{
+  const clips = [
+    ['conversation', 'The original policy walks between two people talking. After fine-tuning on SONG, the Go2 goes around the pair.', 8],
+    ['crossing', 'The pedestrian stops to let the original policy pass. After fine-tuning, the Go2 pauses and lets the pedestrian cross first.', 4],
+    ['passage', 'At the narrow doorway, the pedestrian steps back for the original policy. The fine-tuned Go2 waits outside until the pedestrian has passed.', 2],
+    ['queue', 'A person steps aside as the original policy cuts through the queue. The fine-tuned Go2 walks around the back of the line.', 9]
+  ];
+  const videos = [...document.querySelectorAll('.physical video')];
+  const master = videos[1], first = videos[0];
+  const buttons = [...document.querySelectorAll('#situations button')];
+  const control = $('#fieldPlay'), range = $('#fieldRange');
+  let running = false, version = 0, frame;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  function display() {
+    const t = master.currentTime, end = master.duration;
+    if (!Number.isFinite(end)) return;
+    range.max = end;
+    range.value = t;
+    $('#fieldTime').textContent = t.toFixed(1)+' / '+end.toFixed(1)+' s';
+    for (const v of videos) v.parentElement.classList.toggle('finished', v.ended);
+  }
+  function sync() {
+    if (!running) return;
+    if (master.currentTime < first.duration && Math.abs(first.currentTime-master.currentTime)>.12 && !first.seeking) {
+      first.currentTime = master.currentTime;
+    }
+    display();
+    frame=requestAnimationFrame(sync);
+  }
+  function seek(t) {
+    for(const v of videos) if(Number.isFinite(v.duration)) v.currentTime=Math.min(t,v.duration);
+    display();
+  }
+  function stop() {
+    version++;
+    running=false;
+    cancelAnimationFrame(frame);
+    videos.forEach(v=>v.pause());
+    control.textContent='▶';
+    control.setAttribute('aria-label','Play physical trials');
+    display();
+  }
+  function start() {
+    if (running) return;
+    if (master.ended || master.currentTime>=master.duration-.03) seek(0);
+    const key=++version;
+    running=true;
+    control.textContent='Ⅱ';
+    control.setAttribute('aria-label','Pause physical trials');
+    Promise.all(videos.map(v=>master.currentTime>=v.duration ? null : v.play())).catch(()=>{if(key===version)stop()});
+    sync();
+  }
+  function choose(i) {
+    stop();
+    const [name,text,id]=clips[i];
+    buttons.forEach((b,n)=>b.setAttribute('aria-pressed',i===n));
+    $('#finding').textContent=text;
+    show(id-1);
+    range.value=0;
+    videos.forEach((v,k)=>{
+      v.poster='media/'+name+k+'.jpg';
+      v.src='media/'+name+k+'.mp4';
+      v.load();
+    });
+    start();
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>choose(i));
+  master.onloadedmetadata=display;
+  master.onended=stop;
+  control.onclick=()=>running?stop():start();
+  range.oninput=()=>{const t=+range.value;stop();seek(t)};
+  $('#fieldReplay').onclick=()=>{stop();seek(0);start()};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+  new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)stop()}).observe($('.physical'));
+  $('#finding').textContent=clips[0][1];
+  show(7);
+  if(!reduce.matches&&!document.hidden&&$('.physical').getBoundingClientRect().top<innerHeight)start();
+}

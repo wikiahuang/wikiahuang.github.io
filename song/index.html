@@ -4,13 +4,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SONG — A Scenario-Driven Benchmark for Visual Social Navigation</title>
 <meta name="description" content="Can robots navigate around people without interrupting them? Explore four navigation tasks, five visual policies and physical trials on a Unitree Go2.">
-<link rel="canonical" href="https://wikiahuang.github.io/song/"><meta property="og:image" content="https://wikiahuang.github.io/song/media/pipeline.jpg"><meta property="og:title" content="SONG · Visual Social Navigation"><meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="site.css">
-<script defer src="data.js"></script><script defer src="app.js"></script><script defer src="trials.js"></script><script defer src="viewer.js"></script>
+<link rel="canonical" href="https://wikiahuang.github.io/song/"><meta property="og:image" content="https://wikiahuang.github.io/song/media/conversation1.jpg"><meta property="og:title" content="SONG · Visual Social Navigation"><meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="site.css?v=field1">
+<script defer src="data.js"></script><script defer src="app.js"></script><script defer src="trials.js"></script><script defer src="viewer.js?v=field1"></script><script defer src="field.js"></script>
 </head>
 <body id="top">
 <header><div class="wrap"><a class="brand" href="#top">SONG</a>
-<nav aria-label="Page sections"><a href="#top">Overview</a><a href="#tasks">Benchmark</a><a href="#method">Method</a><a href="#results">Results</a><a href="#real">Robot trials</a></nav>
+<nav aria-label="Page sections"><a href="#top">Robot videos</a><a href="#method">Method</a><a href="#tasks">Benchmark</a><a href="#replays">Replays</a><a href="#results">Results</a><a href="#real">Trials</a></nav>
 <a class="paper" href="https://arxiv.org/abs/2607.25219">arXiv ↗</a><button id="menu" aria-label="Navigation menu" aria-expanded="false">☰</button></div></header>
 <main>
 <div class="intro wrap">
@@ -18,7 +18,37 @@
 <p class="authors"><a href="/">Weiqi Huang</a><sup>*</sup>, Dianyi Yang<sup>*</sup>, <a href="https://gauleejx.github.io/">Jiaxin Li</a>, Hao Xu, <a href="https://silvester.wang/">Zan Wang</a>, <a href="https://liangwei-bit.github.io/web/">Wei Liang</a><sup>†</sup></p>
 <small>* Equal contribution &nbsp; · &nbsp; † Corresponding author</small>
 </div>
-<div class="wrap demo">
+<div class="wrap field">
+<div class="fieldHead"><strong>Real robot trials <span>NavDP on Unitree Go2</span></strong>
+<div id="situations" aria-label="Select a physical trial"><button aria-pressed="true">Conversation</button><button>Crossing</button><button>Bottleneck</button><button>Queue</button></div></div>
+<div class="physical">
+<figure><video muted playsinline preload="auto" poster="media/conversation0.jpg" src="media/conversation0.mp4" aria-label="Go2 before fine-tuning"></video><figcaption>Before fine-tuning</figcaption></figure>
+<figure><video muted playsinline preload="auto" poster="media/conversation1.jpg" src="media/conversation1.mp4" aria-label="Go2 after fine-tuning"></video><figcaption>After fine-tuning on SONG</figcaption></figure>
+</div>
+<div class="controls"><button id="fieldPlay" aria-label="Play physical trials">▶</button><input id="fieldRange" type="range" aria-label="Scrub physical trials" step="0.01" min="0" value="0" max="13.13"><output id="fieldTime">0.0 / 13.1 s</output><button id="fieldReplay" aria-label="Restart physical trials">↺</button></div>
+<p id="finding" aria-live="polite">Before fine-tuning, the robot walks between two people talking. After fine-tuning, it passes around the outside of the pair.</p>
+<p class="note">Side-by-side recordings of separate trials. Each view holds its last frame when the clip ends. <a href="#real">See all nine trial results ↓</a></p>
+</div>
+<section class="wrap" id="method">
+<h2>How does the robot learn to give way?</h2>
+<p class="lead">The examples above use the same navigation model before and after training on SONG. We build crowded indoor scenes, plan how people move through them, and record what an expert robot would see and do along the way.</p>
+<a href="media/pipeline.jpg" target="_blank"><img class="pipeline" src="media/pipeline.jpg" alt="SONG pipeline from 200 Gaussian scenes and 247 avatars through activity generation to demonstrations and evaluation"></a>
+<div class="method"><div class="steps">
+<div><h3>Build a reusable cast</h3><p>We represent 200 indoor scenes and 247 human avatars with 3D Gaussian splatting. LHM++ reconstructs animatable avatars from images. We refine 73 Kimodo motion clips across 20 actions and reuse them across avatars.</p></div>
+<div><h3>Plan activities in context</h3><p>A vision-language model reads a semantic map and proposes activities, such as browsing an aisle and joining a checkout queue. Path planning and local collision avoidance coordinate the pedestrians.</p></div>
+<div><h3>Train and evaluate from onboard views</h3><p>An expert uses the map and pedestrian states to plan demonstrations. The policies learn from 8,731 social and 8,725 pedestrian-free trajectories. In closed-loop tests, each action changes what the camera sees next.</p></div>
+</div></div>
+</section>
+<section class="wrap" id="tasks">
+<h2>The SONG benchmark</h2>
+<p class="lead">A robot can reach its goal without touching anyone and still cut through a conversation. SONG evaluates these decisions across 1,029 episodes in 40 held-out indoor scenes. Three tasks isolate individual interactions. A fourth combines them along longer routes.</p>
+<div class="cards" id="cards"></div>
+<p class="note">Select a scenario to inspect its routes and success criteria. All tasks require collision-free arrival within 1 m of the goal in 60 seconds.</p>
+</section>
+<section class="wrap demo" id="replays">
+<h2>What the robot sees in a reconstructed scene</h2>
+<p class="lead">These separate simulation runs pair the onboard camera views with the paths taken by both policies. Scrub the timeline to see where their decisions diverge.</p>
+
 <div id="examples" aria-label="Select NavDP replay"><button>Conversation</button><button>Crossing</button><button>Bottleneck</button><button>Queue</button><button>Failure</button></div>
 <div class="viewer">
 <figure><figcaption><b>Before SFT</b><span id="before"></span></figcaption><video muted playsinline preload="auto" aria-label="Original NavDP camera view"></video></figure>
@@ -27,21 +57,6 @@
 </div>
 <div class="controls"><button id="play" aria-label="Pause">Ⅱ</button><input id="timeline" type="range" aria-label="Playback position" step="0.01" min="0" value="0"><output id="time"></output><button id="restart" aria-label="Restart replay">↺</button></div>
 <p id="explain"></p><p class="note">NavDP in a scanned scene at 10 Hz. Video stops when each run ends. Solid lines show progress along the recorded paths. Black dots mark pedestrians.</p>
-</div>
-<section class="wrap" id="tasks">
-<h2>The SONG benchmark</h2>
-<p class="lead">A robot can reach its goal without touching anyone and still cut through a conversation. SONG evaluates these decisions across 1,029 episodes in 40 held-out indoor scenes. Three tasks isolate individual interactions. A fourth combines them along longer routes.</p>
-<div class="cards" id="cards"></div>
-<p class="note">Select a scenario to inspect its routes and success criteria. All tasks require collision-free arrival within 1 m of the goal in 60 seconds.</p>
-</section>
-<section class="wrap" id="method">
-<h2>How we construct the scenarios</h2>
-<a href="media/pipeline.jpg" target="_blank"><img class="pipeline" src="media/pipeline.jpg" alt="SONG pipeline from 200 Gaussian scenes and 247 avatars through activity generation to demonstrations and evaluation"></a>
-<div class="method"><div class="steps">
-<div><h3>Build a reusable cast</h3><p>We represent 200 indoor scenes and 247 human avatars with 3D Gaussian splatting. LHM++ reconstructs animatable avatars from images. We refine 73 Kimodo motion clips across 20 actions and reuse them across avatars.</p></div>
-<div><h3>Plan activities in context</h3><p>A vision-language model reads a semantic map and proposes activities, such as browsing an aisle and joining a checkout queue. Path planning and local collision avoidance coordinate the pedestrians.</p></div>
-<div><h3>Train and evaluate from onboard views</h3><p>An expert uses the map and pedestrian states to plan demonstrations. The policies learn from 8,731 social and 8,725 pedestrian-free trajectories. In closed-loop tests, each action changes what the camera sees next.</p></div>
-</div></div>
 </section>
 <section class="wrap" id="results">
 <h2>Navigation success before and after fine-tuning</h2>
@@ -51,9 +66,9 @@
 <select aria-label="Select evaluation task" id="metric"><option>All tasks</option><option>Encounter</option><option>Bottleneck</option><option>Group navigation</option><option>Composite</option></select></div>
 <div class="legend"><span>Success rate ↑</span><i>Before SFT</i><i>After SFT</i></div>
 <div id="bars" aria-live="polite"></div><div class="tools"><span id="sample"></span><a href="success-rates.csv" download>Download CSV ↓</a></div></div>
-<details><summary>Evaluation protocol</summary><p>Each simulation checkpoint runs on the same 1,029 episodes across 40 held-out scenes and three seeds. Scanned sites use 62 episodes and one seed. Overall success weights each episode equally. Four of the five policies improve overall at scanned sites.</p><p>The replays above illustrate behavior at 10 Hz. For the quantitative comparisons, replanning frequencies in simulation time are 5 Hz for NavDP, 10 Hz for SocialNav, 15 Hz for FlowNav, 1.7 Hz for CityWalker and 4 Hz for NoMaD. We interpolate poses and check collisions at 50 Hz, with speeds capped at 0.7 m/s and 0.6 rad/s.</p></details>
+<details><summary>Evaluation protocol</summary><p>Each simulation checkpoint runs on the same 1,029 episodes across 40 held-out scenes and three seeds. Scanned sites use 62 episodes and one seed. Overall success weights each episode equally. Four of the five policies improve overall at scanned sites.</p><p>The reconstructed-scene replays above illustrate behavior at 10 Hz. For the quantitative comparisons, replanning frequencies in simulation time are 5 Hz for NavDP, 10 Hz for SocialNav, 15 Hz for FlowNav, 1.7 Hz for CityWalker and 4 Hz for NoMaD. We interpolate poses and check collisions at 50 Hz, with speeds capped at 0.7 m/s and 0.6 rad/s.</p></details>
 </section>
-<section class="wrap" id="real"><h2>Matched trials on a Unitree Go2</h2>
+<section class="wrap" id="real"><h2>How often did the robot succeed?</h2>
 <p class="lead">We tested NavDP in nine matched situations across three sites, with five trials per situation and checkpoint. Success rose in both settings, with a larger gain in the reconstructions.</p>
 <div class="metrics"><div>Scanned sites <strong>15.6% <em>→</em> 93.3%</strong></div><div>Physical Go2 <strong>11.1% <em>→</em> 75.6%</strong></div></div>
 <div class="tools"><select id="case" aria-label="Select matched trial"></select><div class="arrows"><button aria-label="Previous trial">←</button><button aria-label="Next trial">→</button></div></div>
