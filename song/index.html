@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SONG — A Scenario-Driven Benchmark for Visual Social Navigation</title>
+<meta name="description" content="Can robots navigate around people without interrupting them? Explore four navigation tasks, five visual policies and physical trials on a Unitree Go2.">
+<link rel="canonical" href="https://wikiahuang.github.io/song/"><meta property="og:image" content="https://wikiahuang.github.io/song/media/hero.webp"><meta property="og:title" content="SONG · Visual Social Navigation"><meta name="theme-color" content="#060b12">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css">
+<script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap"><a class="brand" href="#top"><img src="mark.svg" alt="">SONG</a>
+<nav aria-label="On this page"><a href="#top">Overview</a><a href="#tasks">Scenarios</a><a href="#method">Method</a><a href="#results">Results</a><a href="#real">Real world</a></nav>
+<a class="paper" href="https://arxiv.org/abs/2607.25219" target="_blank" rel="noopener">arXiv <span>↗</span></a><button id="menu" aria-label="Navigation menu" aria-expanded="false">☰</button></div></header>
+<main>
+<div class="hero">
+<img class="art" src="media/hero.webp" fetchpriority="high" alt="Concept illustration of a quadruped following an orange route around pedestrians in a point-cloud corridor">
+<div class="wrap">
+<div class="eyebrow">Visual social navigation</div>
+<h1>SONG</h1>
+<p class="title">A Scenario-Driven Benchmark<br>for Visual Social Navigation</p>
+<p class="authors"><a href="/">Weiqi Huang</a><sup>*</sup>, Dianyi Yang<sup>*</sup>, <a href="https://gauleejx.github.io/">Jiaxin Li</a>, Hao Xu,<br> <a href="https://silvester.wang/">Zan Wang</a>, <a href="https://liangwei-bit.github.io/web/">Wei Liang</a><sup>†</sup></p>
+<div class="actions"><a href="#tasks" class="primary">Explore scenarios <span>↓</span></a><a href="#results"><svg viewBox="0 0 20 20"><path d="M3 17V9m7 8V3m7 14v-6"/></svg>View results</a></div>
+</div></div>
+<div class="stats wrap">
+<div><svg viewBox="0 0 36 36"><path d="M18 2 33 10v16l-15 8L3 26V10Zm0 32V18L3 10m15 8 15-8M11 6l15 8v8"/></svg><div><b>200</b>Indoor scenes</div></div>
+<div><svg viewBox="0 0 36 36"><circle cx="15" cy="11" r="6"/><path d="M3 31v-3a12 9 0 0 1 24 0v3M25 6a6 6 0 0 1 0 11m4 4q5 2 5 9"/></svg><div><b>247</b>Human avatars</div></div>
+<div><svg viewBox="0 0 36 36"><path d="m18 2 16 8-16 8L2 10ZM2 18l16 8 16-8M2 26l16 8 16-8"/></svg><div><b>8,731</b>Social demonstrations</div></div>
+<div><svg viewBox="0 0 36 36"><circle cx="7" cy="28" r="4"/><circle cx="29" cy="8" r="4"/><path d="M11 28h14a5 5 0 0 0 0-10H11a5 5 0 0 1 0-10h14"/></svg><div><b>1,029</b>Test episodes</div></div>
+</div>
+<section class="wrap" id="tasks"><div class="eyebrow">01 &nbsp; / &nbsp; Scenarios</div>
+<h2>How should a robot share space?</h2>
+<p class="lead">A robot can reach its goal without touching anyone and still cut through a conversation. SONG tests how robots respond to people in three isolated interactions and on routes that combine them.</p>
+<div class="cards" id="cards"></div>
+<p class="note">Select a scenario to inspect its routes and success criteria. All tasks require collision-free arrival within 1 m of the goal in 60 seconds.</p>
+</section>
+<section class="wrap" id="method"><div class="eyebrow">02 &nbsp; / &nbsp; Method</div>
+<h2>From scenes to social interactions</h2>
+<div class="method"><div><img loading="lazy" src="media/market.webp" alt="Overhead Gaussian rendering of shoppers browsing aisles and queuing at a supermarket checkout"><p class="note">A supermarket in SONG &nbsp; / &nbsp; Overhead render</p></div>
+<div class="steps">
+<div><h3>Build a reusable cast</h3><p>We represent scenes and people with 3D Gaussian splatting. LHM++ reconstructs animatable avatars from images. We refine 73 Kimodo motion clips across 20 actions and reuse them across avatars.</p></div>
+<div><h3>Plan activities in context</h3><p>A vision-language model reads a semantic map and proposes activities, such as browsing an aisle and joining a checkout queue. Path planning and local collision avoidance coordinate the pedestrians.</p></div>
+<div><h3>Train and evaluate from onboard views</h3><p>An expert uses the map and pedestrian states to plan demonstrations. The policies learn from 8,731 social and 8,725 pedestrian-free trajectories. In closed-loop tests, each action changes what the camera sees next.</p></div>
+</div></div>
+</section>
+<section class="wrap" id="results"><div class="eyebrow">03 &nbsp; / &nbsp; Results</div>
+<h2>Does fine-tuning help?</h2>
+<p class="lead">All five policies improve overall in simulation after five epochs of supervised fine-tuning (SFT). Composite routes remain difficult. Even the strongest fine-tuned policy succeeds on only 12.5% of them.</p>
+<div class="chart">
+<div class="tools"><div id="domain"><button aria-pressed="true">Simulation</button><button aria-pressed="false">Scanned sites</button></div>
+<select aria-label="Select evaluation task" id="metric"><option>All tasks</option><option>Encounter</option><option>Bottleneck</option><option>Group navigation</option><option>Composite</option></select></div>
+<div class="legend"><span>Success rate ↑</span><i>Before SFT</i><i>After SFT</i></div>
+<div id="bars" aria-live="polite"></div><div class="tools"><span id="sample"></span><a href="success-rates.csv" download>Download CSV ↓</a></div></div>
+<details><summary>Evaluation protocol</summary><p>Each simulation checkpoint runs on the same 1,029 episodes across 40 held-out scenes and three seeds. Scanned sites use 62 episodes and one seed. Overall success weights each episode equally. Four of the five policies improve overall at scanned sites.</p><p>Replanning frequencies in simulation time are 5 Hz for NavDP, 10 Hz for SocialNav, 15 Hz for FlowNav, 1.7 Hz for CityWalker and 4 Hz for NoMaD. We interpolate poses and check collisions at 50 Hz, with speeds capped at 0.7 m/s and 0.6 rad/s.</p></details>
+</section>
+<section class="wrap" id="real"><div class="eyebrow">04 &nbsp; / &nbsp; Real world</div><h2>From a scan to the real site</h2>
+<p class="lead">We tested NavDP in nine matched situations across three sites, with five trials per situation and checkpoint. Success rose in both settings, with a larger gain in the reconstructions.</p>
+<div class="metrics"><div>Scanned sites <strong>15.6% <em>→</em> 93.3%</strong></div><div>Physical Go2 <strong>11.1% <em>→</em> 75.6%</strong></div></div>
+<div class="tools"><select id="case" aria-label="Select matched trial"></select><div class="arrows"><button aria-label="Previous trial">←</button><button aria-label="Next trial">→</button></div></div>
+<div id="pairs" aria-live="polite"></div>
+<p class="note">Numbers show successes out of five trials. Images are independently selected examples. Scan images use 10 Hz replays, while the reported scan scores use 5 Hz. Only NavDP was tested on hardware.</p>
+</section>
+</main>
+<footer><div class="wrap"><div><b>SONG</b> &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2607.25219">Original preprint ↗</a></div><small>* Equal contribution &nbsp; † Corresponding author<br>Cover illustration generated with AI. Figures and results from the revised study.</small><a href="#top">Back to top ↑</a></div></footer>
+<dialog aria-labelledby="scenario-title"><button autofocus aria-label="Close" id="close">×</button><div id="info"></div></dialog>
+</body></html>
