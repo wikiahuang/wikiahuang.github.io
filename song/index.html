@@ -5,8 +5,8 @@
 <title>SONG — A Scenario-Driven Benchmark for Visual Social Navigation</title>
 <meta name="description" content="Can robots navigate around people without interrupting them? Explore four navigation tasks, five visual policies and physical trials on a Unitree Go2.">
 <link rel="canonical" href="https://wikiahuang.github.io/song/"><meta property="og:image" content="https://wikiahuang.github.io/song/media/cover-hd.jpg?v=3"><meta property="og:title" content="SONG · Visual Social Navigation"><meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="site.css?v=nine12">
-<script defer src="data.js"></script><script defer src="app.js?v=sim11"></script><script defer src="trials.js?v=sim11"></script><script defer src="viewer.js?v=sim11"></script><script defer src="field.js?v=nine12"></script>
+<link rel="stylesheet" href="site.css?v=steps13">
+<script defer src="data.js"></script><script defer src="app.js?v=sim11"></script><script defer src="trials.js?v=sim11"></script><script defer src="viewer.js?v=sim11"></script><script defer src="field.js?v=steps13"></script>
 </head>
 <body id="top">
 <main>
@@ -43,6 +43,7 @@
 </div>
 <div class="controls"><button id="fieldPlay" aria-label="Play physical trials">▶</button><input id="fieldRange" type="range" aria-label="Scrub physical trials" step="0.01" min="0" value="0" max="13.13"><output id="fieldTime">0.0 / 13.1 s</output><button id="fieldReplay" aria-label="Restart physical trials">↺</button></div>
 <div class="enlarge"><a id="enlarge0" href="media/takes/15.mp4?v=queue10" target="_blank" rel="noopener">Before · Full size ↗</a><a id="enlarge1" href="media/takes/19.mp4?v=queue10" target="_blank" rel="noopener">After · Full size ↗</a></div>
+<p class="note" id="activeGuide" hidden>The dots show the first five waypoints on a 0–40 cm scale. Teal marks the segment used for the speed command. Offsets are distances from the plan origin. Measured speed uses the last 0.4 s of robot poses. The active plan can lag the camera prediction while inference runs.</p>
 <p id="finding" aria-live="polite"></p>
 <p class="plan-key"><b>Gold</b> shows NavDP’s selected path. <strong>Blue</strong> shows the 16 candidates. Each path has 24 waypoints at 0.1 s intervals.</p>
 <p class="note">Each pair plays at real speed and advances when both trials finish. Autoplay stops after the last pair in each category. The camera view and plot share timestamps. External footage is aligned approximately using robot motion. The gold camera overlay is illustrative. Use the plot for distances.</p>

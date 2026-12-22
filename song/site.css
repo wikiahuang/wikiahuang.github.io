@@ -249,3 +249,6 @@ h2:after{content:'';display:block;width:76px;height:3px;background:var(--blue);m
  #replays .viewer figcaption{min-height:50px;font-size:11px}
  #replays .viewer figcaption b{font-size:13px}
 }
+
+.physical.telemetry video{aspect-ratio:4/5}
+#activeGuide{margin:12px auto;line-height:1.5}

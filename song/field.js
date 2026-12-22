@@ -98,6 +98,9 @@
     stop();
     const [location,before,after,caption='']=slides[page];
     const ids=[before,after];
+    const gate=before===10 || before===51;
+    panel.classList.toggle('telemetry',gate);
+    $('#activeGuide').hidden=!gate;
     $('#slideName').textContent=location;
     $('#slideIndex').textContent=(page+1)+' / '+slides.length;
     $('#finding').textContent=caption;
@@ -105,7 +108,7 @@
     $('#fieldTime').textContent='0.0 s';
     videos.forEach((v,k)=>{
       const n=ids[k];
-      const path='media/'+(featured[n] ? 'plan-'+featured[n] : 'takes/'+String(n).padStart(2,'0'));
+      const path='media/'+(featured[n] ? 'plan-'+featured[n] : 'takes/'+String(n).padStart(2,'0'))+(gate?'-steps':'');
       v.parentElement.classList.remove('finished');
       v.poster=path+'.jpg?v=queue10';
       const url=path+'.mp4?v=queue10';
