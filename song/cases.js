@@ -1,11 +1,11 @@
 const failureCases=[
   {
-    "id": "social_phone_841861_06",
-    "scene": "841861",
+    "id": "social_phone_839882_12",
+    "scene": "839882",
     "category": "Crowd Navigation",
     "outcome": "Pedestrian collision",
-    "start": 3.26,
-    "end": 16.86
+    "start": 9.46,
+    "end": 23.06
   },
   {
     "id": "social_phone_840178_11",
@@ -249,7 +249,7 @@ function mountGallery(id, items, folder){
   function warmNext(){
     if(navigator.connection?.saveData)return;
     const next=groups[group][index+1]||groups[(group+1)%groups.length][0];
-    const tag=next.category==='Crowd Navigation'?(expert?'?v=activity19':'?v=crowd20'):'';
+    const tag=next.category==='Crowd Navigation'?(expert?'?v=activity19':'?v=crowd21'):'';
     nextPoster.src='media/'+folder+'/'+next.id+'.jpg'+tag;
   }
   function run(){
@@ -285,7 +285,7 @@ function mountGallery(id, items, folder){
   function show(g,i,dir){
     pause();animate(dir);group=g;index=i;paused=false;
     const c=groups[g][i],file='media/'+folder+'/'+c.id;
-    const version=c.category==='Crowd Navigation'?(expert?'?v=activity19':'?v=crowd20'):'';
+    const version=c.category==='Crowd Navigation'?(expert?'?v=activity19':'?v=crowd21'):'';
     tabs.forEach((t,n)=>t.setAttribute('aria-pressed',n===group));
     let detail='';
     if(expert){
