@@ -9,13 +9,12 @@
   let [first,master] = videos;
   const sites = [
     [[8,'Site C · Two people',[30,27],[29,28]], [3,'Site A · Two people',[15,16],[19,17,18,20]], [6,'Site B · Three people',[38,37],[39,40,41]]],
-    [[7,'Site C · Crossing',[21,22],[23,24,25,26]], [4,'Site B · Crossing',[42,43,44],[45,46,47]]],
+    [[7,'Site C · Crossing',[21],[23,24,25,26,22]], [4,'Site B · Crossing',[42,43,44],[45,46,47]]],
     [[2,'Site A · Bottleneck',[10,11,12],[14,13]], [5,'Site B · Bottleneck',[51,50],[48,49]]],
     [[9,'Site C · Queue',[32,31,33],[35,34,36]]],
     [[1,'Site A · Head-on',[2,0,1],[7,3,4,5,6,8,9]]]
   ];
   const featured = {30:'conversation0',29:'conversation1',21:'crossing0',23:'crossing1',10:'passage0',14:'passage1',32:'queue0',35:'queue1'};
-  const onboard = id => id in featured || [2,7,15,19,38,39,51,48].includes(id);
   const site=$('#fieldSite'), takes=[$('#take0'),$('#take1')];
   let task=0;
   const buttons = [...document.querySelectorAll('#situations button')];
@@ -75,17 +74,17 @@
     const [id,location]=sites[task][site.selectedIndex];
     const ids=takes.map(s=>Number(s.value));
     const primary=task<clips.length && !site.selectedIndex && takes.every(s=>!s.selectedIndex);
-    $('#finding').textContent=primary ? clips[task][1] : location+' · '+(ids.every(onboard) ? 'Both recordings include onboard predictions.' : 'Camera-only recordings show the external view.');
+    $('#finding').textContent=primary ? clips[task][1] : location+' · Separate runs at real speed.';
+    if(task===4) $('#finding').textContent='Head-on encounter · The fine-tuned runs use the original recording labels. Early logs omit checkpoint names.';
     show(id-1);
     range.value=0;
     $('#fieldTime').textContent='0.0 s';
     videos.forEach((v,k)=>{
       const n=ids[k];
       const path='media/'+(featured[n] ? 'plan-'+featured[n] : 'takes/'+String(n).padStart(2,'0'));
-      v.parentElement.classList.toggle('external', !onboard(n));
       v.parentElement.classList.remove('finished');
-      v.poster=path+'.jpg?v=library4';
-      const url=path+'.mp4?v=library4';
+      v.poster=path+'.jpg?v=library5';
+      const url=path+'.mp4?v=library5';
       if(v.getAttribute('src')!==url){v.src=url;v.load()}
       else if(v.readyState) v.currentTime=0;
       $('#enlarge'+k).href=v.src;
@@ -96,7 +95,7 @@
     const group=sites[task][site.selectedIndex];
     takes.forEach((s,k)=>{
       const list=group[k+2];
-      s.replaceChildren(...list.map((id,i)=>new Option('Take '+(i+1)+' / '+list.length+' · '+(onboard(id)?'Onboard':'Camera only'),id)));
+      s.replaceChildren(...list.map((id,i)=>new Option('Take '+(i+1)+' / '+list.length+' · '+(k?'After':'Before'),id)));
     });
     loadPair(play);
   }
