@@ -2,57 +2,68 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SONG — A Scenario-Driven Benchmark for Visual Social Navigation</title>
+<title>SONG — A Scenario-Driven Benchmark For Visual Social Navigation</title>
 <meta name="description" content="Can robots navigate around people without interrupting them? Explore four navigation tasks, five visual policies and physical trials on a Unitree Go2.">
 <link rel="canonical" href="https://wikiahuang.github.io/song/"><meta property="og:image" content="https://wikiahuang.github.io/song/media/cover-hd.jpg?v=film22"><meta property="og:title" content="SONG · Visual Social Navigation"><meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="site.css?v=film22">
+<link rel="stylesheet" href="site.css?v=trials23">
 <link rel="stylesheet" href="library.css?v=20">
 <script defer src="library.js?v=mv21"></script>
-<script defer src="data.js"></script><script defer src="app.js?v=crowd20"></script><script defer src="trials.js?v=bench14"></script><script defer src="viewer.js?v=mv21"></script><script defer src="field.js?v=film22"></script>
-<script defer src="cases.js?v=mv22"></script>
+<script defer src="data.js"></script><script defer src="app.js?v=crowd20"></script><script defer src="trials.js?v=bench14"></script><script defer src="fullscreen.js?v=trials23"></script><script defer src="viewer.js?v=trials23"></script><script defer src="field.js?v=trials23"></script>
+<script defer src="cases.js?v=trials23"></script>
 </head>
 <body id="top">
 <main>
-<div class="film" role="button" tabindex="0" aria-label="Play film">
+<div class="film">
 <video id="reel" muted playsinline loop poster="media/cover-hd.jpg?v=film22" src="media/go2-1080p.mp4?v=film22" aria-label="Nine physical trials of NavDP fine-tuned on SONG"></video>
+<button id="filmToggle" type="button" aria-label="Play film" aria-controls="reel"></button>
+<p class="filmCaption"><strong>NavDP In The Real World</strong> Fine-tuned on social navigation data from SONG</p>
 <div class="filmTitle"><b>SONG</b></div>
+<div class="filmLinks" role="group" aria-label="Project resources">
+  <a href="https://arxiv.org/abs/2607.25219" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+  <span>Data<small>Coming soon</small></span>
+  <span>Code<small>Coming soon</small></span>
+</div>
 </div>
 <header><div class="wrap"><a class="brand" href="#top">SONG</a>
-<nav aria-label="Page sections"><a href="#project">Overview</a><a href="#compare">NavDP comparison</a><a href="#method">Benchmark</a><a href="#replays">Simulation</a><a href="#results">Results</a><a href="#failures">Failures</a></nav>
+<nav aria-label="Page sections"><a href="#project">Overview</a><a href="#compare">NavDP Comparison</a><a href="#method">Benchmark</a><a href="#replays">Simulation</a><a href="#results">Results</a><a href="#failures">Failures</a></nav>
 <a class="paper" href="https://arxiv.org/abs/2607.25219">arXiv ↗</a><button id="menu" aria-label="Navigation menu" aria-expanded="false">☰</button></div></header>
 <div class="intro wrap" id="project">
-<h1><span>SONG</span>: A Scenario&#8209;Driven Benchmark<br> for Visual Social Navigation</h1>
+<h1><span>SONG</span>: A Scenario&#8209;Driven Benchmark<br> For Visual Social Navigation</h1>
 <p class="authors"><a href="/">Weiqi Huang</a><sup>*</sup>, Dianyi Yang<sup>*</sup>, <a href="https://gauleejx.github.io/">Jiaxin Li</a>, Hao Xu, <a href="https://silvester.wang/">Zan Wang</a>, <a href="https://liangwei-bit.github.io/web/">Wei Liang</a><sup>†</sup></p>
 <small>* Equal contribution &nbsp; · &nbsp; † Corresponding author</small>
 </div>
-<div class="resources"><a href="https://arxiv.org/abs/2607.25219">Paper ↗</a><a href="#replays">Simulation replays</a><a href="success-rates.csv?v=crowd20" download>Results ↓</a></div>
+<div class="resources"><a href="https://arxiv.org/abs/2607.25219">Paper ↗</a><a href="#replays">Simulation Trials</a><a href="success-rates.csv?v=crowd20" download>Results ↓</a></div>
 <div class="wrap field" id="compare">
 <p class="field-intro">These real-world trials show how NavDP navigates around people before and after fine-tuning on demonstrations collected in SONG.</p>
 <div class="fieldHead">
 <div id="situations" aria-label="Select a physical trial"><button aria-pressed="true">Conversation</button><button>Encounter</button><button>Bottleneck</button><button>Queue</button></div></div>
 <div class="slideNav">
 <button id="fieldPrev" aria-label="Previous comparison">←</button>
-<div><strong id="slideName">Site A · Two people</strong><span id="slideIndex"></span></div>
+<div><strong id="slideName">Site A · Two People</strong><span id="slideIndex"></span></div>
 <button id="fieldNext" aria-label="Next comparison">→</button>
 </div>
 <div id="fieldWindow" role="region" aria-label="Real-world navigation comparisons" aria-roledescription="carousel">
 <div class="physical">
-<figure><video muted playsinline preload="auto" poster="media/takes/15.jpg?v=film22" src="media/takes/15.mp4?v=film22" aria-label="Go2 before fine-tuning"></video><figcaption>Before fine-tuning</figcaption></figure>
-<figure><video muted playsinline preload="auto" poster="media/takes/19.jpg?v=film22" src="media/takes/19.mp4?v=film22" aria-label="Go2 after fine-tuning"></video><figcaption>After fine-tuning on SONG</figcaption></figure>
+<figure>
+  <video muted playsinline preload="auto" poster="media/takes/15.jpg?v=film22" src="media/takes/15.mp4?v=film22" aria-label="Go2 before fine-tuning"></video>
+  <figcaption>Before Fine-Tuning</figcaption>
+</figure>
+<figure>
+  <video muted playsinline preload="auto" poster="media/takes/19.jpg?v=film22" src="media/takes/19.mp4?v=film22" aria-label="Go2 after fine-tuning"></video>
+  <figcaption>After Fine-Tuning On SONG</figcaption>
+</figure>
 </div>
 </div>
 <div class="controls"><button id="fieldPlay" aria-label="Play physical trials">▶</button><input id="fieldRange" type="range" aria-label="Scrub physical trials" step="0.01" min="0" value="0" max="13.13"><output id="fieldTime">0.0 / 13.1 s</output><button id="fieldReplay" aria-label="Restart physical trials">↺</button></div>
-<div class="enlarge"><a id="enlarge0" href="media/takes/15.mp4?v=film22" target="_blank" rel="noopener">Before · Full size ↗</a><a id="enlarge1" href="media/takes/19.mp4?v=film22" target="_blank" rel="noopener">After · Full size ↗</a></div>
-<p id="finding" aria-live="polite"></p>
 </div>
 <section class="wrap" id="method">
 <h2>The SONG Bench</h2>
-<h3 class="part">Scenes, avatars and expert demonstrations</h3>
+<h3 class="part">Scenes, Avatars And Expert Demonstrations</h3>
 <a href="media/pipeline.jpg?v=crowd20" target="_blank"><img class="pipeline" src="media/pipeline.jpg?v=crowd20" alt="SONG pipeline from 200 Gaussian scenes and 247 avatars through activity generation to demonstrations and evaluation"></a>
 <div class="method"><div class="steps">
-<div><h4>Scenes and avatars</h4><p>We represent 200 indoor scenes and 247 human avatars with 3D Gaussian splatting. LHM++ reconstructs animatable avatars from images. A library of 73 motion clips covers 20 everyday actions, each reusable across avatars.</p></div>
-<div><h4>Pedestrian activities</h4><p>A vision-language model reads a semantic map and proposes activities, such as browsing an aisle and joining a checkout queue. Path planning and local collision avoidance coordinate the pedestrians.</p></div>
-<div><h4>Expert demonstrations</h4><p>An expert uses the map and pedestrian states to plan demonstrations. Our training set includes 8,731 trajectories with pedestrians and 8,725 without.</p></div>
+<div><h4>Scenes And Avatars</h4><p>We represent 200 indoor scenes and 247 human avatars with 3D Gaussian splatting. LHM++ reconstructs animatable avatars from images. A library of 73 motion clips covers 20 everyday actions, each reusable across avatars.</p></div>
+<div><h4>Pedestrian Activities</h4><p>A vision-language model reads a semantic map and proposes activities, such as browsing an aisle and joining a checkout queue. Path planning and local collision avoidance coordinate the pedestrians.</p></div>
+<div><h4>Expert Demonstrations</h4><p>An expert uses the map and pedestrian states to plan demonstrations. Our training set includes 8,731 trajectories with pedestrians and 8,725 without.</p></div>
 </div></div>
 <div id="assets" role="region" aria-label="SONG asset library">
   <div class="caseTabs" role="group" aria-label="Asset type">
@@ -85,8 +96,8 @@
     </div>
   </div>
 </div>
-<h3 class="part">Expert demonstrations</h3>
-<div id="tasks" role="region" aria-label="Expert demonstrations">
+<h3 class="part">Expert Demonstrations</h3>
+<div id="tasks" role="region" aria-label="Expert Demonstrations">
 <div class="caseTabs" role="group" aria-label="Expert scenario"><button>Conversation</button><button>Encounter</button><button>Bottleneck</button><button>Queue</button><button>Crowd Navigation</button></div>
 <div class="slideNav"><button class="casePrev" aria-label="Previous demonstration">←</button><div aria-live="polite" aria-atomic="true"><strong></strong><span class="caseCount"></span></div><button class="caseNext" aria-label="Next demonstration">→</button></div>
 <p class="sceneActions" hidden></p>
@@ -94,36 +105,33 @@
 <div class="caseTrack">
 <video muted playsinline preload="metadata"></video>
 <canvas width="960" height="720" aria-label="Overhead replay"></canvas>
-</div><div class="caseLabels"><b>Onboard view</b><b>Expert trajectory</b></div></div>
+</div><div class="caseLabels"><b>Onboard View</b><b>Expert Trajectory</b></div></div>
 <div class="controls"><button class="casePlay" aria-label="Play demonstration replay">▶</button><input type="range" min="0" step=".01" value="0" aria-label="Expert replay position"><output></output><button class="caseAgain" aria-label="Restart demonstration">↺</button></div>
-<div class="caseInfo"><p class="trailkey"><span>Expert trajectory</span><span>Pedestrians</span></p><a class="caseLink" target="_blank" rel="noopener">Full size ↗</a></div>
+<div class="caseInfo"><p class="trailkey"><span>Expert Trajectory</span><span>Pedestrians</span></p></div>
 <p class="restaged" hidden>Pedestrian activities were staged for these views along the recorded expert routes.</p>
 </div>
 <p class="lead">SONG tests navigation in 40 held-out scenes. Of 1,029 episodes, 629 isolate a single interaction and 400 test crowd navigation on routes through busy indoor spaces.</p>
 <div class="cards" id="cards"></div>
-<p class="note">Select a task for its success criteria. Every task requires collision-free arrival within 1 m of the goal in 60 seconds.</p>
 </section>
 <section class="wrap demo" id="replays">
-<h2>Simulation Before and After Fine-Tuning</h2>
-<p class="lead">Each example pairs a failure before fine-tuning with a successful run on the same task afterward.</p>
+<h2>Simulation Trials</h2>
 <div id="examples" aria-label="Simulation model"><button>NavDP</button><button>SocialNav</button><button>FlowNav</button><button>CityWalker</button><button>NoMaD</button></div>
 <div class="slideNav"><button id="simPrev" aria-label="Previous simulation">←</button><div><strong id="simScene"></strong><span id="simIndex"></span></div><button id="simNext" aria-label="Next simulation">→</button></div>
 <div class="viewer">
-<figure><figcaption><b>Before fine-tuning</b><span id="before"></span></figcaption><video muted playsinline preload="metadata" aria-label="Original policy with predicted waypoints"></video></figure>
-<figure><figcaption><b>After fine-tuning</b><span id="after"></span></figcaption><video muted playsinline preload="metadata" aria-label="Fine-tuned policy with predicted waypoints"></video></figure>
+<figure><figcaption><b>Before Fine-Tuning</b><span id="before"></span></figcaption><video muted playsinline preload="metadata" aria-label="Original policy with predicted waypoints"></video></figure>
+<figure><figcaption><b>After Fine-Tuning</b><span id="after"></span></figcaption><video muted playsinline preload="metadata" aria-label="Fine-tuned policy with predicted waypoints"></video></figure>
 </div>
 <div class="controls"><button id="play" aria-label="Pause">Ⅱ</button><input id="timeline" type="range" aria-label="Playback position" step="0.01" min="0" value="0"><output id="time"></output><button id="restart" aria-label="Restart replay">↺</button></div>
-<p id="explain"></p>
 </section>
 <section class="wrap" id="results">
-<h2>Benchmark results</h2>
+<h2>Benchmark Results</h2>
 <p class="lead">After five epochs of supervised fine-tuning (SFT), NavDP’s success rate rises from 7.06% to 35.80% in simulation. The gain varies by task. NavDP succeeds in 64.56% of encounters after training, but only 12.50% of crowd navigation episodes.</p>
 <div class="chart">
 <div class="tools"><div id="domain"><button aria-pressed="true">Simulation</button><button aria-pressed="false">Scanned sites</button></div>
 <select aria-label="Select evaluation task" id="metric"><option>All tasks</option><option>Encounter</option><option>Bottleneck</option><option>Group Navigation</option><option>Crowd Navigation</option></select></div>
 <div class="legend"><span>Success rate ↑</span><i>Before SFT</i><i>After SFT</i></div>
 <div id="bars" aria-live="polite"></div><div class="tools"><span id="sample"></span><a href="success-rates.csv?v=crowd20" download>Download CSV ↓</a></div></div>
-<details><summary>Evaluation protocol</summary><p>Each simulation checkpoint runs on the same 1,029 episodes across 40 held-out scenes and three seeds. Scanned sites use 62 episodes and one seed. Overall success weights each episode equally. Four of the five policies improve overall at scanned sites.</p><p>For the quantitative comparisons, replanning frequencies in simulation time are 5 Hz for NavDP, 10 Hz for SocialNav, 15 Hz for FlowNav, 1.7 Hz for CityWalker and 4 Hz for NoMaD. We interpolate poses and check collisions at 50 Hz, with speeds capped at 0.7 m/s and 0.6 rad/s.</p></details>
+<details><summary>Evaluation Protocol</summary><p>Each simulation checkpoint runs on the same 1,029 episodes across 40 held-out scenes and three seeds. Scanned sites use 62 episodes and one seed. Overall success weights each episode equally. Four of the five policies improve overall at scanned sites.</p><p>For the quantitative comparisons, replanning frequencies in simulation time are 5 Hz for NavDP, 10 Hz for SocialNav, 15 Hz for FlowNav, 1.7 Hz for CityWalker and 4 Hz for NoMaD. We interpolate poses and check collisions at 50 Hz, with speeds capped at 0.7 m/s and 0.6 rad/s.</p></details>
 </section>
 <section class="wrap" id="failures">
 <h2>NavDP Failure Cases After Fine-Tuning</h2>
@@ -133,9 +141,8 @@
 <div class="caseTrack">
 <video muted playsinline preload="metadata"></video>
 <canvas width="960" height="720" aria-label="Overhead replay"></canvas>
-</div><div class="caseLabels"><b>Onboard view</b><b>Overhead view</b></div></div>
+</div><div class="caseLabels"><b>Onboard View</b><b>Overhead View</b></div></div>
 <div class="controls"><button class="casePlay" aria-label="Play failure replay">▶</button><input type="range" min="0" step=".01" value="0" aria-label="Failure replay position"><output></output><button class="caseAgain" aria-label="Restart failure">↺</button></div>
-<div class="caseInfo"><div><b class="outcome"></b><small class="caseNote"></small></div><a class="caseLink" target="_blank" rel="noopener">Full size ↗</a></div>
 </section>
 </main>
 <footer><div class="wrap"><div><b>SONG</b> &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2607.25219">Original preprint ↗</a></div><small>* Equal contribution &nbsp; † Corresponding author<br>Figures and results from the revised study.</small><a href="#top">Back to top ↑</a></div></footer>

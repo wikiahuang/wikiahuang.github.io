@@ -57,12 +57,6 @@
     tabs.forEach(tab=>tab.setAttribute('aria-pressed',tab.textContent===trial.model));
     $('#simScene').textContent=trial.task+' · Scene '+trial.scene+(trial.scene==='839877'?' · 1.3×':'');
     $('#simIndex').textContent=(index+1)+' / '+trials.length;
-    const before=trial.logs[0].outcome;
-    const change=trial.task==='Conversation'
-      ? (before==='Intrusion'?'cuts through the conversation':'collides with a group member')+' before fine-tuning and goes around the group afterward.'
-      : trial.task==='Encounter'?'collides with the pedestrian before fine-tuning and passes safely afterward.'
-      :'collides with the pedestrian before fine-tuning. Afterward, it lets the pedestrian clear the passage first.';
-    $('#explain').textContent=trial.model+' '+change;
     slider.max=Math.max(...trial.logs.map(l=>l.t));
     videos.forEach((v,k)=>{
       const l=trial.logs[k];
@@ -79,7 +73,17 @@
   play.onclick=()=>{paused=active;if(active)stop();else start()};
   $('#restart').onclick=()=>{stop();paused=false;seek(0);start()};
   slider.oninput=()=>{paused=true;stop();seek(+slider.value)};
-  function auto(){if(!visible||document.hidden)stop();else if(!paused)start()}
+  for (const v of videos) {
+    addFullScreen(v.parentElement, v, stop, playing => {
+      seek(v.currentTime);
+      paused = !playing;
+      auto();
+    });
+  }
+  function auto(){
+    if(videos.some(v=>v.controls))return;
+    if(!visible||document.hidden)stop();else if(!paused)start();
+  }
   document.addEventListener('visibilitychange',auto);
   select(0,false);
   new IntersectionObserver(([e])=>{visible=e.intersectionRatio>=.3;auto()},{threshold:[0,.3]}).observe(root.querySelector('.viewer'));

@@ -3,20 +3,20 @@
   let [first,master] = videos;
   const comparisons = [
     [
-      ['Site A · Two people',15,19],
-      ['Site B · Three people',38,39],
-      ['Site C · Two people',27,28]
+      ['Site A · Two People',15,19],
+      ['Site B · Three People',38,39],
+      ['Site C · Two People',27,28]
     ],
     [
-      ['Site C · Crossing',21,23,'The original policy passes directly in front of the pedestrian. After fine-tuning, the Go2 turns right and passes behind him.'],
-      ['Site A · Head-on',2,7,'The early run log omits the checkpoint name. The fine-tuned trial follows the original recording label.']
+      ['Site C · Crossing',21,23],
+      ['Site A · Head-On',2,7]
     ],
     [
-      ['Site A · Bottleneck',10,14,'At the narrow doorway, the pedestrian steps back for the original policy. The fine-tuned Go2 waits outside until the pedestrian has passed.'],
+      ['Site A · Bottleneck',10,14],
       ['Site B · Bottleneck',51,48]
     ],
     [
-      ['Site C · Queue',32,35,'A person steps aside as the original policy cuts through the queue. The fine-tuned Go2 walks around the back of the line.'],
+      ['Site C · Queue',32,35],
       ['Site C · Queue',31,34]
     ]
   ];
@@ -96,14 +96,13 @@
   }
   function loadPair(play=true) {
     stop();
-    const [location,before,after,caption='']=slides[page];
+    const [location,before,after]=slides[page];
     const ids=[before,after];
     const gate=before===10 || before===51;
     panel.classList.toggle('telemetry',gate);
 
     $('#slideName').textContent=location;
     $('#slideIndex').textContent=(page+1)+' / '+slides.length;
-    $('#finding').textContent=caption;
     range.value=0;
     $('#fieldTime').textContent='0.0 s';
     videos.forEach((v,k)=>{
@@ -114,7 +113,6 @@
       const url=path+'.mp4?v=film22';
       if(v.getAttribute('src')!==url){v.src=url;v.load()}
       else if(v.readyState) v.currentTime=0;
-      $('#enlarge'+k).href=v.src;
     });
     if(play){userPaused=false;start()}
   }
@@ -162,7 +160,15 @@
   range.oninput=()=>{const t=+range.value;userPaused=true;stop();seek(t)};
   $('#fieldReplay').onclick=()=>{userPaused=false;stop();seek(0);start()};
   choose(0,false);
+  for (const v of videos) {
+    addFullScreen(v.parentElement, v, stop, playing => {
+      seek(v.currentTime);
+      userPaused = !playing;
+      auto();
+    });
+  }
   function auto(){
+    if (videos.some(v => v.controls)) return;
     if(!visible || document.hidden)stop();
     else if(!userPaused)start();
   }
@@ -171,7 +177,7 @@
     visible=e.isIntersecting && e.intersectionRatio>=.35;
     auto();
   },{threshold:[0,.35]}).observe(deck);
-  const reel = $('#reel'), film = reel.parentElement;
+  const reel = $('#reel'), film = $('#filmToggle');
   let autoplay = !reduce.matches, inView = false;
   function updateFilm(){
     film.setAttribute('aria-label',reel.paused?'Play film':'Pause film');
@@ -184,9 +190,6 @@
   film.onclick=()=>{
     autoplay=reel.paused;
     syncFilm();
-  };
-  film.onkeydown=e=>{
-    if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)film.click()}
   };
   new IntersectionObserver(([e])=>{
     inView=e.intersectionRatio>=.35;
