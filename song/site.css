@@ -142,18 +142,11 @@ select,.arrows button,#domain button{font-size:13px;padding:6px 8px}
 .film{position:relative;isolation:isolate;height:100svh;max-height:82vw;overflow:hidden;background:#141719;color:white}
 #reel,.film:after{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 30%;z-index:-2}
 .film:after{content:'';z-index:-1;background:linear-gradient(0deg,#090c10c9,transparent 42%),linear-gradient(35deg,#080b104d,transparent 48%)}
-.film a,.film button{color:white}
-.shortcuts,.resources,.filmBase{display:flex;align-items:center;gap:6px}
-.shortcuts{position:absolute;right:2%;top:18px}
-.shortcuts a,.resources a{font-size:14px;background:#15191ed9;padding:8px 16px;border-radius:6px;color:white}
-.shortcuts a:hover,.resources a:hover{background:#0b709f;text-decoration:none}
-.filmTitle{position:absolute;left:5%;bottom:13%;line-height:1.12;text-shadow:0 2px 24px #0004}
+.resources{display:flex;align-items:center;gap:6px}
+.resources a{font-size:14px;background:#15191ed9;padding:8px 16px;border-radius:6px;color:white}
+.resources a:hover{background:#0b709f;text-decoration:none}
+.filmTitle{position:absolute;left:5%;bottom:6%;line-height:1.12;text-shadow:0 2px 24px #0004}
 .filmTitle b{font-size:clamp(66px,8vw,144px);line-height:1;letter-spacing:-.065em}
-.filmTitle p{font-size:clamp(21px,2.25vw,45px);letter-spacing:-.03em;margin-top:5px}
-.filmBase{position:absolute;bottom:4%;left:5%;right:5%;gap:12px;font-size:14px}
-.filmBase button,.filmBase a{background:transparent;border:1px solid #fffa;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;text-decoration:none}
-.filmBase a{margin-left:auto;font-size:21px}
-.filmBase button:hover,.filmBase a:hover{background:#fff3}
 .intro{padding:58px 0 18px}
 h1,h2{font-weight:600;line-height:1.14;text-align:center;text-wrap:balance}
 h1{font-size:clamp(30px,3.55vw,52px)}
@@ -173,32 +166,23 @@ h2:after{content:'';display:block;width:76px;height:3px;background:var(--blue);m
 #reel{object-position:52% center}
 }
 @media(max-width:660px){
-.shortcuts{right:10px;top:10px;gap:4px}
-.shortcuts a,.resources a{font-size:12px;padding:7px 11px}
+.resources a{font-size:12px;padding:7px 11px}
 #situations{gap:4px}#situations button{font-size:13px}
-.filmTitle{bottom:15%}.filmTitle b{font-size:54px}
-.filmBase{font-size:11px;gap:7px}
-.filmBase button,.filmBase a{width:31px;height:31px}
+.filmTitle b{font-size:54px}
 .intro{padding:34px 0 16px}
 #compare,section.wrap{margin-top:48px}
 #finding,#explain{font-size:16px}
 }
-@media(max-height:540px){.filmTitle{bottom:20%}.filmTitle b{font-size:42px}.filmTitle p{font-size:17px}}
+@media(max-height:540px){.filmTitle b{font-size:42px}}
 @media(max-aspect-ratio:4/5){
 .film{max-height:128vw;background:#101113}
-#reel{height:72%;object-position:50% center}
-.film:after{background:linear-gradient(0deg,#101113 28%,transparent 48%)}
-.filmTitle{bottom:13%}
+#reel{height:100%;object-position:50% center}
+.film:after{background:linear-gradient(0deg,#101113b3,transparent 35%)}
+
 }
 @media(max-width:660px){h1{font-size:clamp(23px,6.75vw,30px)}h1 br{display:none}}
-@media(min-aspect-ratio:5/4){.filmTitle{bottom:11%;}.filmTitle b{font-size:clamp(58px,7vw,120px)}}
-#chapters{position:absolute;bottom:0;left:0;right:0;display:flex;gap:4px}
-#chapters button{background:transparent;flex-basis:0;height:24px;display:flex;align-items:flex-end}
-#chapters button:after{content:'';width:100%;height:4px;background:linear-gradient(to right,white var(--played),#ffffff59 var(--played))}
-#chapters button:is(:focus-visible,:hover):after{height:8px;background:white}
-#chapter{margin-left:auto}
-.filmBase a{margin-left:0}
-@media(max-width:740px){#chapter{display:none}.filmBase a{margin-left:auto}.shortcuts a{font-size:clamp(10px,2.9vw,12px);padding:7px 8px}.filmBase{bottom:21px}}
+@media(min-aspect-ratio:5/4){.filmTitle b{font-size:clamp(58px,7vw,120px)}}
+
 #compare .field-intro{max-width:820px;margin:0 auto 24px;text-align:center;font-size:clamp(16px,1.6vw,21px);line-height:1.5;font-weight:400;text-wrap:balance}
 .plan-key{max-width:810px;text-align:center;margin:0 auto 18px;font-size:15px;color:#4b555e}
 .plan-key b{color:#946000}.plan-key strong{color:#426787}
@@ -318,3 +302,5 @@ h2:after{content:'';display:block;width:76px;height:3px;background:var(--blue);m
   :is(#tasks,#failures) .caseTabs button { font-size: 13px; white-space: nowrap; }
   #failures .caseTabs { max-width: 318px; }
 }
+.film{cursor:pointer}
+.film:focus-visible{outline:3px solid white;outline-offset:-5px}
