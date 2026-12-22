@@ -101,8 +101,8 @@
 
 {
  const film=$('#reel');
- const cuts=[0,234,480,706,1015,1247,1610,1839,2017,2273];
- const scenes=['Two-person conversation','Bottleneck','Head-on encounter','Three-person conversation','Crossing','Queue','Bottleneck','Crossing','Two-person conversation'];
+ const cuts=[0,351,597,823,1132,1364,1727,1956,2134,2390];
+ const scenes=['Carrying a table frame','Bottleneck','Head-on encounter','Three-person conversation','Crossing','Queue','Bottleneck','Crossing','Two-person conversation'];
  const bars=scenes.map((name,i)=>{
    const button=document.createElement('button');
    button.title=(i+1)+' / 9 · '+name;

@@ -4,15 +4,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SONG — A Scenario-Driven Benchmark for Visual Social Navigation</title>
 <meta name="description" content="Can robots navigate around people without interrupting them? Explore four navigation tasks, five visual policies and physical trials on a Unitree Go2.">
-<link rel="canonical" href="https://wikiahuang.github.io/song/"><meta property="og:image" content="https://wikiahuang.github.io/song/media/conversation1.jpg"><meta property="og:title" content="SONG · Visual Social Navigation"><meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://wikiahuang.github.io/song/"><meta property="og:image" content="https://wikiahuang.github.io/song/media/cover-hd.jpg?v=3"><meta property="og:title" content="SONG · Visual Social Navigation"><meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="site.css?v=film9">
-<script defer src="data.js"></script><script defer src="app.js"></script><script defer src="trials.js"></script><script defer src="viewer.js?v=field1"></script><script defer src="field.js?v=film9"></script>
+<script defer src="data.js"></script><script defer src="app.js"></script><script defer src="trials.js"></script><script defer src="viewer.js?v=field1"></script><script defer src="field.js?v=table1"></script>
 </head>
 <body id="top">
 <main>
 <div class="film">
-<video id="reel" muted playsinline loop poster="media/cover-hd.jpg?v=2" src="media/go2-1080p.mp4" aria-label="Nine physical trials of NavDP fine-tuned on SONG"></video>
-<div class="shortcuts"><a href="media/go2-1080p.mp4" target="_blank" rel="noopener">1080p ↗</a><a href="https://arxiv.org/abs/2607.25219">arXiv ↗</a><a href="#compare">Compare trials</a><a href="#results">Results</a></div>
+<video id="reel" muted playsinline loop poster="media/cover-hd.jpg?v=3" src="media/go2-1080p.mp4?v=table1" aria-label="Nine physical trials of NavDP fine-tuned on SONG"></video>
+<div class="shortcuts"><a href="media/go2-1080p.mp4?v=table1" target="_blank" rel="noopener">1080p ↗</a><a href="https://arxiv.org/abs/2607.25219">arXiv ↗</a><a href="#compare">Compare trials</a><a href="#results">Results</a></div>
 <div class="filmTitle"><b>SONG</b><p>Visual Social Navigation</p></div>
 <div class="filmBase"><button id="motion" aria-label="Play film">▶</button><span>Unitree Go2 &nbsp; / &nbsp; NavDP after fine-tuning</span><span id="chapter"></span><a href="#project" aria-label="Scroll to project">↓</a></div>
 <div id="chapters" role="group" aria-label="Jump to trial"></div>
@@ -32,7 +32,7 @@
 <div id="situations" aria-label="Select a physical trial"><button aria-pressed="true">Conversation</button><button>Crossing</button><button>Bottleneck</button><button>Queue</button></div></div>
 <div class="physical">
 <figure><video muted playsinline preload="auto" poster="media/conversation0.jpg" src="media/conversation0.mp4" aria-label="Go2 before fine-tuning"></video><figcaption>Before fine-tuning</figcaption></figure>
-<figure><video muted playsinline preload="auto" poster="media/conversation1.jpg" src="media/conversation1.mp4" aria-label="Go2 after fine-tuning"></video><figcaption>After fine-tuning on SONG</figcaption></figure>
+<figure><video muted playsinline preload="auto" poster="media/cover-hd.jpg?v=3" src="media/conversation1.mp4" aria-label="Go2 after fine-tuning"></video><figcaption>After fine-tuning on SONG</figcaption></figure>
 </div>
 <div class="controls"><button id="fieldPlay" aria-label="Play physical trials">▶</button><input id="fieldRange" type="range" aria-label="Scrub physical trials" step="0.01" min="0" value="0" max="13.13"><output id="fieldTime">0.0 / 13.1 s</output><button id="fieldReplay" aria-label="Restart physical trials">↺</button></div>
 <p id="finding" aria-live="polite">Before fine-tuning, the robot walks between two people talking. After fine-tuning, it passes around the outside of the pair.</p>
