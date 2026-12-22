@@ -312,3 +312,9 @@ h2:after{content:'';display:block;width:76px;height:3px;background:var(--blue);m
  .caseLink{white-space:nowrap}
  .caseInfo{gap:10px;flex-wrap:wrap}
 }
+
+@media (max-width: 510px) {
+  :is(#tasks,#failures) .caseTabs { column-gap: clamp(12px, 4vw, 20px); row-gap: 3px; max-width: 335px; margin-inline: auto; }
+  :is(#tasks,#failures) .caseTabs button { font-size: 13px; white-space: nowrap; }
+  #failures .caseTabs { max-width: 318px; }
+}

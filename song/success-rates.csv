@@ -1,4 +1,4 @@
-environment,model,checkpoint,overall,encounter,bottleneck,group,composite
+environment,model,checkpoint,overall,encounter,bottleneck,group,crowd_navigation
 simulation,NavDP,original,7.06,15.44,0.00,6.00,3.58
 simulation,NavDP,sft,35.80,64.56,34.63,40.00,12.50
 simulation,SocialNav,original,1.68,4.67,0.00,0.67,0.50

@@ -2,8 +2,8 @@ const $=q=>document.querySelector(q);
 const tasks=[
  ['Encounter',300,'A pedestrian approaches head-on or crosses the robot’s path. The robot can slow down or steer around them. Here, it waits briefly and passes behind the person.'],
  ['Bottleneck',129,'An oncoming pedestrian has priority in a narrow passage. The robot must stay clear of the marked passage until the pedestrian has fully exited.'],
- ['Group navigation',200,'The robot must avoid entering the shared space between people in conversation or cutting through a queue. A shortcut can fail even when nobody is touched.'],
- ['Composite',400,'Several interactions unfold on the same route. In this supermarket, the robot navigates past a queue, a handshake and shoppers browsing the aisles. All applicable passage and group rules still apply.']
+ ['Group Navigation',200,'The robot must avoid entering the shared space between people in conversation or cutting through a queue. A shortcut can fail even when nobody is touched.'],
+ ['Crowd Navigation',400,'The robot navigates among several groups of pedestrians along a single route. In this supermarket, the robot navigates past a queue, a handshake and shoppers browsing the aisles. All applicable passage and group rules still apply.']
 ];
 const dialog=$('dialog');
 tasks.forEach(([name,count,desc],i)=>{

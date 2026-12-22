@@ -5,11 +5,11 @@
 <title>SONG — A Scenario-Driven Benchmark for Visual Social Navigation</title>
 <meta name="description" content="Can robots navigate around people without interrupting them? Explore four navigation tasks, five visual policies and physical trials on a Unitree Go2.">
 <link rel="canonical" href="https://wikiahuang.github.io/song/"><meta property="og:image" content="https://wikiahuang.github.io/song/media/cover-hd.jpg?v=3"><meta property="og:title" content="SONG · Visual Social Navigation"><meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="site.css?v=expert17">
+<link rel="stylesheet" href="site.css?v=crowd20">
 <link rel="stylesheet" href="library.css?v=20">
 <script defer src="library.js?v=19"></script>
-<script defer src="data.js"></script><script defer src="app.js?v=expert17"></script><script defer src="trials.js?v=bench14"></script><script defer src="viewer.js?v=motion15"></script><script defer src="field.js?v=motion15"></script>
-<script defer src="cases.js?v=activity19"></script>
+<script defer src="data.js"></script><script defer src="app.js?v=crowd20"></script><script defer src="trials.js?v=bench14"></script><script defer src="viewer.js?v=motion15"></script><script defer src="field.js?v=motion15"></script>
+<script defer src="cases.js?v=crowd20"></script>
 </head>
 <body id="top">
 <main>
@@ -28,7 +28,7 @@
 <p class="authors"><a href="/">Weiqi Huang</a><sup>*</sup>, Dianyi Yang<sup>*</sup>, <a href="https://gauleejx.github.io/">Jiaxin Li</a>, Hao Xu, <a href="https://silvester.wang/">Zan Wang</a>, <a href="https://liangwei-bit.github.io/web/">Wei Liang</a><sup>†</sup></p>
 <small>* Equal contribution &nbsp; · &nbsp; † Corresponding author</small>
 </div>
-<div class="resources"><a href="https://arxiv.org/abs/2607.25219">Paper ↗</a><a href="#replays">Simulation replays</a><a href="success-rates.csv" download>Results ↓</a></div>
+<div class="resources"><a href="https://arxiv.org/abs/2607.25219">Paper ↗</a><a href="#replays">Simulation replays</a><a href="success-rates.csv?v=crowd20" download>Results ↓</a></div>
 <div class="wrap field" id="compare">
 <p class="field-intro">These real-world trials show how NavDP navigates around people before and after fine-tuning on demonstrations collected in SONG.</p>
 <div class="fieldHead">
@@ -51,7 +51,7 @@
 <section class="wrap" id="method">
 <h2>The SONG Bench</h2>
 <h3 class="part">Scenes, avatars and expert demonstrations</h3>
-<a href="media/pipeline.jpg" target="_blank"><img class="pipeline" src="media/pipeline.jpg" alt="SONG pipeline from 200 Gaussian scenes and 247 avatars through activity generation to demonstrations and evaluation"></a>
+<a href="media/pipeline.jpg?v=crowd20" target="_blank"><img class="pipeline" src="media/pipeline.jpg?v=crowd20" alt="SONG pipeline from 200 Gaussian scenes and 247 avatars through activity generation to demonstrations and evaluation"></a>
 <div class="method"><div class="steps">
 <div><h4>Scenes and avatars</h4><p>We represent 200 indoor scenes and 247 human avatars with 3D Gaussian splatting. LHM++ reconstructs animatable avatars from images. A library of 73 motion clips covers 20 everyday actions, each reusable across avatars.</p></div>
 <div><h4>Pedestrian activities</h4><p>A vision-language model reads a semantic map and proposes activities, such as browsing an aisle and joining a checkout queue. Path planning and local collision avoidance coordinate the pedestrians.</p></div>
@@ -90,7 +90,7 @@
 </div>
 <h3 class="part">Expert demonstrations</h3>
 <div id="tasks" role="region" aria-label="Expert demonstrations">
-<div class="caseTabs" role="group" aria-label="Expert scenario"><button>Conversation</button><button>Encounter</button><button>Bottleneck</button><button>Queue</button><button>Composite</button></div>
+<div class="caseTabs" role="group" aria-label="Expert scenario"><button>Conversation</button><button>Encounter</button><button>Bottleneck</button><button>Queue</button><button>Crowd Navigation</button></div>
 <div class="slideNav"><button class="casePrev" aria-label="Previous demonstration">←</button><div aria-live="polite" aria-atomic="true"><strong></strong><span class="caseCount"></span></div><button class="caseNext" aria-label="Next demonstration">→</button></div>
 <p class="sceneActions" hidden></p>
 <div class="caseWindow">
@@ -102,7 +102,7 @@
 <div class="caseInfo"><p class="trailkey"><span>Expert trajectory</span><span>Pedestrians</span></p><a class="caseLink" target="_blank" rel="noopener">Full size ↗</a></div>
 <p class="restaged" hidden>Pedestrian activities were staged for these views along the recorded expert routes.</p>
 </div>
-<p class="lead">SONG tests navigation in 40 held-out scenes. Of 1,029 episodes, 629 isolate a single interaction and 400 combine several interactions along a route.</p>
+<p class="lead">SONG tests navigation in 40 held-out scenes. Of 1,029 episodes, 629 isolate a single interaction and 400 test crowd navigation on routes through busy indoor spaces.</p>
 <div class="cards" id="cards"></div>
 <p class="note">Select a task for its success criteria. Every task requires collision-free arrival within 1 m of the goal in 60 seconds.</p>
 </section>
@@ -120,17 +120,17 @@
 </section>
 <section class="wrap" id="results">
 <h2>Benchmark results</h2>
-<p class="lead">After five epochs of supervised fine-tuning (SFT), NavDP’s success rate rises from 7.06% to 35.80% in simulation. The gain varies by task. NavDP succeeds in 64.56% of encounters after training, but only 12.50% of composite routes.</p>
+<p class="lead">After five epochs of supervised fine-tuning (SFT), NavDP’s success rate rises from 7.06% to 35.80% in simulation. The gain varies by task. NavDP succeeds in 64.56% of encounters after training, but only 12.50% of crowd navigation episodes.</p>
 <div class="chart">
 <div class="tools"><div id="domain"><button aria-pressed="true">Simulation</button><button aria-pressed="false">Scanned sites</button></div>
-<select aria-label="Select evaluation task" id="metric"><option>All tasks</option><option>Encounter</option><option>Bottleneck</option><option>Group navigation</option><option>Composite</option></select></div>
+<select aria-label="Select evaluation task" id="metric"><option>All tasks</option><option>Encounter</option><option>Bottleneck</option><option>Group Navigation</option><option>Crowd Navigation</option></select></div>
 <div class="legend"><span>Success rate ↑</span><i>Before SFT</i><i>After SFT</i></div>
-<div id="bars" aria-live="polite"></div><div class="tools"><span id="sample"></span><a href="success-rates.csv" download>Download CSV ↓</a></div></div>
+<div id="bars" aria-live="polite"></div><div class="tools"><span id="sample"></span><a href="success-rates.csv?v=crowd20" download>Download CSV ↓</a></div></div>
 <details><summary>Evaluation protocol</summary><p>Each simulation checkpoint runs on the same 1,029 episodes across 40 held-out scenes and three seeds. Scanned sites use 62 episodes and one seed. Overall success weights each episode equally. Four of the five policies improve overall at scanned sites.</p><p>For the quantitative comparisons, replanning frequencies in simulation time are 5 Hz for NavDP, 10 Hz for SocialNav, 15 Hz for FlowNav, 1.7 Hz for CityWalker and 4 Hz for NoMaD. We interpolate poses and check collisions at 50 Hz, with speeds capped at 0.7 m/s and 0.6 rad/s.</p></details>
 </section>
 <section class="wrap" id="failures">
 <h2>NavDP Failure Cases After Fine-Tuning</h2>
-<div class="caseTabs" role="group" aria-label="Failure scenario"><button>Composite</button><button>Encounter</button><button>Bottleneck</button><button>Conversation</button><button>Queue</button></div>
+<div class="caseTabs" role="group" aria-label="Failure scenario"><button>Crowd Navigation</button><button>Encounter</button><button>Bottleneck</button><button>Conversation</button><button>Queue</button></div>
 <div class="slideNav"><button class="casePrev" aria-label="Previous failure">←</button><div aria-live="polite" aria-atomic="true"><strong></strong><span class="caseCount"></span></div><button class="caseNext" aria-label="Next failure">→</button></div>
 <div class="caseWindow">
 <div class="caseTrack">

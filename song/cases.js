@@ -2,7 +2,7 @@ const failureCases=[
   {
     "id": "social_phone_841861_06",
     "scene": "841861",
-    "category": "Composite",
+    "category": "Crowd Navigation",
     "outcome": "Pedestrian collision",
     "start": 3.26,
     "end": 16.86
@@ -10,7 +10,7 @@ const failureCases=[
   {
     "id": "social_phone_840178_11",
     "scene": "840178",
-    "category": "Composite",
+    "category": "Crowd Navigation",
     "outcome": "Pedestrian collision",
     "start": 0.52,
     "end": 14.12
@@ -18,7 +18,7 @@ const failureCases=[
   {
     "id": "anchored_social_840137_301",
     "scene": "840137",
-    "category": "Composite",
+    "category": "Crowd Navigation",
     "outcome": "Pedestrian collision",
     "start": 0.08,
     "end": 11.28
@@ -26,7 +26,7 @@ const failureCases=[
   {
     "id": "anchored_social_840084_07",
     "scene": "840084",
-    "category": "Composite",
+    "category": "Crowd Navigation",
     "outcome": "Pedestrian collision",
     "start": 0.08,
     "end": 13.48
@@ -34,7 +34,7 @@ const failureCases=[
   {
     "id": "anchored_social_839878_14",
     "scene": "839878",
-    "category": "Composite",
+    "category": "Crowd Navigation",
     "outcome": "Pedestrian collision",
     "start": 10.0,
     "end": 23.6
@@ -42,7 +42,7 @@ const failureCases=[
   {
     "id": "social_phone_839877_08",
     "scene": "839877",
-    "category": "Composite",
+    "category": "Crowd Navigation",
     "outcome": "Pedestrian collision",
     "start": 0.02,
     "end": 8.42
@@ -50,7 +50,7 @@ const failureCases=[
   {
     "id": "social_phone_840148_09",
     "scene": "840148",
-    "category": "Composite",
+    "category": "Crowd Navigation",
     "outcome": "Pedestrian collision",
     "start": 0.0,
     "end": 13.1
@@ -58,7 +58,7 @@ const failureCases=[
   {
     "id": "social_phone_841859_01",
     "scene": "841859",
-    "category": "Composite",
+    "category": "Crowd Navigation",
     "outcome": "Obstacle collision",
     "start": 0.52,
     "end": 14.12
@@ -212,12 +212,12 @@ const expertDemos=[
   {"id": "q5", "scene": "840118", "category": "Queue", "start": 0, "end": 19.8, "people": 4},
   {"id": "q20", "scene": "840119", "category": "Queue", "start": 0, "end": 19.9, "people": 5},
   {"id": "q17", "scene": "840120", "category": "Queue", "start": 0, "end": 21.1, "people": 4},
-  {"id": "c53", "scene": "841576", "category": "Composite", "start": 0, "end": 22.9, "people": 10, "activities": [[0, "Conversation"], [4, "On the sofa"], [7, "Sitting down"], [10, "Looking at art"]]},
-  {"id": "c65", "scene": "839961", "category": "Composite", "start": 0, "end": 22.3, "people": 12, "activities": [[0, "Browsing clothes"], [4, "Caf\u00e9 seating"], [8, "Passing by"], [15, "Conversation"]]},
-  {"id": "c183", "scene": "840024", "category": "Composite", "start": 0, "end": 26.3, "people": 10, "activities": [[0, "Lounge"], [5, "Reception line"], [12, "Water dispenser"], [18, "Bookshelf"]]},
-  {"id": "c156", "scene": "839953", "category": "Composite", "start": 0, "end": 21.9, "people": 11, "activities": [[0, "Seated diners"], [4, "Conversation"], [10, "Passing by"], [14, "Entrance line"]]},
-  {"id": "c55", "scene": "839979", "category": "Composite", "start": 0, "end": 26.3, "people": 12, "activities": [[5, "Conversation"], [11, "Passing by"], [18, "Seated guests"], [21, "Shelves"]]},
-  {"id": "c113", "scene": "840163", "category": "Composite", "start": 0, "end": 17.9, "people": 13, "activities": [[0, "Conversation"], [4, "Gym equipment"], [7, "Crossing"], [10, "Resting"]]}
+  {"id": "c53", "scene": "841576", "category": "Crowd Navigation", "start": 0, "end": 22.9, "people": 10, "activities": [[0, "Conversation"], [4, "On the sofa"], [7, "Sitting down"], [10, "Looking at art"]]},
+  {"id": "c65", "scene": "839961", "category": "Crowd Navigation", "start": 0, "end": 22.3, "people": 12, "activities": [[0, "Browsing clothes"], [4, "Caf\u00e9 seating"], [8, "Passing by"], [15, "Conversation"]]},
+  {"id": "c183", "scene": "840024", "category": "Crowd Navigation", "start": 0, "end": 26.3, "people": 10, "activities": [[0, "Lounge"], [5, "Reception line"], [12, "Water dispenser"], [18, "Bookshelf"]]},
+  {"id": "c156", "scene": "839953", "category": "Crowd Navigation", "start": 0, "end": 21.9, "people": 11, "activities": [[0, "Seated diners"], [4, "Conversation"], [10, "Passing by"], [14, "Entrance line"]]},
+  {"id": "c55", "scene": "839979", "category": "Crowd Navigation", "start": 0, "end": 26.3, "people": 12, "activities": [[5, "Conversation"], [11, "Passing by"], [18, "Seated guests"], [21, "Shelves"]]},
+  {"id": "c113", "scene": "840163", "category": "Crowd Navigation", "start": 0, "end": 17.9, "people": 13, "activities": [[0, "Conversation"], [4, "Gym equipment"], [7, "Crossing"], [10, "Resting"]]}
 ];
 function mountGallery(id, items, folder){
   const expert=id==="tasks";
@@ -249,7 +249,7 @@ function mountGallery(id, items, folder){
   function warmNext(){
     if(navigator.connection?.saveData)return;
     const next=groups[group][index+1]||groups[(group+1)%groups.length][0];
-    const tag=next.category==='Composite'?(expert?'?v=activity19':'?v=expert17'):'';
+    const tag=next.category==='Crowd Navigation'?(expert?'?v=activity19':'?v=crowd20'):'';
     nextPoster.src='media/'+folder+'/'+next.id+'.jpg'+tag;
   }
   function run(){
@@ -285,7 +285,7 @@ function mountGallery(id, items, folder){
   function show(g,i,dir){
     pause();animate(dir);group=g;index=i;paused=false;
     const c=groups[g][i],file='media/'+folder+'/'+c.id;
-    const version=c.category==='Composite'?(expert?'?v=activity19':'?v=expert17'):'';
+    const version=c.category==='Crowd Navigation'?(expert?'?v=activity19':'?v=crowd20'):'';
     tabs.forEach((t,n)=>t.setAttribute('aria-pressed',n===group));
     let detail='';
     if(expert){
@@ -301,14 +301,14 @@ function mountGallery(id, items, folder){
       }
       find('.restaged').hidden=!c.activities;
       if(c.category==='Conversation')detail=c.people===2?'Two people':'Three people';
-      if(c.category==='Queue'||c.category==='Composite')detail=c.people+' people';
+      if(c.category==='Queue'||c.category==='Crowd Navigation')detail=c.people+' people';
       if(c.category==='Encounter')detail=c.id.startsWith('e')?'Head-on':'Crossing';
     }
     find('strong').textContent='Scene '+c.scene+(detail?' · '+detail:'');
     find('.caseCount').textContent=(i+1)+' / '+groups[g].length;
     if(!expert){
       find('.outcome').textContent=c.outcome;
-      find('.caseNote').textContent=c.id==='social_phone_839877_08'?'Background seating adapted for this replay.':'';
+      find('.caseNote').textContent=c.id==='social_phone_839877_08'?'Background gestures and seating adapted for replay.':c.category==='Crowd Navigation'?'Background gestures reanimated on recorded paths.':'';
     }
     find('.caseLink').href=file+'.mp4'+version;
     find('.caseLink').setAttribute('aria-label','Open full-size replay of scene '+c.scene);
