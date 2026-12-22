@@ -6,10 +6,10 @@
 <meta name="description" content="Can robots navigate around people without interrupting them? Explore four navigation tasks, five visual policies and physical trials on a Unitree Go2.">
 <link rel="canonical" href="https://wikiahuang.github.io/song/"><meta property="og:image" content="https://wikiahuang.github.io/song/media/cover-hd.jpg?v=3"><meta property="og:title" content="SONG · Visual Social Navigation"><meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="site.css?v=expert17">
-<link rel="stylesheet" href="library.css?v=19">
+<link rel="stylesheet" href="library.css?v=20">
 <script defer src="library.js?v=19"></script>
 <script defer src="data.js"></script><script defer src="app.js?v=expert17"></script><script defer src="trials.js?v=bench14"></script><script defer src="viewer.js?v=motion15"></script><script defer src="field.js?v=motion15"></script>
-<script defer src="cases.js?v=expert18"></script>
+<script defer src="cases.js?v=activity19"></script>
 </head>
 <body id="top">
 <main>
@@ -92,6 +92,7 @@
 <div id="tasks" role="region" aria-label="Expert demonstrations">
 <div class="caseTabs" role="group" aria-label="Expert scenario"><button>Conversation</button><button>Encounter</button><button>Bottleneck</button><button>Queue</button><button>Composite</button></div>
 <div class="slideNav"><button class="casePrev" aria-label="Previous demonstration">←</button><div aria-live="polite" aria-atomic="true"><strong></strong><span class="caseCount"></span></div><button class="caseNext" aria-label="Next demonstration">→</button></div>
+<p class="sceneActions" hidden></p>
 <div class="caseWindow">
 <div class="caseTrack">
 <video muted playsinline preload="metadata"></video>
@@ -99,6 +100,7 @@
 </div><div class="caseLabels"><b>Onboard view</b><b>Expert trajectory</b></div></div>
 <div class="controls"><button class="casePlay" aria-label="Play demonstration replay">▶</button><input type="range" min="0" step=".01" value="0" aria-label="Expert replay position"><output></output><button class="caseAgain" aria-label="Restart demonstration">↺</button></div>
 <div class="caseInfo"><p class="trailkey"><span>Expert trajectory</span><span>Pedestrians</span></p><a class="caseLink" target="_blank" rel="noopener">Full size ↗</a></div>
+<p class="restaged" hidden>Pedestrian activities were staged for these views along the recorded expert routes.</p>
 </div>
 <p class="lead">SONG tests navigation in 40 held-out scenes. Of 1,029 episodes, 629 isolate a single interaction and 400 combine several interactions along a route.</p>
 <div class="cards" id="cards"></div>

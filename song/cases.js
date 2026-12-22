@@ -212,12 +212,12 @@ const expertDemos=[
   {"id": "q5", "scene": "840118", "category": "Queue", "start": 0, "end": 19.8, "people": 4},
   {"id": "q20", "scene": "840119", "category": "Queue", "start": 0, "end": 19.9, "people": 5},
   {"id": "q17", "scene": "840120", "category": "Queue", "start": 0, "end": 21.1, "people": 4},
-  {"id": "c113", "scene": "840163", "category": "Composite", "start": 0, "end": 17.9, "people": 15},
-  {"id": "c156", "scene": "839953", "category": "Composite", "start": 0, "end": 21.9, "people": 10},
-  {"id": "c55", "scene": "839979", "category": "Composite", "start": 0, "end": 26.3, "people": 11},
-  {"id": "c53", "scene": "841576", "category": "Composite", "start": 0, "end": 22.9, "people": 9},
-  {"id": "c183", "scene": "840024", "category": "Composite", "start": 0, "end": 26.3, "people": 9},
-  {"id": "c65", "scene": "839961", "category": "Composite", "start": 0, "end": 22.3, "people": 11}
+  {"id": "c53", "scene": "841576", "category": "Composite", "start": 0, "end": 22.9, "people": 10, "activities": [[0, "Conversation"], [4, "On the sofa"], [7, "Sitting down"], [10, "Looking at art"]]},
+  {"id": "c65", "scene": "839961", "category": "Composite", "start": 0, "end": 22.3, "people": 12, "activities": [[0, "Browsing clothes"], [4, "Caf\u00e9 seating"], [8, "Passing by"], [15, "Conversation"]]},
+  {"id": "c183", "scene": "840024", "category": "Composite", "start": 0, "end": 26.3, "people": 10, "activities": [[0, "Lounge"], [5, "Reception line"], [12, "Water dispenser"], [18, "Bookshelf"]]},
+  {"id": "c156", "scene": "839953", "category": "Composite", "start": 0, "end": 21.9, "people": 11, "activities": [[0, "Seated diners"], [4, "Conversation"], [10, "Passing by"], [14, "Entrance line"]]},
+  {"id": "c55", "scene": "839979", "category": "Composite", "start": 0, "end": 26.3, "people": 12, "activities": [[5, "Conversation"], [11, "Passing by"], [18, "Seated guests"], [21, "Shelves"]]},
+  {"id": "c113", "scene": "840163", "category": "Composite", "start": 0, "end": 17.9, "people": 13, "activities": [[0, "Conversation"], [4, "Gym equipment"], [7, "Crossing"], [10, "Resting"]]}
 ];
 function mountGallery(id, items, folder){
   const expert=id==="tasks";
@@ -228,10 +228,18 @@ function mountGallery(id, items, folder){
   const map=find('canvas'), paint=map.getContext('2d'), seek=find('input'), play=find('.casePlay');
   const groups=tabs.map(tab=>items.filter(c=>c.category===tab.textContent));
   let resume=false,group=0,index=0,active=false,paused=false,timer,frame,start;
+  let lastCue=-1;
   function tick(){
     if(mobile.matches && player.readyState>=2)paint.drawImage(player,960,0,960,720,0,0,960,720);
     seek.value=player.currentTime;
     const c=groups[group][index];
+    if(expert&&c.activities){
+      const cue=c.activities.filter(([t])=>t<=player.currentTime).length-1;
+      if(cue!==lastCue){
+        [...find('.sceneActions').children].forEach((b,i)=>b.setAttribute('aria-current',String(i===cue)));
+        lastCue=cue;
+      }
+    }
     find('output').textContent=Math.min(c.end,c.start+player.currentTime).toFixed(1)+' / '+c.end.toFixed(1)+' s';
   }
   function pause(){
@@ -241,7 +249,7 @@ function mountGallery(id, items, folder){
   function warmNext(){
     if(navigator.connection?.saveData)return;
     const next=groups[group][index+1]||groups[(group+1)%groups.length][0];
-    const tag=(!expert&&next.category==='Composite')?'?v=expert17':'';
+    const tag=next.category==='Composite'?(expert?'?v=activity19':'?v=expert17'):'';
     nextPoster.src='media/'+folder+'/'+next.id+'.jpg'+tag;
   }
   function run(){
@@ -277,10 +285,21 @@ function mountGallery(id, items, folder){
   function show(g,i,dir){
     pause();animate(dir);group=g;index=i;paused=false;
     const c=groups[g][i],file='media/'+folder+'/'+c.id;
-    const version=(!expert && c.category==='Composite')?'?v=expert17':'';
+    const version=c.category==='Composite'?(expert?'?v=activity19':'?v=expert17'):'';
     tabs.forEach((t,n)=>t.setAttribute('aria-pressed',n===group));
     let detail='';
     if(expert){
+      const caption=find('.sceneActions');
+      caption.hidden=!c.activities;
+      lastCue=-1;caption.replaceChildren();
+      for(const [at,label] of c.activities||[]){
+        const b=document.createElement('button'),time=document.createElement('span');
+        time.textContent='0:'+String(at).padStart(2,'0');
+        b.append(time,label);
+        b.onclick=()=>{clearTimeout(timer);player.currentTime=at;paused=false;run()};
+        caption.append(b);
+      }
+      find('.restaged').hidden=!c.activities;
       if(c.category==='Conversation')detail=c.people===2?'Two people':'Three people';
       if(c.category==='Queue'||c.category==='Composite')detail=c.people+' people';
       if(c.category==='Encounter')detail=c.id.startsWith('e')?'Head-on':'Crossing';
