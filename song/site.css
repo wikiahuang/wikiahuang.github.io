@@ -254,7 +254,6 @@ h2:after{content:'';display:block;width:76px;height:3px;background:var(--blue);m
 #activeGuide{margin:12px auto;line-height:1.5}
 
 #method .part{font-size:clamp(20px,2vw,25px);font-weight:600;letter-spacing:-.025em;text-align:center;margin:0 0 10px}
-#method #tasks{margin-top:46px}
 .steps h4{font-size:17px;font-weight:600;margin:0 0 7px}
 @media(max-width:880px){
  #replays #examples{gap:0 12px}
@@ -262,13 +261,6 @@ h2:after{content:'';display:block;width:76px;height:3px;background:var(--blue);m
  #replays .slideNav strong{font-size:13px}
 }
 
-.clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px;margin:28px 0 12px}
-.clips figure{position:relative}
-.clips time{position:absolute;pointer-events:none;z-index:1;left:8px;top:8px;background:rgb(8 18 28 / 72%);font-size:12px;color:white;border-radius:4px;padding:1px 7px;font-variant-numeric:tabular-nums}
-.clips video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#17202a;border-radius:7px}
-.clips figcaption{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:7px;color:var(--ink);font-size:15px}
-.clips figcaption b{font-weight:550}
-.clips figcaption span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .trailkey{display:flex;justify-content:center;gap:24px;margin:19px 0 32px;font-size:14px;color:var(--muted)}
 .trailkey span:before{content:'';display:inline-block;vertical-align:middle;margin-right:8px;width:22px;height:4px;background:#087ff5;border-radius:2px}
 .trailkey span+span:before{width:10px;height:10px;border-radius:50%;background:none;border:3px solid #f6a009}
@@ -277,31 +269,46 @@ h2:after{content:'';display:block;width:76px;height:3px;background:var(--blue);m
 #method .cards i{top:15px;right:0}
 #method .cards b{padding-right:23px}
 #method .cards{margin:0 0 8px}
-@media(max-width:900px){.clips{grid-template-columns:1fr 1fr;gap:18px 12px}}
-@media(max-width:600px){.clips{grid-template-columns:1fr}.trailkey{font-size:12px;gap:12px}#replays .slideNav div{flex-direction:column;gap:0}}
+@media(max-width:600px){.trailkey{font-size:12px;gap:12px}#replays .slideNav div{flex-direction:column;gap:0}}
 
-.caseTabs{display:flex;flex-wrap:wrap;justify-content:center;gap:2px clamp(12px,3vw,32px);border-bottom:1px solid var(--line);margin-bottom:14px}
-.caseTabs button{font-size:15px;color:var(--muted);padding:7px 0 10px;border-bottom:3px solid transparent}
+.caseTabs{display:flex;flex-wrap:wrap;justify-content:center;gap:2px clamp(12px,3vw,32px);margin-bottom:14px}
+.caseTabs button{font-size:16px;color:var(--muted);padding:7px 0 10px;border-bottom:3px solid transparent}
 .caseTabs button[aria-pressed=true]{color:var(--blue);border-color:var(--blue);font-weight:650}
-.caseLabels{display:grid;grid-template-columns:1fr 1fr;font-size:15px;padding:0 0 6px}
-.caseLabels b{font-weight:550}
-.caseLabels b+b{padding-left:7px}
 .caseWindow{overflow:hidden;position:relative;border-radius:7px;touch-action:pan-y pinch-zoom;background:#17202a}
 .caseTrack{position:relative}
-.caseTrack:after{position:absolute;inset:0 auto 0 50%;width:8px;margin-left:-4px;background:#fff;content:'';pointer-events:none}
+.caseTrack:after{position:absolute;inset:0 auto 0 50%;width:12px;margin-left:-6px;background:#fff;content:'';pointer-events:none}
 .caseTrack video{width:100%;display:block;aspect-ratio:8/3}
 .caseTrack canvas{display:none}
 .oldCase{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .caseInfo{display:flex;align-items:center;justify-content:space-between;font-size:15px;margin-top:10px}
 .caseInfo b{color:#a13a25;font-weight:600}
-#failures input{flex:1;min-width:40px}
-#failures output{white-space:nowrap}
+.controls output{white-space:nowrap}
 @media(max-width:640px){
  .caseTabs button{font-size:12px;padding:5px 0}
  .caseTabs{gap:0 10px}
- .caseLabels{display:none}
  .caseTrack video{aspect-ratio:4/3;object-fit:cover;object-position:left}
  .caseTrack canvas{display:block;width:100%;height:auto;background-size:200% 100%;background-position:right}
  .caseTrack:after{inset:50% 0 auto;width:100%;height:4px;margin:-2px 0 0}
  .caseInfo{font-size:13px}
+}
+
+.caseLabels{pointer-events:none;position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.caseLabels b{color:white;padding:10px 14px;font-size:clamp(13px,1.35vw,16px);font-weight:650;text-shadow:0 1px 5px #121c2855;background:linear-gradient(#0c121ab8,transparent 65px);border-radius:7px;box-shadow:0 0 0 6px white}
+.caseTabs button:hover,.slideNav button:hover{text-decoration:none}
+.caseTabs button:hover{color:var(--blue)}
+.caseCount{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.caseNote:not(:empty){display:inline-block;margin-left:12px}
+#tasks .trailkey{margin:0}
+#tasks .caseInfo{margin-bottom:32px}
+@media(max-width:640px){
+ .caseLabels{grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:6px}
+ .caseLabels b{padding:8px 10px;box-shadow:0 0 0 3px white;background:linear-gradient(#0c121ab8,transparent 48px)}
+ .caseTabs{gap:2px 10px}
+ .caseTabs button{font-size:clamp(11px,3.1vw,13px);min-height:36px}
+ .caseCount{font-size:12px}
+ #tasks .slideNav div{flex-direction:column;gap:0}
+ #tasks .slideNav strong{font-size:13px}
+ .caseNote:not(:empty){display:block;margin-left:0;font-size:12px}
+ .caseLink{white-space:nowrap}
+ .caseInfo{gap:10px;flex-wrap:wrap}
 }

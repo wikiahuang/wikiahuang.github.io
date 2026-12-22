@@ -192,14 +192,38 @@ const failureCases=[
     "end": 9.22
   }
 ];
-{
-  const root=document.getElementById('failures'), find=s=>root.querySelector(s);
+const expertDemos=[
+  {"id": "t0", "scene": "840025", "category": "Conversation", "start": 0, "end": 12.4, "people": 2},
+  {"id": "t1", "scene": "839911", "category": "Conversation", "start": 0, "end": 15.3, "people": 3},
+  {"id": "t3", "scene": "841867", "category": "Conversation", "start": 0, "end": 13.0, "people": 2},
+  {"id": "t19", "scene": "839888", "category": "Conversation", "start": 0, "end": 13.2, "people": 3},
+  {"id": "t9", "scene": "840116", "category": "Conversation", "start": 0, "end": 11.3, "people": 2},
+  {"id": "e0", "scene": "841783", "category": "Encounter", "start": 0, "end": 9.7, "people": 1},
+  {"id": "x426", "scene": "840043", "category": "Encounter", "start": 0, "end": 6.5, "people": 1},
+  {"id": "e67", "scene": "839926", "category": "Encounter", "start": 0, "end": 10.3, "people": 1},
+  {"id": "x32", "scene": "839887", "category": "Encounter", "start": 0, "end": 5.9, "people": 1},
+  {"id": "x158", "scene": "839934", "category": "Encounter", "start": 0, "end": 6.5, "people": 1},
+  {"id": "b84", "scene": "839903", "category": "Bottleneck", "start": 0, "end": 9.3, "people": 1},
+  {"id": "b256", "scene": "840010", "category": "Bottleneck", "start": 0, "end": 11.7, "people": 1},
+  {"id": "b50", "scene": "839892", "category": "Bottleneck", "start": 0, "end": 10.9, "people": 1},
+  {"id": "b119", "scene": "839940", "category": "Bottleneck", "start": 0, "end": 16.3, "people": 1},
+  {"id": "q2", "scene": "840139", "category": "Queue", "start": 0, "end": 13.8, "people": 5},
+  {"id": "q8", "scene": "839984", "category": "Queue", "start": 0, "end": 12.9, "people": 5},
+  {"id": "q5", "scene": "840118", "category": "Queue", "start": 0, "end": 19.8, "people": 4},
+  {"id": "q20", "scene": "840119", "category": "Queue", "start": 0, "end": 19.9, "people": 5},
+  {"id": "q17", "scene": "840120", "category": "Queue", "start": 0, "end": 21.1, "people": 4},
+  {"id": "c156", "scene": "839953", "category": "Composite", "start": 0, "end": 21.9, "people": 10},
+  {"id": "c53", "scene": "841576", "category": "Composite", "start": 0, "end": 22.9, "people": 9}
+];
+function mountGallery(id, items, folder){
+  const expert=id==="tasks";
+  const root=document.getElementById(id), find=s=>root.querySelector(s);
   const tabs=[...root.querySelectorAll('.caseTabs button')];
   const player=find('video'), windowEl=find('.caseWindow'), track=find('.caseTrack');
   const mobile=matchMedia('(max-width:640px)'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const map=find('canvas'), paint=map.getContext('2d'), seek=find('input'), play=find('.casePlay');
-  const groups=tabs.map(tab=>failureCases.filter(c=>c.category===tab.textContent));
-  let group=0,index=0,active=false,paused=false,timer,frame,start;
+  const groups=tabs.map(tab=>items.filter(c=>c.category===tab.textContent));
+  let resume=false,group=0,index=0,active=false,paused=false,timer,frame,start;
   function tick(){
     if(mobile.matches && player.readyState>=2)paint.drawImage(player,960,0,960,720,0,0,960,720);
     seek.value=player.currentTime;
@@ -208,6 +232,13 @@ const failureCases=[
   }
   function pause(){
     clearTimeout(timer);cancelAnimationFrame(frame);player.pause();
+  }
+  const nextPoster=new Image();
+  function warmNext(){
+    if(navigator.connection?.saveData)return;
+    const next=groups[group][index+1]||groups[(group+1)%groups.length][0];
+    const tag=(!expert&&next.category==='Composite')?'?v=expert17':'';
+    nextPoster.src='media/'+folder+'/'+next.id+'.jpg'+tag;
   }
   function run(){
     if(!active || paused || document.hidden)return;
@@ -221,7 +252,7 @@ const failureCases=[
   }
   function controls(){
     play.textContent=player.paused?'▶':'Ⅱ';
-    play.setAttribute('aria-label',player.paused?'Play failure replay':'Pause failure replay');
+    play.setAttribute('aria-label',player.paused?'Play replay':'Pause replay');
   }
   function animate(dir){
     if(!dir||reduced.matches||player.readyState<2)return;
@@ -241,17 +272,28 @@ const failureCases=[
   }
   function show(g,i,dir){
     pause();animate(dir);group=g;index=i;paused=false;
-    const c=groups[g][i],file='media/cases/'+c.id;
+    const c=groups[g][i],file='media/'+folder+'/'+c.id;
+    const version=(!expert && c.category==='Composite')?'?v=expert17':'';
     tabs.forEach((t,n)=>t.setAttribute('aria-pressed',n===group));
-    find('strong').textContent='Scene '+c.scene;
+    let detail='';
+    if(expert){
+      if(c.category==='Conversation')detail=c.people===2?'Two people':'Three people';
+      if(c.category==='Queue'||c.category==='Composite')detail=c.people+' people';
+      if(c.category==='Encounter')detail=c.id.startsWith('e')?'Head-on':'Crossing';
+    }
+    find('strong').textContent='Scene '+c.scene+(detail?' · '+detail:'');
     find('.caseCount').textContent=(i+1)+' / '+groups[g].length;
-    find('.outcome').textContent=c.outcome;
-    find('.caseLink').href=file+'.mp4';
+    if(!expert){
+      find('.outcome').textContent=c.outcome;
+      find('.caseNote').textContent=c.id==='social_phone_839877_08'?'Background seating adapted for this replay.':'';
+    }
+    find('.caseLink').href=file+'.mp4'+version;
+    find('.caseLink').setAttribute('aria-label','Open full-size replay of scene '+c.scene);
     seek.max=(c.end-c.start).toFixed(2);seek.value=0;
-    map.style.backgroundImage='url('+file+'.jpg)';paint.clearRect(0,0,960,720);
-    player.poster=file+'.jpg';player.src=file+'.mp4';
-    player.setAttribute('aria-label',c.category+', scene '+c.scene+', '+c.outcome);
-    player.load();tick();run();
+    map.style.backgroundImage='url('+file+'.jpg'+version+')';paint.clearRect(0,0,960,720);
+    player.poster=file+'.jpg'+version;player.src=file+'.mp4'+version;
+    player.setAttribute('aria-label',c.category+', scene '+c.scene+', '+(expert?'expert demonstration':c.outcome));
+    player.load();tick();controls();run();
   }
   function move(dir){
     let g=group,i=index+dir;
@@ -263,13 +305,20 @@ const failureCases=[
   find('.casePrev').onclick=()=>move(-1);
   find('.caseNext').onclick=()=>move(1);
   play.onclick=toggle;
+  root.addEventListener('keydown',e=>{
+    if(e.target===seek || e.altKey || e.ctrlKey || e.metaKey)return;
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}
+  });
   find('.caseAgain').onclick=()=>{pause();player.currentTime=0;paused=false;run()};
+  seek.onpointerdown=()=>{resume=!player.paused};
+  seek.onchange=()=>{if(resume){paused=false;run()}resume=false};
   seek.oninput=()=>{paused=true;pause();player.currentTime=+seek.value;tick()};
   player.onloadeddata=player.onseeked=tick;
-  player.onplay=()=>{controls();cancelAnimationFrame(frame);function paintFrame(){tick();if(!player.paused)frame=requestAnimationFrame(paintFrame)}paintFrame()};
+  player.onplay=()=>{warmNext();controls();cancelAnimationFrame(frame);function paintFrame(){tick();if(!player.paused)frame=requestAnimationFrame(paintFrame)}paintFrame()};
   player.onpause=controls;
   player.onended=()=>{tick();timer=setTimeout(()=>{if(active&&!paused&&!document.hidden)move(1)},850)};
   track.ontouchstart=e=>{start=e.touches[0]};
+  track.ontouchcancel=()=>{start=null};
   track.ontouchend=e=>{
     if(!start)return;
     const t=e.changedTouches[0],dx=t.clientX-start.clientX;
@@ -278,9 +327,15 @@ const failureCases=[
   };
   mobile.addEventListener('change',tick);
   document.addEventListener('visibilitychange',()=>document.hidden?pause():run());
-  show(0,0,0);
+  const initial=new URLSearchParams(location.search).get(expert?'expert':'failure');
+  const startGroup=groups.findIndex(list=>list.some(c=>c.id===initial||c.scene===initial));
+  if(startGroup<0)show(0,0,0);
+  else show(startGroup,groups[startGroup].findIndex(c=>c.id===initial||c.scene===initial),0);
   new IntersectionObserver(([e])=>{
     active=e.intersectionRatio>=.3;
     if(active)run();else pause();
   },{threshold:[0,.3]}).observe(windowEl);
 }
+
+mountGallery('tasks',expertDemos,'experts17');
+mountGallery('failures',failureCases,'cases');

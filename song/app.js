@@ -39,21 +39,3 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
 const links=[...nav.children];
 function mark(){let current=links.filter(l=>$(l.hash).getBoundingClientRect().top<150).pop();links.forEach(l=>l.classList.toggle('on',l===current))}
 addEventListener('scroll',mark,{passive:true});mark();
-
-{
-  const clips=document.querySelectorAll('.clips video');
-  const observer=new IntersectionObserver(entries=>{
-    for(const {target:v,isIntersecting,intersectionRatio} of entries){
-      if(isIntersecting && intersectionRatio>=.25)v.play().catch(()=>{});
-      else if(!document.fullscreenElement)v.pause();
-    }
-  },{threshold:.25});
-  clips.forEach(v=>{
-    observer.observe(v);
-    const stamp=v.parentElement.querySelector('time');
-    if(stamp)v.addEventListener('timeupdate',()=>{
-      const t=Math.min(v.currentTime, Math.max(0,v.duration-.08));
-      stamp.textContent=(Number(v.parentElement.dataset.start)+t).toFixed(1)+' s';
-    });
-  });
-}

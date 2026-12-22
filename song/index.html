@@ -5,9 +5,9 @@
 <title>SONG — A Scenario-Driven Benchmark for Visual Social Navigation</title>
 <meta name="description" content="Can robots navigate around people without interrupting them? Explore four navigation tasks, five visual policies and physical trials on a Unitree Go2.">
 <link rel="canonical" href="https://wikiahuang.github.io/song/"><meta property="og:image" content="https://wikiahuang.github.io/song/media/cover-hd.jpg?v=3"><meta property="og:title" content="SONG · Visual Social Navigation"><meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="site.css?v=gallery16">
-<script defer src="data.js"></script><script defer src="app.js?v=motion15"></script><script defer src="trials.js?v=bench14"></script><script defer src="viewer.js?v=motion15"></script><script defer src="field.js?v=motion15"></script>
-<script defer src="cases.js?v=gallery16"></script>
+<link rel="stylesheet" href="site.css?v=expert17">
+<script defer src="data.js"></script><script defer src="app.js?v=expert17"></script><script defer src="trials.js?v=bench14"></script><script defer src="viewer.js?v=motion15"></script><script defer src="field.js?v=motion15"></script>
+<script defer src="cases.js?v=expert17"></script>
 </head>
 <body id="top">
 <main>
@@ -53,17 +53,19 @@
 <div class="method"><div class="steps">
 <div><h4>Scenes and avatars</h4><p>We represent 200 indoor scenes and 247 human avatars with 3D Gaussian splatting. LHM++ reconstructs animatable avatars from images. We refine 73 Kimodo motion clips across 20 actions and reuse them across avatars.</p></div>
 <div><h4>Pedestrian activities</h4><p>A vision-language model reads a semantic map and proposes activities, such as browsing an aisle and joining a checkout queue. Path planning and local collision avoidance coordinate the pedestrians.</p></div>
-<div><h4>Expert demonstrations</h4><p>An expert uses the map and pedestrian states to plan demonstrations. Our training set includes 8,731 trajectories with pedestrians and 8,725 without. The overhead videos replay the expert’s recorded poses.</p></div>
+<div><h4>Expert demonstrations</h4><p>An expert uses the map and pedestrian states to plan demonstrations. Our training set includes 8,731 trajectories with pedestrians and 8,725 without.</p></div>
 </div></div>
-<div class="clips" id="tasks">
-<figure><video loop muted playsinline controls preload="none" poster="media/routes/expert0.jpg" src="media/routes/expert0.mp4" aria-label="Head-on encounter, scene 841783"></video><figcaption><b>Head-on encounter</b><span>841783</span></figcaption></figure>
-<figure><video loop muted playsinline controls preload="none" poster="media/routes/expert1.jpg" src="media/routes/expert1.mp4" aria-label="Bottleneck, scene 839903"></video><figcaption><b>Bottleneck</b><span>839903</span></figcaption></figure>
-<figure><video loop muted playsinline controls preload="none" poster="media/routes/expert2.jpg" src="media/routes/expert2.mp4" aria-label="Conversation, scene 839911"></video><figcaption><b>Conversation</b><span>839911</span></figcaption></figure>
-<figure><video loop muted playsinline controls preload="none" poster="media/routes/expert4.jpg" src="media/routes/expert4.mp4" aria-label="Queue, scene 840139"></video><figcaption><b>Queue</b><span>840139</span></figcaption></figure>
-<figure><video loop muted playsinline controls preload="none" poster="media/routes/expert3.jpg" src="media/routes/expert3.mp4" aria-label="Composite, scene 840117"></video><figcaption><b>Composite</b><span>840117</span></figcaption></figure>
-<figure><video loop muted playsinline controls preload="none" poster="media/routes/expert5.jpg" src="media/routes/expert5.mp4" aria-label="Composite, scene 840064"></video><figcaption><b>Composite</b><span>840064</span></figcaption></figure>
+<div id="tasks" role="region" aria-label="Expert demonstrations">
+<div class="caseTabs" role="group" aria-label="Expert scenario"><button>Conversation</button><button>Encounter</button><button>Bottleneck</button><button>Queue</button><button>Composite</button></div>
+<div class="slideNav"><button class="casePrev" aria-label="Previous demonstration">←</button><div aria-live="polite" aria-atomic="true"><strong></strong><span class="caseCount"></span></div><button class="caseNext" aria-label="Next demonstration">→</button></div>
+<div class="caseWindow">
+<div class="caseTrack">
+<video muted playsinline preload="metadata"></video>
+<canvas width="960" height="720" aria-label="Overhead replay"></canvas>
+</div><div class="caseLabels"><b>Onboard view</b><b>Expert trajectory</b></div></div>
+<div class="controls"><button class="casePlay" aria-label="Play demonstration replay">▶</button><input type="range" min="0" step=".01" value="0" aria-label="Expert replay position"><output></output><button class="caseAgain" aria-label="Restart demonstration">↺</button></div>
+<div class="caseInfo"><p class="trailkey"><span>Expert trajectory</span><span>Pedestrians</span></p><a class="caseLink" target="_blank" rel="noopener">Full size ↗</a></div>
 </div>
-<p class="trailkey"><span>Expert trajectory</span><span>Pedestrians</span></p>
 <p class="lead">SONG tests navigation in 40 held-out scenes. Of 1,029 episodes, 629 isolate a single interaction and 400 combine several interactions along a route.</p>
 <div class="cards" id="cards"></div>
 <p class="note">Select a task for its success criteria. Every task requires collision-free arrival within 1 m of the goal in 60 seconds.</p>
@@ -93,15 +95,14 @@
 <section class="wrap" id="failures">
 <h2>NavDP Failure Cases After Fine-Tuning</h2>
 <div class="caseTabs" role="group" aria-label="Failure scenario"><button>Composite</button><button>Encounter</button><button>Bottleneck</button><button>Conversation</button><button>Queue</button></div>
-<div class="slideNav"><button class="casePrev" aria-label="Previous failure">←</button><div><strong></strong><span class="caseCount"></span></div><button class="caseNext" aria-label="Next failure">→</button></div>
-<div class="caseLabels"><b>Onboard view</b><b>Overhead view</b></div>
+<div class="slideNav"><button class="casePrev" aria-label="Previous failure">←</button><div aria-live="polite" aria-atomic="true"><strong></strong><span class="caseCount"></span></div><button class="caseNext" aria-label="Next failure">→</button></div>
 <div class="caseWindow">
 <div class="caseTrack">
 <video muted playsinline preload="metadata"></video>
 <canvas width="960" height="720" aria-label="Overhead replay"></canvas>
-</div></div>
+</div><div class="caseLabels"><b>Onboard view</b><b>Overhead view</b></div></div>
 <div class="controls"><button class="casePlay" aria-label="Play failure replay">▶</button><input type="range" min="0" step=".01" value="0" aria-label="Failure replay position"><output></output><button class="caseAgain" aria-label="Restart failure">↺</button></div>
-<div class="caseInfo"><b class="outcome"></b><a class="caseLink" target="_blank" rel="noopener">Full size ↗</a></div>
+<div class="caseInfo"><div><b class="outcome"></b><small class="caseNote"></small></div><a class="caseLink" target="_blank" rel="noopener">Full size ↗</a></div>
 </section>
 </main>
 <footer><div class="wrap"><div><b>SONG</b> &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2607.25219">Original preprint ↗</a></div><small>* Equal contribution &nbsp; † Corresponding author<br>Figures and results from the revised study.</small><a href="#top">Back to top ↑</a></div></footer>
