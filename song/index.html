@@ -5,8 +5,9 @@
 <title>SONG — A Scenario-Driven Benchmark for Visual Social Navigation</title>
 <meta name="description" content="Can robots navigate around people without interrupting them? Explore four navigation tasks, five visual policies and physical trials on a Unitree Go2.">
 <link rel="canonical" href="https://wikiahuang.github.io/song/"><meta property="og:image" content="https://wikiahuang.github.io/song/media/cover-hd.jpg?v=3"><meta property="og:title" content="SONG · Visual Social Navigation"><meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="site.css?v=motion15">
+<link rel="stylesheet" href="site.css?v=gallery16">
 <script defer src="data.js"></script><script defer src="app.js?v=motion15"></script><script defer src="trials.js?v=bench14"></script><script defer src="viewer.js?v=motion15"></script><script defer src="field.js?v=motion15"></script>
+<script defer src="cases.js?v=gallery16"></script>
 </head>
 <body id="top">
 <main>
@@ -90,19 +91,17 @@
 <details><summary>Evaluation protocol</summary><p>Each simulation checkpoint runs on the same 1,029 episodes across 40 held-out scenes and three seeds. Scanned sites use 62 episodes and one seed. Overall success weights each episode equally. Four of the five policies improve overall at scanned sites.</p><p>For the quantitative comparisons, replanning frequencies in simulation time are 5 Hz for NavDP, 10 Hz for SocialNav, 15 Hz for FlowNav, 1.7 Hz for CityWalker and 4 Hz for NoMaD. We interpolate poses and check collisions at 50 Hz, with speeds capped at 0.7 m/s and 0.6 rad/s.</p></details>
 </section>
 <section class="wrap" id="failures">
-<h2>Failure Cases in Composite Navigation</h2>
-<p class="lead">Fine-tuned NavDP completed 150 of 1,200 runs across 400 routes and three seeds. Collisions accounted for 999 of the 1,050 failures. In other cases, the robot stopped making progress or crossed a group’s shared space.</p>
-<div class="clips">
-<figure data-start="11.36"><time>11.4 s</time><video loop muted playsinline controls preload="none" poster="media/failures/navdp-840178.jpg" src="media/failures/navdp-840178.mp4" aria-label="Pedestrian collision, scene 840178"></video><figcaption><b>Pedestrian collision</b><span>840178</span></figcaption></figure>
-<figure data-start="0.04"><time>0.0 s</time><video loop muted playsinline controls preload="none" poster="media/failures/navdp-840137.jpg" src="media/failures/navdp-840137.mp4" aria-label="Obstacle collision, scene 840137"></video><figcaption><b>Obstacle collision</b><span>840137</span></figcaption></figure>
-<figure data-start="7.1"><time>7.1 s</time><video loop muted playsinline controls preload="none" poster="media/failures/navdp-840013.jpg" src="media/failures/navdp-840013.mp4" aria-label="Group intrusion, scene 840013"></video><figcaption><b>Group intrusion</b><span>840013</span></figcaption></figure>
-<figure data-start="1.5"><time>1.5 s</time><video loop muted playsinline controls preload="none" poster="media/failures/navdp-840130.jpg" src="media/failures/navdp-840130.mp4" aria-label="Pedestrian collision, scene 840130"></video><figcaption><b>Pedestrian collision</b><span>840130</span></figcaption></figure>
-<figure data-start="30.54"><time>30.5 s</time><video loop muted playsinline controls preload="none" poster="media/failures/navdp-841587.jpg" src="media/failures/navdp-841587.mp4" aria-label="Stall, scene 841587"></video><figcaption><b>Stall</b><span>841587</span></figcaption></figure>
-<figure data-start="4.94"><time>4.9 s</time><video loop muted playsinline controls preload="none" poster="media/failures/navdp-840522.jpg" src="media/failures/navdp-840522.mp4" aria-label="Pedestrian collision, scene 840522"></video><figcaption><b>Pedestrian collision</b><span>840522</span></figcaption></figure>
-<figure data-start="3.94"><time>3.9 s</time><video loop muted playsinline controls preload="none" poster="media/failures/navdp-839878.jpg" src="media/failures/navdp-839878.mp4" aria-label="Group intrusion, scene 839878"></video><figcaption><b>Group intrusion</b><span>839878</span></figcaption></figure>
-<figure data-start="5.76"><time>5.8 s</time><video loop muted playsinline controls preload="none" poster="media/failures/navdp-839882.jpg" src="media/failures/navdp-839882.mp4" aria-label="Pedestrian collision, scene 839882"></video><figcaption><b>Pedestrian collision</b><span>839882</span></figcaption></figure>
-<figure data-start="6.12"><time>6.1 s</time><video loop muted playsinline controls preload="none" poster="media/failures/navdp-840145.jpg" src="media/failures/navdp-840145.mp4" aria-label="Obstacle collision, scene 840145"></video><figcaption><b>Obstacle collision</b><span>840145</span></figcaption></figure>
-</div>
+<h2>NavDP Failure Cases After Fine-Tuning</h2>
+<div class="caseTabs" role="group" aria-label="Failure scenario"><button>Composite</button><button>Encounter</button><button>Bottleneck</button><button>Conversation</button><button>Queue</button></div>
+<div class="slideNav"><button class="casePrev" aria-label="Previous failure">←</button><div><strong></strong><span class="caseCount"></span></div><button class="caseNext" aria-label="Next failure">→</button></div>
+<div class="caseLabels"><b>Onboard view</b><b>Overhead view</b></div>
+<div class="caseWindow">
+<div class="caseTrack">
+<video muted playsinline preload="metadata"></video>
+<canvas width="960" height="720" aria-label="Overhead replay"></canvas>
+</div></div>
+<div class="controls"><button class="casePlay" aria-label="Play failure replay">▶</button><input type="range" min="0" step=".01" value="0" aria-label="Failure replay position"><output></output><button class="caseAgain" aria-label="Restart failure">↺</button></div>
+<div class="caseInfo"><b class="outcome"></b><a class="caseLink" target="_blank" rel="noopener">Full size ↗</a></div>
 </section>
 </main>
 <footer><div class="wrap"><div><b>SONG</b> &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2607.25219">Original preprint ↗</a></div><small>* Equal contribution &nbsp; † Corresponding author<br>Figures and results from the revised study.</small><a href="#top">Back to top ↑</a></div></footer>

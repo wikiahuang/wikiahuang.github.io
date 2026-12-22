@@ -279,3 +279,29 @@ h2:after{content:'';display:block;width:76px;height:3px;background:var(--blue);m
 #method .cards{margin:0 0 8px}
 @media(max-width:900px){.clips{grid-template-columns:1fr 1fr;gap:18px 12px}}
 @media(max-width:600px){.clips{grid-template-columns:1fr}.trailkey{font-size:12px;gap:12px}#replays .slideNav div{flex-direction:column;gap:0}}
+
+.caseTabs{display:flex;flex-wrap:wrap;justify-content:center;gap:2px clamp(12px,3vw,32px);border-bottom:1px solid var(--line);margin-bottom:14px}
+.caseTabs button{font-size:15px;color:var(--muted);padding:7px 0 10px;border-bottom:3px solid transparent}
+.caseTabs button[aria-pressed=true]{color:var(--blue);border-color:var(--blue);font-weight:650}
+.caseLabels{display:grid;grid-template-columns:1fr 1fr;font-size:15px;padding:0 0 6px}
+.caseLabels b{font-weight:550}
+.caseLabels b+b{padding-left:7px}
+.caseWindow{overflow:hidden;position:relative;border-radius:7px;touch-action:pan-y pinch-zoom;background:#17202a}
+.caseTrack{position:relative}
+.caseTrack:after{position:absolute;inset:0 auto 0 50%;width:8px;margin-left:-4px;background:#fff;content:'';pointer-events:none}
+.caseTrack video{width:100%;display:block;aspect-ratio:8/3}
+.caseTrack canvas{display:none}
+.oldCase{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.caseInfo{display:flex;align-items:center;justify-content:space-between;font-size:15px;margin-top:10px}
+.caseInfo b{color:#a13a25;font-weight:600}
+#failures input{flex:1;min-width:40px}
+#failures output{white-space:nowrap}
+@media(max-width:640px){
+ .caseTabs button{font-size:12px;padding:5px 0}
+ .caseTabs{gap:0 10px}
+ .caseLabels{display:none}
+ .caseTrack video{aspect-ratio:4/3;object-fit:cover;object-position:left}
+ .caseTrack canvas{display:block;width:100%;height:auto;background-size:200% 100%;background-position:right}
+ .caseTrack:after{inset:50% 0 auto;width:100%;height:4px;margin:-2px 0 0}
+ .caseInfo{font-size:13px}
+}
