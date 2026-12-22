@@ -1,0 +1,68 @@
+#assets{margin:32px 0 58px;scroll-margin-top:10px}
+#assets [hidden]{display:none}
+#assets .caseTabs{margin-bottom:20px;gap:36px}
+#assets .caseTabs button{font-size:18px}
+#assets .caseTabs span{font-weight:450;font-size:.8em;margin-left:3px}
+.libraryLayout{display:grid;grid-template-columns:34% minmax(0,1fr);gap:clamp(16px,3.5vw,48px);align-items:center}
+.libStage{background:#f7f7f7;position:relative;height:clamp(330px,36vw,442px);border-radius:8px;overflow:hidden;display:grid;place-items:center}
+.libStage canvas{height:100%;width:100%;position:absolute;object-fit:contain;cursor:grab;touch-action:pan-y;outline-offset:-3px}
+.libStage canvas:active{cursor:grabbing}
+.libStage video{max-height:100%;object-fit:contain;position:absolute}
+.libMotion .libStage{background:#f2f2f2}
+.libHint{position:absolute;bottom:12px;left:15px;font-size:12px;color:#47545c;pointer-events:none}
+.libHead,.libFoot,.libSelection{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:14px;gap:10px;font-variant-numeric:tabular-nums}
+.libHead{margin-bottom:14px}
+.libHead div,.libVariants{display:flex;align-items:center;gap:8px}
+.libHead button,.libToggle{font-size:21px;border-radius:50%;width:36px;height:36px;line-height:1;border:1px solid var(--line);display:grid;place-items:center}
+.libHead button:hover,.libToggle:hover{background:var(--blue);color:white;text-decoration:none}
+.libToggle{position:absolute;bottom:12px;right:12px;font-size:15px;font-weight:700}
+.libGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.libGrid button{border-radius:6px;overflow:hidden;background:#f7f7f7;transition:box-shadow .18s;position:relative;aspect-ratio:3/5}
+.libGrid button[aria-pressed=true]{box-shadow:0 0 0 2px var(--blue)}
+.libGrid button:hover{box-shadow:0 0 0 2px #83b1d0;text-decoration:none}
+.libGrid img{height:100%;object-fit:contain}
+.libFoot{margin-top:14px;min-height:32px;font-size:13px}
+.libSelection{margin-top:10px;font-size:13px}
+.libSelection strong{font-weight:600;color:var(--ink);font-size:16px}
+.libAll{font-weight:550}
+.libMotion .libGrid{grid-template-columns:repeat(4,minmax(0,1fr));align-content:start}
+.libMotion .libGrid button{aspect-ratio:auto;background:#f2f2f2;display:grid;grid-template-rows:auto 33px;justify-items:center;color:var(--ink)}
+.libMotion .libGrid img{aspect-ratio:1;height:auto;max-width:132px}
+.libMotion .libGrid span{align-self:center;font-size:13px;line-height:1.2;letter-spacing:-.01em;padding:0 4px 4px}
+.libMotion .libGrid button[aria-pressed=true]{color:var(--blue);font-weight:600}
+.libVariants button{min-width:30px;height:30px;border:1px solid var(--line);border-radius:5px}
+.libVariants button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.libStatus{white-space:nowrap}
+.libMotion .libPicker{align-self:start}
+.libMotion .libGrid:has(button:last-child:nth-child(4)){padding-bottom:calc(min(132px,(100% - 30px)/4) + 43px)}
+@media(max-width:850px){
+ .libGrid{gap:7px}
+ .libMotion .libGrid span{font-size:11px}
+ .libStage{height:315px}
+ .libHint{font-size:11px;bottom:6px;left:9px}
+ .libToggle{bottom:7px;right:7px}
+ .libSelection strong{font-size:14px}
+ .libVariants{gap:5px}
+}
+@media(max-width:700px){
+ .libraryLayout{grid-template-columns:1fr;gap:12px}
+ .libStage{height:clamp(222px,35vh,316px)}
+ .libHead{margin-bottom:9px}
+ .libGrid{gap:6px}
+ .libMotion .libGrid span{font-size:11px}
+ .libMotion .libGrid img{max-width:90px}
+ .libMotion .libGrid:has(button:last-child:nth-child(4)){padding-bottom:calc(min(90px,(100% - 18px)/4) + 39px)}
+ #assets{margin:24px auto 44px}
+ #assets .caseTabs{gap:26px;margin-bottom:13px}
+ #assets .caseTabs button{font-size:16px}
+ .libFoot,.libSelection{margin-top:8px;font-size:12px}
+ .libMotion .libFoot{flex-wrap:wrap}
+ .libStatus{white-space:normal}
+ .libVariants button{height:28px;min-width:27px}
+ .libHint{left:8px;font-size:10px}
+}
+#assets video{aspect-ratio:1;background:#f2f2f2}
+#assets canvas{aspect-ratio:auto;background:transparent}
+.libGrid button[aria-pressed=true]:hover{box-shadow:0 0 0 2px var(--blue)}
+.libGrid button:focus-visible,.libStage canvas:focus-visible{outline:2px solid var(--blue)}
+@media(prefers-reduced-motion:reduce){.libGrid button{transition:none}}

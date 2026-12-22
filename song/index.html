@@ -6,6 +6,8 @@
 <meta name="description" content="Can robots navigate around people without interrupting them? Explore four navigation tasks, five visual policies and physical trials on a Unitree Go2.">
 <link rel="canonical" href="https://wikiahuang.github.io/song/"><meta property="og:image" content="https://wikiahuang.github.io/song/media/cover-hd.jpg?v=3"><meta property="og:title" content="SONG · Visual Social Navigation"><meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="site.css?v=expert17">
+<link rel="stylesheet" href="library.css?v=19">
+<script defer src="library.js?v=19"></script>
 <script defer src="data.js"></script><script defer src="app.js?v=expert17"></script><script defer src="trials.js?v=bench14"></script><script defer src="viewer.js?v=motion15"></script><script defer src="field.js?v=motion15"></script>
 <script defer src="cases.js?v=expert18"></script>
 </head>
@@ -51,10 +53,42 @@
 <h3 class="part">Scenes, avatars and expert demonstrations</h3>
 <a href="media/pipeline.jpg" target="_blank"><img class="pipeline" src="media/pipeline.jpg" alt="SONG pipeline from 200 Gaussian scenes and 247 avatars through activity generation to demonstrations and evaluation"></a>
 <div class="method"><div class="steps">
-<div><h4>Scenes and avatars</h4><p>We represent 200 indoor scenes and 247 human avatars with 3D Gaussian splatting. LHM++ reconstructs animatable avatars from images. We refine 73 Kimodo motion clips across 20 actions and reuse them across avatars.</p></div>
+<div><h4>Scenes and avatars</h4><p>We represent 200 indoor scenes and 247 human avatars with 3D Gaussian splatting. LHM++ reconstructs animatable avatars from images. A library of 73 motion clips covers 20 everyday actions, each reusable across avatars.</p></div>
 <div><h4>Pedestrian activities</h4><p>A vision-language model reads a semantic map and proposes activities, such as browsing an aisle and joining a checkout queue. Path planning and local collision avoidance coordinate the pedestrians.</p></div>
 <div><h4>Expert demonstrations</h4><p>An expert uses the map and pedestrian states to plan demonstrations. Our training set includes 8,731 trajectories with pedestrians and 8,725 without.</p></div>
 </div></div>
+<div id="assets" role="region" aria-label="SONG asset library">
+  <div class="caseTabs" role="group" aria-label="Asset type">
+    <button aria-pressed="true">Avatars <span>247</span></button>
+    <button aria-pressed="false">Motions <span>73</span></button>
+  </div>
+  <div class="libraryLayout">
+    <div class="libView">
+      <div class="libStage">
+        <canvas width="288" height="480" aria-label="Rotate avatar" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="350" aria-valuenow="0"></canvas>
+        <video hidden muted playsinline preload="none" aria-label="Motion preview"></video>
+        <span class="libHint">↔ Drag to rotate</span>
+        <button class="libToggle" aria-label="Pause rotation">Ⅱ</button>
+      </div>
+      <div class="libSelection" aria-live="polite">
+        <strong></strong><span class="libAngle"></span>
+      </div>
+    </div>
+    <div class="libPicker">
+      <div class="libHead">
+        <span class="libRange"></span>
+        <div><button class="libBack" aria-label="Previous page">←</button><button class="libMore" aria-label="Next page">→</button></div>
+      </div>
+      <div class="libGrid"></div>
+      <div class="libFoot">
+        <button class="libAll">Shuffle avatars</button>
+        <div class="libVariants" hidden></div>
+        <span class="libStatus" role="status"></span>
+      </div>
+    </div>
+  </div>
+</div>
+<h3 class="part">Expert demonstrations</h3>
 <div id="tasks" role="region" aria-label="Expert demonstrations">
 <div class="caseTabs" role="group" aria-label="Expert scenario"><button>Conversation</button><button>Encounter</button><button>Bottleneck</button><button>Queue</button><button>Composite</button></div>
 <div class="slideNav"><button class="casePrev" aria-label="Previous demonstration">←</button><div aria-live="polite" aria-atomic="true"><strong></strong><span class="caseCount"></span></div><button class="caseNext" aria-label="Next demonstration">→</button></div>
