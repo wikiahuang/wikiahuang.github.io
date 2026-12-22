@@ -5,8 +5,8 @@
 <title>SONG — A Scenario-Driven Benchmark for Visual Social Navigation</title>
 <meta name="description" content="Can robots navigate around people without interrupting them? Explore four navigation tasks, five visual policies and physical trials on a Unitree Go2.">
 <link rel="canonical" href="https://wikiahuang.github.io/song/"><meta property="og:image" content="https://wikiahuang.github.io/song/media/cover-hd.jpg?v=3"><meta property="og:title" content="SONG · Visual Social Navigation"><meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="site.css?v=library5">
-<script defer src="data.js"></script><script defer src="app.js"></script><script defer src="trials.js"></script><script defer src="viewer.js?v=field1"></script><script defer src="field.js?v=library5"></script>
+<link rel="stylesheet" href="site.css?v=slides6">
+<script defer src="data.js"></script><script defer src="app.js"></script><script defer src="trials.js"></script><script defer src="viewer.js?v=field1"></script><script defer src="field.js?v=slides6"></script>
 </head>
 <body id="top">
 <main>
@@ -30,17 +30,24 @@
 <h2>NavDP in Real-World Scenes Before and After Fine-Tuning</h2>
 <div class="fieldHead">
 <div id="situations" aria-label="Select a physical trial"><button aria-pressed="true">Conversation</button><button>Crossing</button><button>Bottleneck</button><button>Queue</button><button>Head-on</button></div></div>
-<div class="locations"><label for="fieldSite">52 recordings across 9 scenarios</label><select id="fieldSite"></select></div>
-<p class="plan-key">All 52 recordings include the robot’s view and NavDP’s predictions. <b>Gold</b> marks the selected path and <strong>blue</strong> shows 16 candidates. Each path has 24 waypoints spaced 0.1 s apart.</p>
-<div class="takepick"><select id="take0" aria-label="Before fine-tuning recording"></select><select id="take1" aria-label="After fine-tuning recording"></select></div>
+<div class="slideNav">
+<button id="fieldPrev" aria-label="Previous comparison">←</button>
+<div><strong id="slideName">Site C · Two people</strong><span id="slideIndex"></span></div>
+<button id="fieldNext" aria-label="Next comparison">→</button>
+</div>
+<div id="fieldWindow" role="region" aria-label="Real-world navigation comparisons" aria-roledescription="carousel">
 <div class="physical">
-<figure><video muted playsinline preload="auto" poster="media/plan-conversation0.jpg?v=library5" src="media/plan-conversation0.mp4?v=library5" aria-label="Go2 before fine-tuning"></video><figcaption>Before fine-tuning</figcaption></figure>
-<figure><video muted playsinline preload="auto" poster="media/plan-conversation1.jpg?v=library5" src="media/plan-conversation1.mp4?v=library5" aria-label="Go2 after fine-tuning"></video><figcaption>After fine-tuning on SONG</figcaption></figure>
+<figure><video muted playsinline preload="auto" poster="media/plan-conversation0.jpg?v=slides6" src="media/plan-conversation0.mp4?v=slides6" aria-label="Go2 before fine-tuning"></video><figcaption>Before fine-tuning</figcaption></figure>
+<figure><video muted playsinline preload="auto" poster="media/plan-conversation1.jpg?v=slides6" src="media/plan-conversation1.mp4?v=slides6" aria-label="Go2 after fine-tuning"></video><figcaption>After fine-tuning on SONG</figcaption></figure>
+</div>
 </div>
 <div class="controls"><button id="fieldPlay" aria-label="Play physical trials">▶</button><input id="fieldRange" type="range" aria-label="Scrub physical trials" step="0.01" min="0" value="0" max="13.13"><output id="fieldTime">0.0 / 13.1 s</output><button id="fieldReplay" aria-label="Restart physical trials">↺</button></div>
-<div class="enlarge"><a id="enlarge0" href="media/plan-conversation0.mp4?v=library5" target="_blank" rel="noopener">Before · Full size ↗</a><a id="enlarge1" href="media/plan-conversation1.mp4?v=library5" target="_blank" rel="noopener">After · Full size ↗</a></div>
+<div class="enlarge"><a id="enlarge0" href="media/plan-conversation0.mp4?v=slides6" target="_blank" rel="noopener">Before · Full size ↗</a><a id="enlarge1" href="media/plan-conversation1.mp4?v=slides6" target="_blank" rel="noopener">After · Full size ↗</a></div>
+<details class="pick"><summary>Choose recordings</summary><select id="fieldSite" aria-label="Trial location"></select><div class="takepick"><select id="take0" aria-label="Before fine-tuning recording"></select><select id="take1" aria-label="After fine-tuning recording"></select></div>
+</details>
 <p id="finding" aria-live="polite">Before fine-tuning, the robot walks between two people talking. After fine-tuning, it passes around the outside of the pair.</p>
-<p class="note">Each column shows a separate Go2 trial. Select recordings independently above. The onboard view and waypoint plot use the same recorded camera timestamps. External footage is aligned to robot motion, with approximate timing. Both trials play at real speed, so they can reach the same point at different times. The gold overlay is a perspective guide anchored at the bottom of the image so short paths remain visible. Read distances from the plot on the right. <a href="#real">See all nine trial results ↓</a></p>
+<p class="plan-key"><b>Gold</b> shows NavDP’s selected path. <strong>Blue</strong> shows the 16 candidates. Each path has 24 waypoints at 0.1 s intervals.</p>
+<p class="note">All 52 recordings include the robot’s view and predictions. Each pair plays at real speed and advances when both trials finish. When trial counts differ, some recordings repeat. The camera view and plot share timestamps. External footage is aligned approximately using robot motion. The gold camera overlay is illustrative. Use the plot for distances. <a href="#real">See all nine trial results ↓</a></p>
 </div>
 <section class="wrap" id="method">
 <h2>From scenes to demonstrations</h2>
