@@ -2,7 +2,6 @@
   const root=$('#replays'), videos=[...root.querySelectorAll('video')];
   const tabs=[...root.querySelectorAll('#examples button')];
   const play=$('#play'), slider=$('#timeline');
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let index=0, active=false, visible=false, paused=false, frame, timer, generation=0;
   function draw(){
     const t=Math.max(...videos.map(v=>v.currentTime));
@@ -24,7 +23,6 @@
     draw();
     const remaining=videos.filter(v=>!v.ended);
     if(!remaining.length){
-      if(index===trials.length-1){paused=true;stop();return}
       timer=setTimeout(()=>select(index+1),650);
       return;
     }
@@ -57,7 +55,7 @@
     stop();index=(i+trials.length)%trials.length;paused=false;
     const trial=trials[index];
     tabs.forEach(tab=>tab.setAttribute('aria-pressed',tab.textContent===trial.model));
-    $('#simScene').textContent=trial.task+' · Scene '+trial.scene;
+    $('#simScene').textContent=trial.task+' · Scene '+trial.scene+(trial.scene==='839877'?' · 1.3×':'');
     $('#simIndex').textContent=(index+1)+' / '+trials.length;
     const before=trial.logs[0].outcome;
     const change=trial.task==='Conversation'
@@ -69,7 +67,8 @@
     videos.forEach((v,k)=>{
       const l=trial.logs[k];
       v.poster='media/'+l.file.replace('.mp4','.jpg');
-      v.src='media/'+l.file;v.load();
+      v.defaultPlaybackRate=trial.scene==='839877'?1.3:1;
+      v.src='media/'+l.file;v.load();v.playbackRate=v.defaultPlaybackRate;
       $(k?'#after':'#before').textContent=l.outcome+' · '+l.t.toFixed(2)+' s';
     });
     draw();if(autoplay)start();
@@ -80,7 +79,7 @@
   play.onclick=()=>{paused=active;if(active)stop();else start()};
   $('#restart').onclick=()=>{stop();paused=false;seek(0);start()};
   slider.oninput=()=>{paused=true;stop();seek(+slider.value)};
-  function auto(){if(!visible||document.hidden)stop();else if(!paused&&!reduced.matches)start()}
+  function auto(){if(!visible||document.hidden)stop();else if(!paused)start()}
   document.addEventListener('visibilitychange',auto);
   select(0,false);
   new IntersectionObserver(([e])=>{visible=e.intersectionRatio>=.3;auto()},{threshold:[0,.3]}).observe(root.querySelector('.viewer'));

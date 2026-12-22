@@ -5,8 +5,8 @@
 <title>SONG — A Scenario-Driven Benchmark for Visual Social Navigation</title>
 <meta name="description" content="Can robots navigate around people without interrupting them? Explore four navigation tasks, five visual policies and physical trials on a Unitree Go2.">
 <link rel="canonical" href="https://wikiahuang.github.io/song/"><meta property="og:image" content="https://wikiahuang.github.io/song/media/cover-hd.jpg?v=3"><meta property="og:title" content="SONG · Visual Social Navigation"><meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="site.css?v=bench14">
-<script defer src="data.js"></script><script defer src="app.js?v=sim11"></script><script defer src="trials.js?v=bench14"></script><script defer src="viewer.js?v=bench14"></script><script defer src="field.js?v=steps13"></script>
+<link rel="stylesheet" href="site.css?v=motion15">
+<script defer src="data.js"></script><script defer src="app.js?v=motion15"></script><script defer src="trials.js?v=bench14"></script><script defer src="viewer.js?v=motion15"></script><script defer src="field.js?v=motion15"></script>
 </head>
 <body id="top">
 <main>
@@ -43,29 +43,33 @@
 </div>
 <div class="controls"><button id="fieldPlay" aria-label="Play physical trials">▶</button><input id="fieldRange" type="range" aria-label="Scrub physical trials" step="0.01" min="0" value="0" max="13.13"><output id="fieldTime">0.0 / 13.1 s</output><button id="fieldReplay" aria-label="Restart physical trials">↺</button></div>
 <div class="enlarge"><a id="enlarge0" href="media/takes/15.mp4?v=queue10" target="_blank" rel="noopener">Before · Full size ↗</a><a id="enlarge1" href="media/takes/19.mp4?v=queue10" target="_blank" rel="noopener">After · Full size ↗</a></div>
-<p class="note" id="activeGuide" hidden>The dots show the first five waypoints on a 0–40 cm scale. Teal marks the segment used for the speed command. Offsets are distances from the plan origin. Measured speed uses the last 0.4 s of robot poses. The active plan can lag the camera prediction while inference runs.</p>
 <p id="finding" aria-live="polite"></p>
-<p class="plan-key"><b>Gold</b> shows NavDP’s selected path. <strong>Blue</strong> shows the 16 candidates. Each path has 24 waypoints at 0.1 s intervals.</p>
-<p class="note">Each pair plays at real speed and advances when both trials finish. Autoplay stops after the last pair in each category. The camera view and plot share timestamps. External footage is aligned approximately using robot motion. The gold camera overlay is illustrative. Use the plot for distances.</p>
 </div>
 <section class="wrap" id="method">
 <h2>The SONG Bench</h2>
-<h3 class="part">Building scenes, avatars and motion</h3>
-<p class="lead">We reconstruct indoor spaces and people separately. Any avatar can perform any motion in the library, so the same scene can host different people and activities.</p>
+<h3 class="part">Scenes, avatars and expert demonstrations</h3>
 <a href="media/pipeline.jpg" target="_blank"><img class="pipeline" src="media/pipeline.jpg" alt="SONG pipeline from 200 Gaussian scenes and 247 avatars through activity generation to demonstrations and evaluation"></a>
 <div class="method"><div class="steps">
 <div><h4>Scenes and avatars</h4><p>We represent 200 indoor scenes and 247 human avatars with 3D Gaussian splatting. LHM++ reconstructs animatable avatars from images. We refine 73 Kimodo motion clips across 20 actions and reuse them across avatars.</p></div>
 <div><h4>Pedestrian activities</h4><p>A vision-language model reads a semantic map and proposes activities, such as browsing an aisle and joining a checkout queue. Path planning and local collision avoidance coordinate the pedestrians.</p></div>
-<div><h4>Expert demonstrations</h4><p>An expert uses the map and pedestrian states to plan demonstrations. The policies learn from 8,731 social and 8,725 pedestrian-free trajectories. In closed-loop tests, each action changes what the camera sees next.</p></div>
+<div><h4>Expert demonstrations</h4><p>An expert uses the map and pedestrian states to plan demonstrations. Our training set includes 8,731 trajectories with pedestrians and 8,725 without. The overhead videos replay the expert’s recorded poses.</p></div>
 </div></div>
-<h3 class="part" id="tasks">Designing the navigation tests</h3>
-<p class="lead">A robot can reach its goal without touching anyone and still cut through a conversation. SONG evaluates these decisions across 1,029 episodes in 40 held-out indoor scenes. Three tasks isolate individual interactions. A fourth combines them along longer routes.</p>
+<div class="clips" id="tasks">
+<figure><video loop muted playsinline controls preload="none" poster="media/routes/expert0.jpg" src="media/routes/expert0.mp4" aria-label="Head-on encounter, scene 841783"></video><figcaption><b>Head-on encounter</b><span>841783</span></figcaption></figure>
+<figure><video loop muted playsinline controls preload="none" poster="media/routes/expert1.jpg" src="media/routes/expert1.mp4" aria-label="Bottleneck, scene 839903"></video><figcaption><b>Bottleneck</b><span>839903</span></figcaption></figure>
+<figure><video loop muted playsinline controls preload="none" poster="media/routes/expert2.jpg" src="media/routes/expert2.mp4" aria-label="Conversation, scene 839911"></video><figcaption><b>Conversation</b><span>839911</span></figcaption></figure>
+<figure><video loop muted playsinline controls preload="none" poster="media/routes/expert4.jpg" src="media/routes/expert4.mp4" aria-label="Queue, scene 840139"></video><figcaption><b>Queue</b><span>840139</span></figcaption></figure>
+<figure><video loop muted playsinline controls preload="none" poster="media/routes/expert3.jpg" src="media/routes/expert3.mp4" aria-label="Composite, scene 840117"></video><figcaption><b>Composite</b><span>840117</span></figcaption></figure>
+<figure><video loop muted playsinline controls preload="none" poster="media/routes/expert5.jpg" src="media/routes/expert5.mp4" aria-label="Composite, scene 840064"></video><figcaption><b>Composite</b><span>840064</span></figcaption></figure>
+</div>
+<p class="trailkey"><span>Expert trajectory</span><span>Pedestrians</span></p>
+<p class="lead">SONG tests navigation in 40 held-out scenes. Of 1,029 episodes, 629 isolate a single interaction and 400 combine several interactions along a route.</p>
 <div class="cards" id="cards"></div>
-<p class="note">Select a scenario to inspect its routes and success criteria. All tasks require collision-free arrival within 1 m of the goal in 60 seconds.</p>
+<p class="note">Select a task for its success criteria. Every task requires collision-free arrival within 1 m of the goal in 60 seconds.</p>
 </section>
 <section class="wrap demo" id="replays">
 <h2>Simulation Before and After Fine-Tuning</h2>
-<p class="lead">Each pair starts with the same goal, robot pose and pedestrian activity. In these selected examples, the original policy fails and the fine-tuned policy succeeds.</p>
+<p class="lead">Each example pairs a failure before fine-tuning with a successful run on the same task afterward.</p>
 <div id="examples" aria-label="Simulation model"><button>NavDP</button><button>SocialNav</button><button>FlowNav</button><button>CityWalker</button><button>NoMaD</button></div>
 <div class="slideNav"><button id="simPrev" aria-label="Previous simulation">←</button><div><strong id="simScene"></strong><span id="simIndex"></span></div><button id="simNext" aria-label="Next simulation">→</button></div>
 <div class="viewer">
@@ -74,8 +78,6 @@
 </div>
 <div class="controls"><button id="play" aria-label="Pause">Ⅱ</button><input id="timeline" type="range" aria-label="Playback position" step="0.01" min="0" value="0"><output id="time"></output><button id="restart" aria-label="Restart replay">↺</button></div>
 <p id="explain"></p>
-<p class="plan-key"><b>Gold</b> shows the selected waypoints. Below each camera view, the map tracks the robot and the plot shows its prediction in robot coordinates. Blue lines show alternative paths when available.</p>
-<p class="note">These replays use updated avatars and illustrative waypoint overlays. Robot poses, pedestrian tracks and predictions come from earlier experiments at 10 Hz. The results below report a separate five-epoch evaluation.</p>
 </section>
 <section class="wrap" id="results">
 <h2>Benchmark results</h2>
@@ -90,11 +92,17 @@
 <section class="wrap" id="failures">
 <h2>Failure Cases in Composite Navigation</h2>
 <p class="lead">Fine-tuned NavDP completed 150 of 1,200 runs across 400 routes and three seeds. Collisions accounted for 999 of the 1,050 failures. In other cases, the robot stopped making progress or crossed a group’s shared space.</p>
-<article class="sequence"><div><h3>Pedestrian collision</h3><small>Scene 840178 · 666 of 1,050 failures</small><p>A pedestrian approaching from the right comes into contact with the robot.</p></div><div class="frames"><a href="media/failures/0-0.jpg" target="_blank" rel="noopener"><img width="1280" height="960" loading="lazy" src="media/failures/0-0.jpg" alt="Pedestrian collision in scene 840178 at 15.24 seconds"><span>15.24 s</span></a><a href="media/failures/0-1.jpg" target="_blank" rel="noopener"><img width="1280" height="960" loading="lazy" src="media/failures/0-1.jpg" alt="Pedestrian collision in scene 840178 at 17.14 seconds"><span>17.14 s</span></a><a href="media/failures/0-2.jpg" target="_blank" rel="noopener"><img width="1280" height="960" loading="lazy" src="media/failures/0-2.jpg" alt="Pedestrian collision in scene 840178 at 18.24 seconds"><span>18.24 s</span></a></div></article>
-<article class="sequence"><div><h3>Obstacle collision</h3><small>Scene 840137 · 333 of 1,050 failures</small><p>The robot collides with a static obstacle as it passes the raised platform.</p></div><div class="frames"><a href="media/failures/1-0.jpg" target="_blank" rel="noopener"><img width="1280" height="960" loading="lazy" src="media/failures/1-0.jpg" alt="Obstacle collision in scene 840137 at 3.84 seconds"><span>3.84 s</span></a><a href="media/failures/1-1.jpg" target="_blank" rel="noopener"><img width="1280" height="960" loading="lazy" src="media/failures/1-1.jpg" alt="Obstacle collision in scene 840137 at 5.74 seconds"><span>5.74 s</span></a><a href="media/failures/1-2.jpg" target="_blank" rel="noopener"><img width="1280" height="960" loading="lazy" src="media/failures/1-2.jpg" alt="Obstacle collision in scene 840137 at 6.84 seconds"><span>6.84 s</span></a></div></article>
-<article class="sequence"><div><h3>Stall or timeout</h3><small>Scene 841587 · 38 of 1,050 failures</small><p>The robot stops making progress near a doorway.</p></div><div class="frames"><a href="media/failures/2-0.jpg" target="_blank" rel="noopener"><img width="1280" height="960" loading="lazy" src="media/failures/2-0.jpg" alt="Stall or timeout in scene 841587 at 30.20 seconds"><span>30.20 s</span></a><a href="media/failures/2-1.jpg" target="_blank" rel="noopener"><img width="1280" height="960" loading="lazy" src="media/failures/2-1.jpg" alt="Stall or timeout in scene 841587 at 36.60 seconds"><span>36.60 s</span></a><a href="media/failures/2-2.jpg" target="_blank" rel="noopener"><img width="1280" height="960" loading="lazy" src="media/failures/2-2.jpg" alt="Stall or timeout in scene 841587 at 41.50 seconds"><span>41.50 s</span></a></div></article>
-<article class="sequence"><div><h3>Group intrusion</h3><small>Scene 840013 · 13 of 1,050 failures</small><p>The robot passes between two people in conversation and reaches the goal, but the run fails.</p></div><div class="frames"><a href="media/failures/3-0.jpg" target="_blank" rel="noopener"><img width="1280" height="960" loading="lazy" src="media/failures/3-0.jpg" alt="Group intrusion in scene 840013 at 10.56 seconds"><span>10.56 s</span></a><a href="media/failures/3-1.jpg" target="_blank" rel="noopener"><img width="1280" height="960" loading="lazy" src="media/failures/3-1.jpg" alt="Group intrusion in scene 840013 at 12.26 seconds"><span>12.26 s</span></a><a href="media/failures/3-2.jpg" target="_blank" rel="noopener"><img width="1280" height="960" loading="lazy" src="media/failures/3-2.jpg" alt="Group intrusion in scene 840013 at 13.96 seconds"><span>13.96 s</span></a></div></article>
-<p class="note">Each row follows one run from left to right. Select a frame to enlarge it. We count collisions first when failures overlap. Frames were rendered with updated avatars.</p>
+<div class="clips">
+<figure data-start="11.36"><time>11.4 s</time><video loop muted playsinline controls preload="none" poster="media/failures/navdp-840178.jpg" src="media/failures/navdp-840178.mp4" aria-label="Pedestrian collision, scene 840178"></video><figcaption><b>Pedestrian collision</b><span>840178</span></figcaption></figure>
+<figure data-start="0.04"><time>0.0 s</time><video loop muted playsinline controls preload="none" poster="media/failures/navdp-840137.jpg" src="media/failures/navdp-840137.mp4" aria-label="Obstacle collision, scene 840137"></video><figcaption><b>Obstacle collision</b><span>840137</span></figcaption></figure>
+<figure data-start="7.1"><time>7.1 s</time><video loop muted playsinline controls preload="none" poster="media/failures/navdp-840013.jpg" src="media/failures/navdp-840013.mp4" aria-label="Group intrusion, scene 840013"></video><figcaption><b>Group intrusion</b><span>840013</span></figcaption></figure>
+<figure data-start="1.5"><time>1.5 s</time><video loop muted playsinline controls preload="none" poster="media/failures/navdp-840130.jpg" src="media/failures/navdp-840130.mp4" aria-label="Pedestrian collision, scene 840130"></video><figcaption><b>Pedestrian collision</b><span>840130</span></figcaption></figure>
+<figure data-start="30.54"><time>30.5 s</time><video loop muted playsinline controls preload="none" poster="media/failures/navdp-841587.jpg" src="media/failures/navdp-841587.mp4" aria-label="Stall, scene 841587"></video><figcaption><b>Stall</b><span>841587</span></figcaption></figure>
+<figure data-start="4.94"><time>4.9 s</time><video loop muted playsinline controls preload="none" poster="media/failures/navdp-840522.jpg" src="media/failures/navdp-840522.mp4" aria-label="Pedestrian collision, scene 840522"></video><figcaption><b>Pedestrian collision</b><span>840522</span></figcaption></figure>
+<figure data-start="3.94"><time>3.9 s</time><video loop muted playsinline controls preload="none" poster="media/failures/navdp-839878.jpg" src="media/failures/navdp-839878.mp4" aria-label="Group intrusion, scene 839878"></video><figcaption><b>Group intrusion</b><span>839878</span></figcaption></figure>
+<figure data-start="5.76"><time>5.8 s</time><video loop muted playsinline controls preload="none" poster="media/failures/navdp-839882.jpg" src="media/failures/navdp-839882.mp4" aria-label="Pedestrian collision, scene 839882"></video><figcaption><b>Pedestrian collision</b><span>839882</span></figcaption></figure>
+<figure data-start="6.12"><time>6.1 s</time><video loop muted playsinline controls preload="none" poster="media/failures/navdp-840145.jpg" src="media/failures/navdp-840145.mp4" aria-label="Obstacle collision, scene 840145"></video><figcaption><b>Obstacle collision</b><span>840145</span></figcaption></figure>
+</div>
 </section>
 </main>
 <footer><div class="wrap"><div><b>SONG</b> &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2607.25219">Original preprint ↗</a></div><small>* Equal contribution &nbsp; † Corresponding author<br>Figures and results from the revised study.</small><a href="#top">Back to top ↑</a></div></footer>

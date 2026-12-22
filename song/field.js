@@ -100,7 +100,7 @@
     const ids=[before,after];
     const gate=before===10 || before===51;
     panel.classList.toggle('telemetry',gate);
-    $('#activeGuide').hidden=!gate;
+
     $('#slideName').textContent=location;
     $('#slideIndex').textContent=(page+1)+' / '+slides.length;
     $('#finding').textContent=caption;
@@ -150,12 +150,12 @@
       display();
       if(!running || !videos.every(w=>w.ended))return;
       cancelAnimationFrame(frame);
-      if(page===slides.length-1){
-        userPaused=true;
-        stop();
-        return;
-      }
-      timer=setTimeout(()=>{if(running && visible && !document.hidden)advance(1)},450);
+      clearTimeout(timer);
+      timer=setTimeout(()=>{
+        if(!running || !visible || document.hidden)return;
+        if(page+1<slides.length)advance(1);
+        else {animate(1);choose((comparisons.indexOf(slides)+1)%comparisons.length)}
+      },450);
     };
   });
   control.onclick=()=>{userPaused=running;running?stop():start()};
@@ -164,7 +164,7 @@
   choose(0,false);
   function auto(){
     if(!visible || document.hidden)stop();
-    else if(!userPaused && !reduce.matches)start();
+    else if(!userPaused)start();
   }
   document.addEventListener('visibilitychange',auto);
   new IntersectionObserver(([e])=>{

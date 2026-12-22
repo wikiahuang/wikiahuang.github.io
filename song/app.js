@@ -8,7 +8,7 @@ const tasks=[
 const dialog=$('dialog');
 tasks.forEach(([name,count,desc],i)=>{
  const b=document.createElement('button');
- b.innerHTML='<img loading="lazy" src="media/task'+i+'.jpg" alt=""><i aria-hidden="true">↗</i><b>'+name+'</b><span>'+count+' episodes</span>';
+ b.innerHTML='<i aria-hidden="true">↗</i><b>'+name+'</b><span>'+count+' episodes</span>';
  b.onclick=()=>{
  $('#info').innerHTML='<div class="label">'+count+' episodes</div><h3 id="scenario-title">'+name+'</h3><img src="media/task'+i+'.jpg" alt="Overhead illustration of '+name+'"><p>'+desc+'</p><p class="note">'+(i===3?'Blue shows one possible route through the store.':'Blue marks the intended route. Red shows a violation. Dotted green marks pedestrian motion.')+'</p>';
  dialog.showModal()};
@@ -39,3 +39,21 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
 const links=[...nav.children];
 function mark(){let current=links.filter(l=>$(l.hash).getBoundingClientRect().top<150).pop();links.forEach(l=>l.classList.toggle('on',l===current))}
 addEventListener('scroll',mark,{passive:true});mark();
+
+{
+  const clips=document.querySelectorAll('.clips video');
+  const observer=new IntersectionObserver(entries=>{
+    for(const {target:v,isIntersecting,intersectionRatio} of entries){
+      if(isIntersecting && intersectionRatio>=.25)v.play().catch(()=>{});
+      else if(!document.fullscreenElement)v.pause();
+    }
+  },{threshold:.25});
+  clips.forEach(v=>{
+    observer.observe(v);
+    const stamp=v.parentElement.querySelector('time');
+    if(stamp)v.addEventListener('timeupdate',()=>{
+      const t=Math.min(v.currentTime, Math.max(0,v.duration-.08));
+      stamp.textContent=(Number(v.parentElement.dataset.start)+t).toFixed(1)+' s';
+    });
+  });
+}
