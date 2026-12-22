@@ -22,6 +22,7 @@
     const pairs=[];
     for(let round=0;round<Math.max(...groups.map(g=>Math.min(g[2].length,g[3].length)));round++){
       groups.forEach(([,label,a,b],i)=>{
+        if(a[round]===37 && b[round]===40)return; // Site B conversation, take 2 is manual only.
         if(round<Math.min(a.length,b.length))pairs.push([i,round,round]);
       });
     }
