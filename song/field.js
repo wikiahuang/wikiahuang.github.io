@@ -117,8 +117,8 @@
       const path='media/'+(featured[n] ? 'plan-'+featured[n] : 'takes/'+String(n).padStart(2,'0'));
       v.parentElement.querySelector('figcaption').textContent=(k?'After fine-tuning':'Before fine-tuning')+'  ·  Take '+(takes[k].selectedIndex+1);
       v.parentElement.classList.remove('finished');
-      v.poster=path+'.jpg?v=slides6';
-      const url=path+'.mp4?v=slides6';
+      v.poster=path+'.jpg?v=queue10';
+      const url=path+'.mp4?v=queue10';
       if(v.getAttribute('src')!==url){v.src=url;v.load()}
       else if(v.readyState) v.currentTime=0;
       $('#enlarge'+k).href=v.src;
