@@ -58,8 +58,9 @@
     show(id-1);
     range.value=0;
     videos.forEach((v,k)=>{
-      v.poster='media/'+name+k+'.jpg';
-      v.src='media/'+name+k+'.mp4';
+      v.poster='media/plan-'+name+k+'.jpg';
+      v.src='media/plan-'+name+k+'.mp4';
+      document.getElementById("enlarge"+k).href=v.src;
       v.load();
     });
     start();

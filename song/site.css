@@ -199,3 +199,15 @@ h2:after{content:'';display:block;width:76px;height:3px;background:var(--blue);m
 #chapter{margin-left:auto}
 .filmBase a{margin-left:0}
 @media(max-width:740px){#chapter{display:none}.filmBase a{margin-left:auto}.shortcuts a{font-size:clamp(10px,2.9vw,12px);padding:7px 8px}.filmBase{bottom:21px}}
+#compare h2{font-size:clamp(25px,2.6vw,36px)}
+.plan-key{max-width:810px;text-align:center;margin:0 auto 18px;font-size:15px;color:#4b555e}
+.plan-key b{color:#946000}.plan-key strong{color:#426787}
+.physical video{aspect-ratio:1;max-height:none}
+.physical figcaption{inset:0 0 auto 0;padding:10px 14px 24px;background:linear-gradient(#07121dcc,transparent)}
+.physical figure{background:#17202a}
+@media(max-width:600px){
+ .physical{grid-template-columns:1fr 1fr}
+ .physical figcaption{padding:4px 5px 10px;font-size:clamp(9px,2.35vw,12px)}
+ .plan-key{font-size:13px}
+}
+.enlarge{display:flex;justify-content:space-around;font-size:13px;margin-top:8px}
