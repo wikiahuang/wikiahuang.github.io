@@ -66,9 +66,9 @@
     slider.max=Math.max(...trial.logs.map(l=>l.t));
     videos.forEach((v,k)=>{
       const l=trial.logs[k];
-      v.poster='media/'+l.file.replace('.mp4','.jpg');
+      v.poster='media/'+l.file.replace('.mp4','.jpg')+'?v=mv21';
       v.defaultPlaybackRate=trial.scene==='839877'?1.3:1;
-      v.src='media/'+l.file;v.load();v.playbackRate=v.defaultPlaybackRate;
+      v.src='media/'+l.file+'?v=mv21';v.load();v.playbackRate=v.defaultPlaybackRate;
       $(k?'#after':'#before').textContent=l.outcome+' · '+l.t.toFixed(2)+' s';
     });
     draw();if(autoplay)start();

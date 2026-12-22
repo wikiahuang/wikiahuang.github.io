@@ -46,14 +46,14 @@
     hint.textContent = '↔ Drag to rotate';
     detail.textContent = '';
     frame = 0;sheet = null;ctx.clearRect(0,0,288,480);
-    canvas.style.background = 'url(media/heads/'+pad(id)+'.webp) center / contain no-repeat';
+    canvas.style.background = 'url(media/heads/'+pad(id)+'.webp?v=mv21) center / contain no-repeat';
     pic.onload = () => {
       if(actor!==id||motion)return;
       canvas.style.background='none';
       frame=0;sheet=pic;draw();
     };
     pic.onerror = () => { if(actor===id && !motion)status.textContent='Turntable unavailable' };
-    pic.src = 'media/avatars/'+pad(id)+'.webp';
+    pic.src = 'media/avatars/'+pad(id)+'.webp?v=mv21';
   }
   function clip(){
     const [name,ids] = groups[group], id = ids[variant];
@@ -99,7 +99,7 @@
         text.textContent=groups[i][0];b.append(text);
         img.src='media/motions/'+groups[i][1][0]+'.webp';
       }else{
-        img.src='media/heads/'+pad(i)+'.webp';
+        img.src='media/heads/'+pad(i)+'.webp?v=mv21';
         b.setAttribute('aria-label','Avatar '+pad(i));b.title='Avatar '+pad(i);
       }
       b.setAttribute('aria-pressed',i===active);
