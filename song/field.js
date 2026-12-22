@@ -6,7 +6,18 @@
     ['queue', 'A person steps aside as the original policy cuts through the queue. The fine-tuned Go2 walks around the back of the line.', 9]
   ];
   const videos = [...document.querySelectorAll('.physical video')];
-  const master = videos[1], first = videos[0];
+  let [first,master] = videos;
+  const sites = [
+    [[8,'Site C · Two people',[30,27],[29,28]], [3,'Site A · Two people',[15,16],[19,17,18,20]], [6,'Site B · Three people',[38,37],[39,40,41]]],
+    [[7,'Site C · Crossing',[21,22],[23,24,25,26]], [4,'Site B · Crossing',[42,43,44],[45,46,47]]],
+    [[2,'Site A · Bottleneck',[10,11,12],[14,13]], [5,'Site B · Bottleneck',[51,50],[48,49]]],
+    [[9,'Site C · Queue',[32,31,33],[35,34,36]]],
+    [[1,'Site A · Head-on',[2,0,1],[7,3,4,5,6,8,9]]]
+  ];
+  const featured = {30:'conversation0',29:'conversation1',21:'crossing0',23:'crossing1',10:'passage0',14:'passage1',32:'queue0',35:'queue1'};
+  const onboard = id => id in featured || [2,7,15,19,38,39,51,48].includes(id);
+  const site=$('#fieldSite'), takes=[$('#take0'),$('#take1')];
+  let task=0;
   const buttons = [...document.querySelectorAll('#situations button')];
   const control = $('#fieldPlay'), range = $('#fieldRange');
   let running = false, version = 0, frame;
@@ -59,31 +70,61 @@
     Promise.all(videos.map(v=>master.currentTime>=v.duration ? null : v.play())).catch(e=>{if(key===version && e.name!=='AbortError')stop()});
     sync();
   }
-  function choose(i) {
+  function loadPair(play=true) {
     stop();
-    const [name,text,id]=clips[i];
-    buttons.forEach((b,n)=>b.setAttribute('aria-pressed',i===n));
-    $('#finding').textContent=text;
+    const [id,location]=sites[task][site.selectedIndex];
+    const ids=takes.map(s=>Number(s.value));
+    const primary=task<clips.length && !site.selectedIndex && takes.every(s=>!s.selectedIndex);
+    $('#finding').textContent=primary ? clips[task][1] : location+' · '+(ids.every(onboard) ? 'Both recordings include onboard predictions.' : 'Camera-only recordings show the external view.');
     show(id-1);
     range.value=0;
+    $('#fieldTime').textContent='0.0 s';
     videos.forEach((v,k)=>{
-      v.poster='media/plan-'+name+k+'.jpg?v=guide3';
-      v.src='media/plan-'+name+k+'.mp4?v=guide3';
-      document.getElementById("enlarge"+k).href=v.src;
-      v.load();
+      const n=ids[k];
+      const path='media/'+(featured[n] ? 'plan-'+featured[n] : 'takes/'+String(n).padStart(2,'0'));
+      v.parentElement.classList.toggle('external', !onboard(n));
+      v.parentElement.classList.remove('finished');
+      v.poster=path+'.jpg?v=library4';
+      const url=path+'.mp4?v=library4';
+      if(v.getAttribute('src')!==url){v.src=url;v.load()}
+      else if(v.readyState) v.currentTime=0;
+      $('#enlarge'+k).href=v.src;
     });
-    start();
+    if(play)start();
   }
+  function setSite(play=true) {
+    const group=sites[task][site.selectedIndex];
+    takes.forEach((s,k)=>{
+      const list=group[k+2];
+      s.replaceChildren(...list.map((id,i)=>new Option('Take '+(i+1)+' / '+list.length+' · '+(onboard(id)?'Onboard':'Camera only'),id)));
+    });
+    loadPair(play);
+  }
+  function choose(i,play=true){
+    task=i;
+    buttons.forEach((b,n)=>b.setAttribute('aria-pressed',i===n));
+    site.replaceChildren(...sites[i].map(([id,label,a,b])=>new Option(label+' ('+(a.length+b.length)+')',id)));
+    site.disabled=sites[i].length===1;
+    setSite(play);
+  }
+  site.onchange=()=>setSite();
+  takes.forEach(s=>s.onchange=()=>loadPair());
   buttons.forEach((b,i)=>b.onclick=()=>choose(i));
-  master.onloadedmetadata=display;
-  master.onended=stop;
+  videos.forEach(v=>{
+    v.onloadedmetadata=()=>{
+      if(videos.every(w=>w.readyState>0)){
+        [first,master]=[...videos].sort((a,b)=>a.duration-b.duration);
+        display();
+      }
+    };
+    v.onended=()=>{if(v===master)stop();else display()};
+  });
   control.onclick=()=>running?stop():start();
   range.oninput=()=>{const t=+range.value;stop();seek(t)};
   $('#fieldReplay').onclick=()=>{stop();seek(0);start()};
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)stop()}).observe($('.physical'));
-  $('#finding').textContent=clips[0][1];
-  show(7);
+  choose(0,false);
   const reel = $('#reel'), motion = $('#motion');
   let autoplay = !reduce.matches;
   function updateMotion(){

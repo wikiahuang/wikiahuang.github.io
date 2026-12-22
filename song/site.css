@@ -211,3 +211,19 @@ h2:after{content:'';display:block;width:76px;height:3px;background:var(--blue);m
  .plan-key{font-size:13px}
 }
 .enlarge{display:flex;justify-content:space-around;font-size:13px;margin-top:8px}
+
+/* Field recording library */
+.locations,.takepick{display:flex;align-items:center;justify-content:center;gap:12px}
+.locations{font-size:14px;color:var(--muted);margin:12px 0}
+.locations select:disabled{opacity:1;cursor:default;appearance:none;background:transparent;border:0}
+.takepick{margin:0 0 7px}
+.takepick select{flex:1;min-width:0;width:100%;font-variant-numeric:tabular-nums}
+.physical{align-items:flex-start}
+.physical .external video{aspect-ratio:16/9}
+#situations{flex-wrap:wrap}
+@media(max-width:650px){
+ .locations{flex-wrap:wrap;gap:5px;font-size:12px}
+ .locations select,.takepick select{font-size:12px;padding:6px 3px}
+ .takepick{gap:5px}
+ #situations{justify-content:center;gap:4px 12px}
+}
