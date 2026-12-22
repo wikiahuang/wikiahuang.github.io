@@ -212,8 +212,12 @@ const expertDemos=[
   {"id": "q5", "scene": "840118", "category": "Queue", "start": 0, "end": 19.8, "people": 4},
   {"id": "q20", "scene": "840119", "category": "Queue", "start": 0, "end": 19.9, "people": 5},
   {"id": "q17", "scene": "840120", "category": "Queue", "start": 0, "end": 21.1, "people": 4},
+  {"id": "c113", "scene": "840163", "category": "Composite", "start": 0, "end": 17.9, "people": 15},
   {"id": "c156", "scene": "839953", "category": "Composite", "start": 0, "end": 21.9, "people": 10},
-  {"id": "c53", "scene": "841576", "category": "Composite", "start": 0, "end": 22.9, "people": 9}
+  {"id": "c55", "scene": "839979", "category": "Composite", "start": 0, "end": 26.3, "people": 11},
+  {"id": "c53", "scene": "841576", "category": "Composite", "start": 0, "end": 22.9, "people": 9},
+  {"id": "c183", "scene": "840024", "category": "Composite", "start": 0, "end": 26.3, "people": 9},
+  {"id": "c65", "scene": "839961", "category": "Composite", "start": 0, "end": 22.3, "people": 11}
 ];
 function mountGallery(id, items, folder){
   const expert=id==="tasks";
