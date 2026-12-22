@@ -199,7 +199,7 @@ h2:after{content:'';display:block;width:76px;height:3px;background:var(--blue);m
 #chapter{margin-left:auto}
 .filmBase a{margin-left:0}
 @media(max-width:740px){#chapter{display:none}.filmBase a{margin-left:auto}.shortcuts a{font-size:clamp(10px,2.9vw,12px);padding:7px 8px}.filmBase{bottom:21px}}
-#compare h2{font-size:clamp(25px,2.6vw,36px)}
+#compare .field-intro{max-width:820px;margin:0 auto 24px;text-align:center;font-size:clamp(16px,1.6vw,21px);line-height:1.5;font-weight:400;text-wrap:balance}
 .plan-key{max-width:810px;text-align:center;margin:0 auto 18px;font-size:15px;color:#4b555e}
 .plan-key b{color:#946000}.plan-key strong{color:#426787}
 .physical video{aspect-ratio:1;max-height:none}
@@ -213,18 +213,10 @@ h2:after{content:'';display:block;width:76px;height:3px;background:var(--blue);m
 .enlarge{display:flex;justify-content:space-around;font-size:13px;margin-top:8px}
 
 /* Field recording library */
-.locations,.takepick{display:flex;align-items:center;justify-content:center;gap:12px}
-.locations{font-size:14px;color:var(--muted);margin:12px 0}
-.locations select:disabled{opacity:1;cursor:default;appearance:none;background:transparent;border:0}
-.takepick{margin:0 0 7px}
-.takepick select{flex:1;min-width:0;width:100%;font-variant-numeric:tabular-nums}
 .physical{align-items:flex-start}
 .physical .external video{aspect-ratio:16/9}
 #situations{flex-wrap:wrap}
 @media(max-width:650px){
- .locations{flex-wrap:wrap;gap:5px;font-size:12px}
- .locations select,.takepick select{font-size:12px;padding:6px 3px}
- .takepick{gap:5px}
  #situations{justify-content:center;gap:4px 12px}
 }
 
@@ -239,9 +231,6 @@ h2:after{content:'';display:block;width:76px;height:3px;background:var(--blue);m
 #slideIndex{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .slideNav button{font-size:21px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:white}
 .slideNav button:hover{color:white;background:var(--blue)}
-.pick{text-align:center;margin:12px auto 0}
-.pick select{margin-top:8px}
-.pick summary{cursor:pointer;color:var(--blue)}
 #finding:empty{display:none}
 #compare .plan-key{margin:12px auto 8px;text-align:left;max-width:none}
 @media(max-width:600px){

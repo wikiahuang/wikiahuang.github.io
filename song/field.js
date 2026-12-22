@@ -1,32 +1,28 @@
 {
-  const clips = [
-    ['conversation', 'The original policy walks between two people talking. After fine-tuning on SONG, the Go2 goes around the pair.', 8],
-    ['crossing', 'The original policy passes directly in front of the pedestrian. After fine-tuning, the Go2 turns right and passes behind him.', 7],
-    ['passage', 'At the narrow doorway, the pedestrian steps back for the original policy. The fine-tuned Go2 waits outside until the pedestrian has passed.', 2],
-    ['queue', 'A person steps aside as the original policy cuts through the queue. The fine-tuned Go2 walks around the back of the line.', 9]
-  ];
   const videos = [...document.querySelectorAll('.physical video')];
   let [first,master] = videos;
-  const sites = [
-    [[8,'Site C · Two people',[30,27],[29,28]], [3,'Site A · Two people',[15,16],[19,17,18,20]], [6,'Site B · Three people',[38,37],[39,40,41]]],
-    [[7,'Site C · Crossing',[21],[23,24,25,26,22]], [1,'Site A · Head-on',[2,0,1],[7,3,4,5,6,8,9]]],
-    [[2,'Site A · Bottleneck',[10,11,12],[14,13]], [5,'Site B · Bottleneck',[51,50],[48,49]]],
-    [[9,'Site C · Queue',[32,31,33],[35,34,36]]]
+  const comparisons = [
+    [
+      ['Site A · Two people',15,19],
+      ['Site B · Three people',38,39],
+      ['Site C · Two people',27,28]
+    ],
+    [
+      ['Site C · Crossing',21,23,'The original policy passes directly in front of the pedestrian. After fine-tuning, the Go2 turns right and passes behind him.'],
+      ['Site A · Head-on',2,7,'The early run log omits the checkpoint name. The fine-tuned trial follows the original recording label.']
+    ],
+    [
+      ['Site A · Bottleneck',10,14,'At the narrow doorway, the pedestrian steps back for the original policy. The fine-tuned Go2 waits outside until the pedestrian has passed.'],
+      ['Site B · Bottleneck',51,48]
+    ],
+    [
+      ['Site C · Queue',32,35,'A person steps aside as the original policy cuts through the queue. The fine-tuned Go2 walks around the back of the line.'],
+      ['Site C · Queue',31,34]
+    ]
   ];
-  const featured = {30:'conversation0',29:'conversation1',21:'crossing0',23:'crossing1',10:'passage0',14:'passage1',32:'queue0',35:'queue1'};
-  const site=$('#fieldSite'), takes=[$('#take0'),$('#take1')];
+  const featured = {21:'crossing0',23:'crossing1',10:'passage0',14:'passage1',32:'queue0',35:'queue1'};
   const deck=$('#fieldWindow'), panel=$('.physical');
-  let task=0, page=0, custom=false, slides=[], timer, visible=false, userPaused=false;
-  function sequence(groups){
-    const pairs=[];
-    for(let round=0;round<Math.max(...groups.map(g=>Math.min(g[2].length,g[3].length)));round++){
-      groups.forEach(([,label,a,b],i)=>{
-        if(a[round]===37 && b[round]===40)return; // Site B conversation, take 2 is manual only.
-        if(round<Math.min(a.length,b.length))pairs.push([i,round,round]);
-      });
-    }
-    return pairs;
-  }
+  let page=0, slides=[], timer, visible=false, userPaused=false;
   function animate(dir){
     panel.getAnimations().forEach(a=>a.cancel());
     deck.querySelectorAll('canvas').forEach(c=>c.remove());
@@ -100,21 +96,16 @@
   }
   function loadPair(play=true) {
     stop();
-    const [id,location]=sites[task][site.selectedIndex];
-    const ids=takes.map(s=>Number(s.value));
-    const [group,left,right]=slides[page];
-    custom=group!==site.selectedIndex || left!==takes[0].selectedIndex || right!==takes[1].selectedIndex;
+    const [location,before,after,caption='']=slides[page];
+    const ids=[before,after];
     $('#slideName').textContent=location;
-    $('#slideIndex').textContent=custom?'Custom':(page+1)+' / '+slides.length;
-    const primary=task<clips.length && !site.selectedIndex && takes.every(s=>!s.selectedIndex);
-    $('#finding').textContent=primary ? clips[task][1] : '';
-    if(id===1) $('#finding').textContent='Head-on encounter · The fine-tuned runs use the original recording labels. Early logs omit checkpoint names.';
+    $('#slideIndex').textContent=(page+1)+' / '+slides.length;
+    $('#finding').textContent=caption;
     range.value=0;
     $('#fieldTime').textContent='0.0 s';
     videos.forEach((v,k)=>{
       const n=ids[k];
       const path='media/'+(featured[n] ? 'plan-'+featured[n] : 'takes/'+String(n).padStart(2,'0'));
-      v.parentElement.querySelector('figcaption').textContent=(k?'After fine-tuning':'Before fine-tuning')+'  ·  Take '+(takes[k].selectedIndex+1);
       v.parentElement.classList.remove('finished');
       v.poster=path+'.jpg?v=queue10';
       const url=path+'.mp4?v=queue10';
@@ -124,27 +115,15 @@
     });
     if(play){userPaused=false;start()}
   }
-  function setSite(play=true) {
-    const group=sites[task][site.selectedIndex];
-    takes.forEach((s,k)=>{
-      const list=group[k+2];
-      s.replaceChildren(...list.map((id,i)=>new Option('Take '+(i+1)+' / '+list.length+' · '+(k?'After':'Before'),id)));
-    });
-    takes.forEach((s,k)=>s.selectedIndex=slides[page][k+1]);
-    loadPair(play);
-  }
   function choose(i,play=true){
-    task=i;page=0;slides=sequence(sites[i]);
+    page=0;slides=comparisons[i];
     buttons.forEach((b,n)=>b.setAttribute('aria-pressed',i===n));
-    site.replaceChildren(...sites[i].map(([id,label,a,b])=>new Option(label+' ('+(a.length+b.length)+')',id)));
-    site.disabled=sites[i].length===1;
-    setSite(play);
+    loadPair(play);
   }
   function advance(dir){
     animate(dir);
     page=(page+dir+slides.length)%slides.length;
-    site.selectedIndex=slides[page][0];
-    setSite();
+    loadPair();
   }
   $('#fieldPrev').onclick=()=>advance(-1);
   $('#fieldNext').onclick=()=>advance(1);
@@ -156,8 +135,6 @@
     if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-touch.clientY)*1.4)advance(dx<0?1:-1);
     touch=null;
   }, {passive:true});
-  site.onchange=()=>{page=slides.findIndex(x=>x[0]===site.selectedIndex);setSite()};
-  takes.forEach(s=>s.onchange=()=>loadPair());
   buttons.forEach((b,i)=>b.onclick=()=>choose(i));
   videos.forEach(v=>{
     v.onloadedmetadata=()=>{
@@ -170,7 +147,7 @@
       display();
       if(!running || !videos.every(w=>w.ended))return;
       cancelAnimationFrame(frame);
-      if(custom || page===slides.length-1){
+      if(page===slides.length-1){
         userPaused=true;
         stop();
         return;
