@@ -9,10 +9,9 @@
   let [first,master] = videos;
   const sites = [
     [[8,'Site C · Two people',[30,27],[29,28]], [3,'Site A · Two people',[15,16],[19,17,18,20]], [6,'Site B · Three people',[38,37],[39,40,41]]],
-    [[7,'Site C · Crossing',[21],[23,24,25,26,22]], [4,'Site B · Crossing',[42,43,44],[45,46,47]]],
+    [[7,'Site C · Crossing',[21],[23,24,25,26,22]], [1,'Site A · Head-on',[2,0,1],[7,3,4,5,6,8,9]]],
     [[2,'Site A · Bottleneck',[10,11,12],[14,13]], [5,'Site B · Bottleneck',[51,50],[48,49]]],
-    [[9,'Site C · Queue',[32,31,33],[35,34,36]]],
-    [[1,'Site A · Head-on',[2,0,1],[7,3,4,5,6,8,9]]]
+    [[9,'Site C · Queue',[32,31,33],[35,34,36]]]
   ];
   const featured = {30:'conversation0',29:'conversation1',21:'crossing0',23:'crossing1',10:'passage0',14:'passage1',32:'queue0',35:'queue1'};
   const site=$('#fieldSite'), takes=[$('#take0'),$('#take1')];
@@ -109,7 +108,7 @@
     $('#slideIndex').textContent=custom?'Custom':(page+1)+' / '+slides.length;
     const primary=task<clips.length && !site.selectedIndex && takes.every(s=>!s.selectedIndex);
     $('#finding').textContent=primary ? clips[task][1] : '';
-    if(task===4) $('#finding').textContent='Head-on encounter · The fine-tuned runs use the original recording labels. Early logs omit checkpoint names.';
+    if(id===1) $('#finding').textContent='Head-on encounter · The fine-tuned runs use the original recording labels. Early logs omit checkpoint names.';
     show(id-1);
     range.value=0;
     $('#fieldTime').textContent='0.0 s';
