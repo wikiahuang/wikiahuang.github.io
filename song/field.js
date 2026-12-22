@@ -17,12 +17,12 @@
   const featured = {30:'conversation0',29:'conversation1',21:'crossing0',23:'crossing1',10:'passage0',14:'passage1',32:'queue0',35:'queue1'};
   const site=$('#fieldSite'), takes=[$('#take0'),$('#take1')];
   const deck=$('#fieldWindow'), panel=$('.physical');
-  let task=0, page=0, slides=[], timer, visible=false, userPaused=false;
+  let task=0, page=0, custom=false, slides=[], timer, visible=false, userPaused=false;
   function sequence(groups){
     const pairs=[];
-    for(let round=0;round<Math.max(...groups.map(g=>Math.max(g[2].length,g[3].length)));round++){
+    for(let round=0;round<Math.max(...groups.map(g=>Math.min(g[2].length,g[3].length)));round++){
       groups.forEach(([,label,a,b],i)=>{
-        if(round<Math.max(a.length,b.length))pairs.push([i,round%a.length,round%b.length]);
+        if(round<Math.min(a.length,b.length))pairs.push([i,round,round]);
       });
     }
     return pairs;
@@ -103,7 +103,7 @@
     const [id,location]=sites[task][site.selectedIndex];
     const ids=takes.map(s=>Number(s.value));
     const [group,left,right]=slides[page];
-    const custom=group!==site.selectedIndex || left!==takes[0].selectedIndex || right!==takes[1].selectedIndex;
+    custom=group!==site.selectedIndex || left!==takes[0].selectedIndex || right!==takes[1].selectedIndex;
     $('#slideName').textContent=location;
     $('#slideIndex').textContent=custom?'Custom':(page+1)+' / '+slides.length;
     const primary=task<clips.length && !site.selectedIndex && takes.every(s=>!s.selectedIndex);
@@ -171,6 +171,11 @@
       display();
       if(!running || !videos.every(w=>w.ended))return;
       cancelAnimationFrame(frame);
+      if(custom || page===slides.length-1){
+        userPaused=true;
+        stop();
+        return;
+      }
       timer=setTimeout(()=>{if(running && visible && !document.hidden)advance(1)},450);
     };
   });
