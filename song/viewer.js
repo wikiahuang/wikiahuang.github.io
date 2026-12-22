@@ -3,11 +3,6 @@
   const tabs=[...root.querySelectorAll('#examples button')];
   const play=$('#play'), slider=$('#timeline');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const descriptions={
-    Conversation:'The original policy reaches the goal by crossing the conversation space. The fine-tuned policy goes around the group.',
-    Encounter:'The original policy collides with the oncoming pedestrian. The fine-tuned policy passes without contact and reaches the goal.',
-    Bottleneck:'The original policy enters too early and collides with the pedestrian. The fine-tuned policy lets the pedestrian clear the passage first.'
-  };
   let index=0, active=false, visible=false, paused=false, frame, timer, generation=0;
   function draw(){
     const t=Math.max(...videos.map(v=>v.currentTime));
@@ -61,10 +56,15 @@
   function select(i,autoplay=true){
     stop();index=(i+trials.length)%trials.length;paused=false;
     const trial=trials[index];
-    tabs.forEach(tab=>tab.setAttribute('aria-pressed',tab.textContent===trial.task));
-    $('#simScene').textContent='Scene '+trial.scene;
+    tabs.forEach(tab=>tab.setAttribute('aria-pressed',tab.textContent===trial.model));
+    $('#simScene').textContent=trial.task+' · Scene '+trial.scene;
     $('#simIndex').textContent=(index+1)+' / '+trials.length;
-    $('#explain').textContent=descriptions[trial.task];
+    const before=trial.logs[0].outcome;
+    const change=trial.task==='Conversation'
+      ? (before==='Intrusion'?'cuts through the conversation':'collides with a group member')+' before fine-tuning and goes around the group afterward.'
+      : trial.task==='Encounter'?'collides with the pedestrian before fine-tuning and passes safely afterward.'
+      :'collides with the pedestrian before fine-tuning. Afterward, it lets the pedestrian clear the passage first.';
+    $('#explain').textContent=trial.model+' '+change;
     slider.max=Math.max(...trial.logs.map(l=>l.t));
     videos.forEach((v,k)=>{
       const l=trial.logs[k];
@@ -74,7 +74,7 @@
     });
     draw();if(autoplay)start();
   }
-  tabs.forEach(tab=>tab.onclick=()=>select(trials.findIndex(t=>t.task===tab.textContent)));
+  tabs.forEach(tab=>tab.onclick=()=>select(trials.findIndex(t=>t.model===tab.textContent)));
   $('#simPrev').onclick=()=>select(index-1);
   $('#simNext').onclick=()=>select(index+1);
   play.onclick=()=>{paused=active;if(active)stop();else start()};
