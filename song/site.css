@@ -192,3 +192,10 @@ h2:after{content:'';display:block;width:76px;height:3px;background:var(--blue);m
 }
 @media(max-width:660px){h1{font-size:clamp(23px,6.75vw,30px)}h1 br{display:none}}
 @media(min-aspect-ratio:5/4){.filmTitle{bottom:11%;}.filmTitle b{font-size:clamp(58px,7vw,120px)}}
+#chapters{position:absolute;bottom:0;left:0;right:0;display:flex;gap:4px}
+#chapters button{background:transparent;flex-basis:0;height:24px;display:flex;align-items:flex-end}
+#chapters button:after{content:'';width:100%;height:4px;background:linear-gradient(to right,white var(--played),#ffffff59 var(--played))}
+#chapters button:is(:focus-visible,:hover):after{height:8px;background:white}
+#chapter{margin-left:auto}
+.filmBase a{margin-left:0}
+@media(max-width:740px){#chapter{display:none}.filmBase a{margin-left:auto}.shortcuts a{font-size:clamp(10px,2.9vw,12px);padding:7px 8px}.filmBase{bottom:21px}}

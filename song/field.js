@@ -98,3 +98,29 @@
   },{threshold:.55});
   compareObserver.observe($('.physical'));
 }
+
+{
+ const film=$('#reel');
+ const cuts=[0,234,480,706,1015,1247,1610,1839,2017,2273];
+ const scenes=['Two-person conversation','Bottleneck','Head-on encounter','Three-person conversation','Crossing','Queue','Bottleneck','Crossing','Two-person conversation'];
+ const bars=scenes.map((name,i)=>{
+   const button=document.createElement('button');
+   button.title=(i+1)+' / 9 · '+name;
+   button.setAttribute('aria-label',button.title);
+   button.style.flexGrow=cuts[i+1]-cuts[i];
+   button.onclick=()=>{film.currentTime=(cuts[i]+1)/30;if(film.paused)$('#motion').click()};
+   $('#chapters').append(button);
+   return button;
+ });
+ function drawCuts(){
+   const frame=film.currentTime*30;
+   const index=Math.max(0,cuts.slice(0,-1).filter(x=>x<=frame+.01).length-1);
+   $('#chapter').textContent=bars[index].title;
+   bars.forEach((button,i)=>{
+     button.setAttribute('aria-current',String(i===index));
+     button.style.setProperty('--played',Math.min(100,Math.max(0,100*(frame-cuts[i])/(cuts[i+1]-cuts[i])))+'%');
+   });
+ }
+ film.addEventListener('timeupdate',drawCuts);
+ drawCuts();
+}

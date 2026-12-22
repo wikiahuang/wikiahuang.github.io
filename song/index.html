@@ -5,16 +5,17 @@
 <title>SONG — A Scenario-Driven Benchmark for Visual Social Navigation</title>
 <meta name="description" content="Can robots navigate around people without interrupting them? Explore four navigation tasks, five visual policies and physical trials on a Unitree Go2.">
 <link rel="canonical" href="https://wikiahuang.github.io/song/"><meta property="og:image" content="https://wikiahuang.github.io/song/media/conversation1.jpg"><meta property="og:title" content="SONG · Visual Social Navigation"><meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="site.css?v=film2">
-<script defer src="data.js"></script><script defer src="app.js"></script><script defer src="trials.js"></script><script defer src="viewer.js?v=field1"></script><script defer src="field.js?v=film2"></script>
+<link rel="stylesheet" href="site.css?v=film9">
+<script defer src="data.js"></script><script defer src="app.js"></script><script defer src="trials.js"></script><script defer src="viewer.js?v=field1"></script><script defer src="field.js?v=film9"></script>
 </head>
 <body id="top">
 <main>
 <div class="film">
-<video id="reel" muted playsinline loop poster="media/opening.jpg" src="media/go2.mp4" aria-label="Four physical trials of NavDP fine-tuned on SONG"></video>
-<div class="shortcuts"><a href="https://arxiv.org/abs/2607.25219">arXiv ↗</a><a href="#compare">Compare trials</a><a href="#results">Results</a></div>
+<video id="reel" muted playsinline loop poster="media/cover-hd.jpg" src="media/go2-trials.mp4" aria-label="Nine physical trials of NavDP fine-tuned on SONG"></video>
+<div class="shortcuts"><a href="media/go2-trials.mp4" target="_blank" rel="noopener">Full video ↗</a><a href="https://arxiv.org/abs/2607.25219">arXiv ↗</a><a href="#compare">Compare trials</a><a href="#results">Results</a></div>
 <div class="filmTitle"><b>SONG</b><p>Visual Social Navigation</p></div>
-<div class="filmBase"><button id="motion" aria-label="Play film">▶</button><span>Unitree Go2 &nbsp; / &nbsp; NavDP after fine-tuning</span><a href="#project" aria-label="Scroll to project">↓</a></div>
+<div class="filmBase"><button id="motion" aria-label="Play film">▶</button><span>Unitree Go2 &nbsp; / &nbsp; NavDP after fine-tuning</span><span id="chapter"></span><a href="#project" aria-label="Scroll to project">↓</a></div>
+<div id="chapters" role="group" aria-label="Jump to trial"></div>
 </div>
 <header><div class="wrap"><a class="brand" href="#top">SONG</a>
 <nav aria-label="Page sections"><a href="#project">Overview</a><a href="#compare">Robot trials</a><a href="#method">Method</a><a href="#tasks">Benchmark</a><a href="#replays">Replays</a><a href="#results">Results</a><a href="#real">Transfer</a></nav>
