@@ -21,8 +21,17 @@
   }
   function sync() {
     if (!running) return;
-    if (master.currentTime < first.duration && Math.abs(first.currentTime-master.currentTime)>.12 && !first.seeking) {
-      first.currentTime = master.currentTime;
+    const both = !Number.isFinite(first.duration) || master.currentTime < first.duration;
+    const active = both ? videos : [master];
+    if (active.some(v=>v.readyState<3 || v.seeking)) {
+      active.forEach(v=>{if(!v.paused && v.readyState>=3)v.pause()});
+    } else {
+      const delta = first.currentTime - master.currentTime;
+      if (both && Math.abs(delta)>.085) first.currentTime=master.currentTime;
+      for(const v of active) if(v.paused && !v.ended && !v.seeking) {
+        const key=version;
+        v.play().catch(e=>{if(key===version && e.name!=='AbortError')stop()});
+      }
     }
     display();
     frame=requestAnimationFrame(sync);
@@ -47,7 +56,7 @@
     running=true;
     control.textContent='Ⅱ';
     control.setAttribute('aria-label','Pause physical trials');
-    Promise.all(videos.map(v=>master.currentTime>=v.duration ? null : v.play())).catch(()=>{if(key===version)stop()});
+    Promise.all(videos.map(v=>master.currentTime>=v.duration ? null : v.play())).catch(e=>{if(key===version && e.name!=='AbortError')stop()});
     sync();
   }
   function choose(i) {
@@ -58,8 +67,8 @@
     show(id-1);
     range.value=0;
     videos.forEach((v,k)=>{
-      v.poster='media/plan-'+name+k+'.jpg';
-      v.src='media/plan-'+name+k+'.mp4';
+      v.poster='media/plan-'+name+k+'.jpg?v=sync2';
+      v.src='media/plan-'+name+k+'.mp4?v=sync2';
       document.getElementById("enlarge"+k).href=v.src;
       v.load();
     });
