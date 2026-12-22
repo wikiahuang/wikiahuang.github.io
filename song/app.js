@@ -32,17 +32,6 @@ function chart(){
 }
 domains.forEach(b=>b.onclick=()=>{domains.forEach(x=>x.setAttribute('aria-pressed',x===b));chart()});
 $('#metric').onchange=chart;chart();
-const cases=['Head-on','Bottleneck','Two speakers','Crossing','Bottleneck','Three speakers','Crossing','Two speakers','Queue'];
-const counts=[[2,1,5,4],[0,0,4,3],[0,0,4,5],[0,1,5,3],[0,0,5,4],[5,0,5,3],[0,2,5,4],[0,0,4,5],[0,1,5,3]];
-const sel=$('#case');
-cases.forEach((c,i)=>sel.add(new Option('Site '+'ABC'[Math.floor(i/3)]+' · 0'+(i+1)+' · '+c)));
-function show(i){
- sel.selectedIndex=(i+9)%9;
- const n=sel.selectedIndex;
- $('#pairs').innerHTML=['Scan · Before SFT','Real · Before SFT','Scan · After SFT','Real · After SFT'].map((l,j)=>'<figure><img loading="lazy" src="media/p-'+String(n*4+j).padStart(3,'0')+'.jpg" alt="'+cases[n]+', '+l+'"><figcaption>'+l+'<b>'+counts[n][j]+' / 5</b></figcaption></figure>').join('');
-}
-sel.onchange=()=>show(sel.selectedIndex);show(8);
-document.querySelectorAll('.arrows button').forEach((b,k)=>b.onclick=()=>show(sel.selectedIndex+(k?1:-1)));
 const menu=$('#menu'),nav=$('nav');
 function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open);menu.textContent=open?'×':'☰'}
 menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);

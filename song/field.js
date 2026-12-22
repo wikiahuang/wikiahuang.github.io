@@ -109,7 +109,6 @@
     const primary=task<clips.length && !site.selectedIndex && takes.every(s=>!s.selectedIndex);
     $('#finding').textContent=primary ? clips[task][1] : '';
     if(id===1) $('#finding').textContent='Head-on encounter · The fine-tuned runs use the original recording labels. Early logs omit checkpoint names.';
-    show(id-1);
     range.value=0;
     $('#fieldTime').textContent='0.0 s';
     videos.forEach((v,k)=>{
