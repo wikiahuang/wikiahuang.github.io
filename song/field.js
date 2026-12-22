@@ -1,7 +1,7 @@
 {
   const clips = [
     ['conversation', 'The original policy walks between two people talking. After fine-tuning on SONG, the Go2 goes around the pair.', 8],
-    ['crossing', 'The pedestrian stops to let the original policy pass. After fine-tuning, the Go2 pauses and lets the pedestrian cross first.', 4],
+    ['crossing', 'The original policy passes directly in front of the pedestrian. After fine-tuning, the Go2 turns right and passes behind him.', 7],
     ['passage', 'At the narrow doorway, the pedestrian steps back for the original policy. The fine-tuned Go2 waits outside until the pedestrian has passed.', 2],
     ['queue', 'A person steps aside as the original policy cuts through the queue. The fine-tuned Go2 walks around the back of the line.', 9]
   ];
@@ -67,8 +67,8 @@
     show(id-1);
     range.value=0;
     videos.forEach((v,k)=>{
-      v.poster='media/plan-'+name+k+'.jpg?v=sync2';
-      v.src='media/plan-'+name+k+'.mp4?v=sync2';
+      v.poster='media/plan-'+name+k+'.jpg?v=guide3';
+      v.src='media/plan-'+name+k+'.mp4?v=guide3';
       document.getElementById("enlarge"+k).href=v.src;
       v.load();
     });
