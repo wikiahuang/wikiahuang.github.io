@@ -37,5 +37,25 @@ function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-
 menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
 const links=[...nav.children];
-function mark(){let current=links.filter(l=>$(l.hash).getBoundingClientRect().top<150).pop();links.forEach(l=>l.classList.toggle('on',l===current))}
+function mark(){
+ const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+ const current=atEnd?links[links.length-1]:links.filter(l=>$(l.hash).getBoundingClientRect().top<150).pop();
+ links.forEach(l=>l.classList.toggle('on',l===current));
+}
 addEventListener('scroll',mark,{passive:true});mark();
+
+const copyBib=$('#copyBib'), bibtex=$('#bibtex'), copyLabel=copyBib.querySelector('span');
+let resetCopy;
+copyBib.hidden=false;
+copyBib.onclick=async()=>{
+  clearTimeout(resetCopy);
+  try{
+    await navigator.clipboard.writeText(bibtex.textContent);
+    copyLabel.textContent='Copied';
+  }catch{
+    const selection=window.getSelection();
+    selection.selectAllChildren(bibtex);
+    copyLabel.textContent='Selected';
+  }
+  resetCopy=setTimeout(()=>{copyLabel.textContent='Copy'},2200);
+};

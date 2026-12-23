@@ -3,12 +3,24 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SONG — A Scenario-Driven Benchmark For Visual Social Navigation</title>
+<meta name="citation_title" content="SONG: A Scenario-Driven Benchmark for Visual Social Navigation">
+<meta name="citation_date" content="2026">
+<meta name="citation_author" content="Weiqi Huang">
+<meta name="citation_author_institution" content="School of Computer Science &amp; Technology, Beijing Institute of Technology">
+<meta name="citation_author" content="Dianyi Yang">
+<meta name="citation_author_institution" content="School of Computer Science &amp; Technology, Beijing Institute of Technology">
+<meta name="citation_author" content="Jiaxin Li">
+<meta name="citation_author_institution" content="School of Computer Science &amp; Technology, Beijing Institute of Technology">
+<meta name="citation_author" content="Zan Wang">
+<meta name="citation_author_institution" content="School of Computer Science &amp; Technology, Beijing Institute of Technology">
+<meta name="citation_author" content="Wei Liang">
+<meta name="citation_author_institution" content="School of Computer Science &amp; Technology, Beijing Institute of Technology">
 <meta name="description" content="Can robots navigate around people without interrupting them? Explore four navigation tasks, five visual policies and physical trials on a Unitree Go2.">
 <link rel="canonical" href="https://wikiahuang.github.io/song/"><meta property="og:image" content="https://wikiahuang.github.io/song/media/cover-hd.jpg?v=film22"><meta property="og:title" content="SONG · Visual Social Navigation"><meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="site.css?v=title23">
+<link rel="stylesheet" href="site.css?v=cite24">
 <link rel="stylesheet" href="library.css?v=20">
 <script defer src="library.js?v=mv21"></script>
-<script defer src="data.js"></script><script defer src="app.js?v=crowd20"></script><script defer src="trials.js?v=bench14"></script><script defer src="fullscreen.js?v=trials23"></script><script defer src="viewer.js?v=trials23"></script><script defer src="field.js?v=trials23"></script>
+<script defer src="data.js"></script><script defer src="app.js?v=cite24"></script><script defer src="trials.js?v=bench14"></script><script defer src="fullscreen.js?v=trials23"></script><script defer src="viewer.js?v=trials23"></script><script defer src="field.js?v=trials23"></script>
 <script defer src="cases.js?v=trials23"></script>
 </head>
 <body id="top">
@@ -20,21 +32,33 @@
 <div class="filmFooter">
   <div class="filmTitle"><b>SONG:</b> A Scenario&#8209;Driven Benchmark<br> For Visual Social Navigation</div>
   <div class="filmLinks" role="group" aria-label="Project resources">
-    <a href="https://arxiv.org/abs/2607.25219" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+    <a href="https://arxiv.org/abs/2607.25219v1" title="Original arXiv preprint" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
     <span>Data<small>Coming soon</small></span>
     <span>Code<small>Coming soon</small></span>
   </div>
 </div>
 </div>
 <header><div class="wrap"><a class="brand" href="#top">SONG</a>
-<nav aria-label="Page sections"><a href="#project">Overview</a><a href="#compare">NavDP Comparison</a><a href="#method">Benchmark</a><a href="#replays">Simulation</a><a href="#results">Results</a><a href="#failures">Failures</a></nav>
-<a class="paper" href="https://arxiv.org/abs/2607.25219">arXiv ↗</a><button id="menu" aria-label="Navigation menu" aria-expanded="false">☰</button></div></header>
+<nav aria-label="Page sections"><a href="#project">Overview</a><a href="#compare">NavDP Comparison</a><a href="#method">Benchmark</a><a href="#replays">Simulation</a><a href="#results">Results</a><a href="#failures">Failures</a><a href="#citation">Citation</a></nav>
+<a class="paper" href="https://arxiv.org/abs/2607.25219v1" title="Original arXiv preprint">arXiv ↗</a><button id="menu" aria-label="Navigation menu" aria-expanded="false">☰</button></div></header>
 <div class="intro wrap" id="project">
 <h1><span>SONG</span>: A Scenario&#8209;Driven Benchmark<br> For Visual Social Navigation</h1>
-<p class="authors"><a href="/">Weiqi Huang</a><sup>*</sup>, Dianyi Yang<sup>*</sup>, <a href="https://gauleejx.github.io/">Jiaxin Li</a>, Hao Xu, <a href="https://silvester.wang/">Zan Wang</a>, <a href="https://liangwei-bit.github.io/web/">Wei Liang</a><sup>†</sup></p>
-<small>* Equal contribution &nbsp; · &nbsp; † Corresponding author</small>
+<ol class="authors" aria-label="Authors">
+  <li><a href="/">Weiqi Huang</a><sup>*</sup></li>
+  <li><a href="https://young-bit.github.io/Young-bit/">Dianyi Yang</a><sup>*</sup></li>
+  <li><a href="https://github.com/GauleeJX">Jiaxin Li</a></li>
+  <li><a href="https://silvester.wang/">Zan Wang</a></li>
+  <li><a href="https://liangwei-bit.github.io/web/">Wei Liang</a><sup>†</sup></li>
+</ol>
+<p class="affiliation"><span>School of Computer Science &amp; Technology,</span> <span>Beijing Institute of Technology</span></p>
+<small class="contributions"><span><sup>*</sup> Equal contribution</span><span><sup>†</sup> Corresponding author</span></small>
 </div>
-<div class="resources"><a href="https://arxiv.org/abs/2607.25219">Paper ↗</a><a href="#replays">Simulation Trials</a><a href="success-rates.csv?v=crowd20" download>Results ↓</a></div>
+<div class="resources">
+  <a href="https://arxiv.org/abs/2607.25219v1">arXiv v1 ↗</a>
+  <a href="#citation">Citation</a>
+  <a href="#replays">Simulation Trials</a>
+  <a href="success-rates.csv?v=crowd20" download>Results ↓</a>
+</div>
 <div class="wrap field" id="compare">
 <p class="field-intro">These real-world trials show how NavDP navigates around people before and after fine-tuning on demonstrations collected in SONG.</p>
 <div class="fieldHead">
@@ -146,7 +170,28 @@
 </div><div class="caseLabels"><b>Onboard View</b><b>Overhead View</b></div></div>
 <div class="controls"><button class="casePlay" aria-label="Play failure replay">▶</button><input type="range" min="0" step=".01" value="0" aria-label="Failure replay position"><output></output><button class="caseAgain" aria-label="Restart failure">↺</button></div>
 </section>
+<section class="wrap" id="citation" aria-labelledby="citationHeading">
+<h2 id="citationHeading">Citation</h2>
+<div class="bibPanel">
+  <div class="bibTools">
+    <strong>BibTeX</strong>
+    <a href="song.bib" download="song.bib">Download .bib ↓</a>
+    <button type="button" id="copyBib" aria-label="Copy BibTeX" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/></svg>
+      <span role="status">Copy</span>
+    </button>
+  </div>
+  <pre><code id="bibtex">@unpublished{huang2026song,
+  title  = {{SONG}: A Scenario-Driven Benchmark for Visual Social Navigation},
+  author = {Huang, Weiqi and Yang, Dianyi and Li, Jiaxin and
+            Wang, Zan and Liang, Wei},
+  year   = {2026},
+  note   = {Manuscript, Beijing Institute of Technology},
+  url    = {https://wikiahuang.github.io/song/}
+}</code></pre>
+</div>
+</section>
 </main>
-<footer><div class="wrap"><div><b>SONG</b> &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2607.25219">Original preprint ↗</a></div><small>* Equal contribution &nbsp; † Corresponding author<br>Figures and results from the revised study.</small><a href="#top">Back to top ↑</a></div></footer>
+<footer><div class="wrap"><div><b>SONG</b> &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2607.25219v1">Original preprint ↗</a></div><a href="#top">Back to top ↑</a></div></footer>
 <dialog aria-labelledby="scenario-title"><button autofocus aria-label="Close" id="close">×</button><div id="info"></div></dialog>
 </body></html>

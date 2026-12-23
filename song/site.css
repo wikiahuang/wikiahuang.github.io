@@ -11,13 +11,18 @@ header{position:sticky;top:0;z-index:4;background:#fffffff5;border-bottom:1px so
 header .wrap,nav,.tools,footer .wrap,.legend,.controls,figcaption,.metrics,#examples,.arrows{display:flex;align-items:center}
 header .wrap,.tools,footer .wrap,figcaption{justify-content:space-between}
 header .wrap{height:55px;font-size:14px}.brand{font:bold 22px var(--serif);color:var(--ink);letter-spacing:-.6px}
-nav{gap:33px}nav a{color:var(--muted)}nav a.on{color:var(--blue);font-weight:600}#menu{display:none}
+nav{gap:clamp(13px,2vw,30px)}nav a{color:var(--muted)}nav a.on{color:var(--blue);font-weight:600}#menu{display:none}
 .intro{text-align:center;padding:44px 0 30px}
 h1,h2,h3,p,figure{margin:0}
 h1,h2{font-family:var(--serif);line-height:1.1;letter-spacing:-.035em;font-weight:normal}
 h1{font-size:clamp(36px,4vw,59px)}
 h1 span{font-weight:700;color:#144e7e}
-.authors{font-size:18px;color:var(--blue);margin:18px auto 0}
+.authors{display:flex;justify-content:center;flex-wrap:wrap;gap:3px 1.3em;padding:0;list-style:none;font-size:clamp(16px,1.6vw,19px);font-weight:500;margin:22px auto 9px}
+.authors li{white-space:nowrap;color:var(--blue)}
+.affiliation{font-size:clamp(14px,1.45vw,17px);line-height:1.5;text-wrap:balance}
+.contributions{display:flex;justify-content:center;gap:1.45em;margin-top:7px}
+.contributions sup{font-size:.85em}
+.authors sup,.contributions sup{line-height:0}
 sup{font-size:.7em}
 small,.note,footer,details,.tools,figcaption{font-size:14px;color:var(--muted)}
 #examples{justify-content:center;gap:32px;border-bottom:1px solid var(--line);margin-bottom:14px}
@@ -83,12 +88,14 @@ nav{gap:14px}.viewer{gap:9px}.viewer figcaption,#pairs figcaption{font-size:12px
 h1 br{display:none}
 .cards,#pairs{grid-template-columns:1fr 1fr}
 }
-@media(max-width:700px){
-.intro{padding:26px 0 16px}h1{font-size:clamp(29px,7.6vw,36px)}
-.authors{font-size:15px;line-height:1.55;margin:13px auto 7px}
-small,.note,footer,.tools{font-size:12px}
+@media(max-width:780px){
 nav{display:none}#menu{display:block;margin-left:16px;font-size:22px}
 .paper{margin-left:auto}nav.open{display:grid;position:absolute;top:100%;left:0;width:100%;background:white;border-bottom:1px solid var(--line);padding:20px}
+}
+@media(max-width:700px){
+.intro{padding:26px 0 16px}h1{font-size:clamp(29px,7.6vw,36px)}
+.authors{font-size:15px;line-height:1.55;margin:15px auto 10px;gap:4px 1em;max-width:420px}
+small,.note,footer,.tools{font-size:12px}
 #examples{gap:0 15px;flex-wrap:wrap;margin-bottom:10px}
 #examples button{font-size:13px;padding:4px 0 3px;border-width:2px}
 .viewer{grid-template-columns:1fr 1fr;gap:7px}
@@ -108,8 +115,7 @@ select,.arrows button,#domain button{font-size:13px;padding:6px 8px}
 #case{max-width:72%}#pairs figcaption{display:block}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
-.authors a{white-space:nowrap}
-@media(max-width:490px){#examples{gap:0;justify-content:space-between}#examples button{font-size:clamp(10px,3.05vw,13px)}.authors{max-width:320px}}
+@media(max-width:490px){#examples{gap:0;justify-content:space-between}#examples button{font-size:clamp(10px,3.05vw,13px)}.authors{max-width:350px;gap:5px .85em}}
 .fieldHead,#situations,.physical{display:flex;align-items:center}
 .fieldHead{justify-content:space-between;gap:12px;margin:4px 0 14px}
 .fieldHead strong{font-size:17px;font-weight:650}
@@ -152,7 +158,7 @@ select,.arrows button,#domain button{font-size:13px;padding:6px 8px}
 .filmLinks a:focus-visible{outline-offset:3px}
 .filmLinks>span{flex-direction:column}
 .filmLinks small{font-size:.68em;color:#ccc;font-weight:450}
-.resources{display:flex;align-items:center;gap:6px}
+.resources{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .resources a{font-size:14px;background:#15191ed9;padding:8px 16px;border-radius:6px;color:white}
 .resources a:hover{background:#0b709f;text-decoration:none}
 .intro{padding:58px 0 18px}
@@ -326,4 +332,30 @@ video:fullscreen{width:100%;height:100%;object-fit:contain!important;object-posi
   :is(#tasks,#failures) .caseTabs { column-gap: clamp(12px, 4vw, 20px); row-gap: 3px; max-width: 335px; margin-inline: auto; }
   :is(#tasks,#failures) .caseTabs button { font-size: 13px; white-space: nowrap; }
   #failures .caseTabs { max-width: 318px; }
+}
+
+/* Citation */
+.bibPanel{max-width:860px;margin:auto;border:1px solid var(--line);background:#f7f9fb;border-radius:10px;overflow:hidden}
+.bibTools{display:flex;gap:20px;align-items:center;padding:6px 20px;border-bottom:1px solid var(--line);background:white;font-size:14px}
+.bibTools strong{font-size:16px;font-weight:600;margin-right:auto}
+.bibTools button:not([hidden]){display:inline-flex;align-items:center;gap:6px;font-weight:500;min-height:36px}
+.bibPanel pre{margin:0;padding:21px 24px;white-space:pre-wrap;overflow-wrap:anywhere;color:#25374a}
+.bibPanel code{font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media(max-width:660px){
+ .bibTools{padding:5px 14px;gap:13px;font-size:13px}
+ .bibTools strong{font-size:14px}
+ .bibPanel pre{padding:14px}
+ .bibPanel code{font-size:12px;line-height:1.6}
+ .resources{width:94%;margin:auto}
+ .affiliation span{display:block}
+}
+@media(max-width:395px){
+ .resources a{font-size:11px;padding:7px 8px}
+ .contributions{gap:1em;font-size:11px}
+}
+
+@media(max-width:354px){
+ .resources{display:grid;grid-template-columns:auto auto;justify-content:center}
+ .resources a{font-size:12px;text-align:center;padding:7px 13px}
+ .affiliation{font-size:13px}
 }
