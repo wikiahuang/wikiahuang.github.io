@@ -158,8 +158,10 @@ select,.arrows button,#domain button{font-size:13px;padding:6px 8px}
 .filmLinks a:focus-visible{outline-offset:3px}
 .filmLinks>span{flex-direction:column}
 .filmLinks small{font-size:.68em;color:#ccc;font-weight:450}
-.resources{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.resources a{font-size:14px;background:#15191ed9;padding:8px 16px;border-radius:6px;color:white}
+.resources{display:grid;grid-template-columns:repeat(3,1fr);width:min(92%,350px);margin:auto;gap:8px}
+.resources>*{display:flex;align-items:center;justify-content:center;gap:3px;min-height:48px;border-radius:28px;background:#292d30;color:white;font-size:15px;font-weight:550;line-height:1.1}
+.resources>span{flex-direction:column}
+.resources small{font-size:11px;font-weight:400;color:#dedfe1}
 .resources a:hover{background:#0b709f;text-decoration:none}
 .intro{padding:58px 0 18px}
 h1,h2{font-weight:600;line-height:1.14;text-align:center;text-wrap:balance}
@@ -167,8 +169,7 @@ h1{font-size:clamp(30px,3.55vw,52px)}
 h1 span,.brand{color:var(--ink)}
 h2{font-size:clamp(27px,2.6vw,38px)}
 h2:after{content:'';display:block;width:76px;height:3px;background:var(--blue);margin:15px auto 24px}
-.resources,.fieldHead{justify-content:center}
-.resources a{border-radius:28px;background:#292d30}
+.fieldHead{justify-content:center}
 #compare,section.wrap{border:0;margin-top:70px;padding-top:0}
 .lead{max-width:850px;margin:0 auto 28px;line-height:1.7}
 .physical figure,.viewer video{overflow:hidden;border-radius:7px}
@@ -191,7 +192,6 @@ h2:after{content:'';display:block;width:76px;height:3px;background:var(--blue);m
  .film:after{background:linear-gradient(0deg,#090c10ed,transparent 44% 67%,#070a0eac)}
 }
 @media(max-width:660px){
- .resources a{font-size:12px;padding:7px 11px}
  #situations{gap:4px}#situations button{font-size:13px}
  .filmCaption{font-size:clamp(12px,3.55vw,15px);letter-spacing:-.012em}
  .intro{padding:34px 0 16px}
@@ -346,16 +346,12 @@ video:fullscreen{width:100%;height:100%;object-fit:contain!important;object-posi
  .bibTools strong{font-size:14px}
  .bibPanel pre{padding:14px}
  .bibPanel code{font-size:12px;line-height:1.6}
- .resources{width:94%;margin:auto}
  .affiliation span{display:block}
 }
 @media(max-width:395px){
- .resources a{font-size:11px;padding:7px 8px}
  .contributions{gap:1em;font-size:11px}
 }
 
 @media(max-width:354px){
- .resources{display:grid;grid-template-columns:auto auto;justify-content:center}
- .resources a{font-size:12px;text-align:center;padding:7px 13px}
  .affiliation{font-size:13px}
 }
