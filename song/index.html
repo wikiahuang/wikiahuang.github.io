@@ -16,17 +16,19 @@
 <meta name="citation_author" content="Wei Liang">
 <meta name="citation_author_institution" content="School of Computer Science &amp; Technology, Beijing Institute of Technology">
 <meta name="description" content="Can robots navigate around people without interrupting them? Explore four navigation tasks, five visual policies and physical trials on a Unitree Go2.">
-<link rel="canonical" href="https://wikiahuang.github.io/song/"><meta property="og:image" content="https://wikiahuang.github.io/song/media/cover-hd.jpg?v=film22"><meta property="og:title" content="SONG · Visual Social Navigation"><meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://wikiahuang.github.io/song/"><meta property="og:image" content="https://wikiahuang.github.io/song/media/cover-hd.jpg?v=clear28"><meta property="og:title" content="SONG · Visual Social Navigation"><meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="site.css?v=links24">
 <link rel="stylesheet" href="library.css?v=20">
 <script defer src="library.js?v=mv21"></script>
-<script defer src="data.js"></script><script defer src="app.js?v=cite24"></script><script defer src="trials.js?v=bench14"></script><script defer src="fullscreen.js?v=trials23"></script><script defer src="viewer.js?v=trials23"></script><script defer src="field.js?v=trials23"></script>
+<script defer src="data.js"></script><script defer src="app.js?v=cite24"></script><script defer src="trials.js?v=bench14"></script><script defer src="fullscreen.js?v=trials23"></script><script defer src="viewer.js?v=trials23"></script><script defer src="field.js?v=clear28"></script>
 <script defer src="cases.js?v=trials23"></script>
+<link rel="stylesheet" href="scenes.css?v=28">
+<script defer src="scenes.js?v=28"></script>
 </head>
 <body id="top">
 <main>
 <div class="film">
-<video id="reel" muted playsinline loop poster="media/cover-hd.jpg?v=film22" src="media/go2-1080p.mp4?v=film22" aria-label="Nine physical trials of NavDP fine-tuned on SONG"></video>
+<video id="reel" muted playsinline loop poster="media/cover-hd.jpg?v=clear28" src="media/go2-1080p.mp4?v=clear28" aria-label="Nine physical trials of NavDP fine-tuned on SONG"></video>
 <button id="filmToggle" type="button" aria-label="Play film" aria-controls="reel"></button>
 <p class="filmCaption"><strong>NavDP In The Real World</strong> Fine-tuned on social navigation data from SONG</p>
 <div class="filmFooter">
@@ -70,11 +72,11 @@
 <div id="fieldWindow" role="region" aria-label="Real-world navigation comparisons" aria-roledescription="carousel">
 <div class="physical">
 <figure>
-  <video muted playsinline preload="auto" poster="media/takes/15.jpg?v=film22" src="media/takes/15.mp4?v=film22" aria-label="Go2 before fine-tuning"></video>
+  <video muted playsinline preload="auto" poster="media/takes/15.jpg?v=clear28" src="media/takes/15.mp4?v=clear28" aria-label="Go2 before fine-tuning"></video>
   <figcaption>Before Fine-Tuning</figcaption>
 </figure>
 <figure>
-  <video muted playsinline preload="auto" poster="media/takes/19.jpg?v=film22" src="media/takes/19.mp4?v=film22" aria-label="Go2 after fine-tuning"></video>
+  <video muted playsinline preload="auto" poster="media/takes/19.jpg?v=clear28" src="media/takes/19.mp4?v=clear28" aria-label="Go2 after fine-tuning"></video>
   <figcaption>After Fine-Tuning On SONG</figcaption>
 </figure>
 </div>
@@ -121,6 +123,38 @@
     </div>
   </div>
 </div>
+<section id="social-scenes" aria-labelledby="socialScenesTitle">
+  <h3 class="part" id="socialScenesTitle" title="部分社交场景示例">Selected Social Scenes</h3>
+  <p class="sceneIntro">SONG simulates how people walk, gather and pass one another in nine public spaces from <a href="https://huggingface.co/datasets/robbyant/LingBot-Navi" target="_blank" rel="noopener">LingBot-Navi</a>.</p>
+  <div class="sceneGallery">
+    <div class="sceneMain">
+      <div class="sceneScreen">
+        <video id="sceneFilm" muted playsinline preload="none" width="1920" height="1080" poster="media/social/showroom.jpg" aria-label="Car Showroom"></video>
+        <button type="button" class="sceneStart" aria-label="Play scene" aria-controls="sceneFilm" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg></button>
+      </div>
+      <div class="controls">
+        <button type="button" class="scenePlay" aria-label="Play scene" aria-controls="sceneFilm">▶</button>
+        <input type="range" aria-label="Scene playback position" min="0" step="0.01" value="0" max="8">
+        <output>0.0 / 8.0 s</output>
+        <button type="button" class="scenePrev" aria-label="Previous scene">←</button>
+        <button type="button" class="sceneNext" aria-label="Next scene">→</button>
+      </div>
+      <div class="sceneCaption"><strong>Car Showroom</strong><span>01 / 09</span></div>
+      <div class="sceneError" role="status" hidden>Video unavailable. <button type="button">Try again</button></div>
+    </div>
+    <div class="sceneList" role="group" aria-label="Choose a social scene">
+      <button type="button" aria-pressed="true" data-clip="showroom" data-frames="240"><img loading="lazy" width="480" height="270" src="media/social/showroom.jpg" alt=""><span>Car Showroom</span></button>
+      <button type="button" aria-pressed="false" data-clip="promenade" data-frames="240"><img loading="lazy" width="480" height="270" src="media/social/promenade.jpg" alt=""><span>Shopping Promenade</span></button>
+      <button type="button" aria-pressed="false" data-clip="lobby" data-frames="240"><img loading="lazy" width="480" height="270" src="media/social/lobby.jpg" alt=""><span>Hotel Lobby</span></button>
+      <button type="button" aria-pressed="false" data-clip="tickets" data-frames="240"><img loading="lazy" width="480" height="270" src="media/social/tickets.jpg" alt=""><span>Ticket Hall</span></button>
+      <button type="button" aria-pressed="false" data-clip="arcade" data-frames="240"><img loading="lazy" width="480" height="270" src="media/social/arcade.jpg" alt=""><span>Shopping Arcade</span></button>
+      <button type="button" aria-pressed="false" data-clip="reception" data-frames="240"><img loading="lazy" width="480" height="270" src="media/social/reception.jpg" alt=""><span>Reception Hall</span></button>
+      <button type="button" aria-pressed="false" data-clip="concourse" data-frames="240"><img loading="lazy" width="480" height="270" src="media/social/concourse.jpg" alt=""><span>Mall Concourse</span></button>
+      <button type="button" aria-pressed="false" data-clip="leisure" data-frames="210"><img loading="lazy" width="480" height="270" src="media/social/leisure.jpg" alt=""><span>Leisure Floor</span></button>
+      <button type="button" aria-pressed="false" data-clip="exhibition" data-frames="240"><img loading="lazy" width="480" height="270" src="media/social/exhibition.jpg" alt=""><span>Exhibition Hall</span></button>
+    </div>
+  </div>
+</section>
 <h3 class="part">Expert Demonstrations</h3>
 <div id="tasks" role="region" aria-label="Expert Demonstrations">
 <div class="caseTabs" role="group" aria-label="Expert scenario"><button>Conversation</button><button>Encounter</button><button>Bottleneck</button><button>Queue</button><button>Crowd Navigation</button></div>

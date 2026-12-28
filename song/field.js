@@ -109,8 +109,8 @@
       const n=ids[k];
       const path='media/'+(featured[n] ? 'plan-'+featured[n] : 'takes/'+String(n).padStart(2,'0'))+(gate?'-steps':'');
       v.parentElement.classList.remove('finished');
-      v.poster=path+'.jpg?v=film22';
-      const url=path+'.mp4?v=film22';
+      v.poster=path+'.jpg?v=clear28';
+      const url=path+'.mp4?v=clear28';
       if(v.getAttribute('src')!==url){v.src=url;v.load()}
       else if(v.readyState) v.currentTime=0;
     });
