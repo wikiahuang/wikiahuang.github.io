@@ -179,30 +179,27 @@
     auto();
   },{threshold:[0,.35]}).observe(deck);
   });
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const reel = $('#reel'), film = $('#filmToggle');
-  let autoplay = !reduce.matches, inView = false;
-  function updateFilm(){
-    film.setAttribute('aria-label',reel.paused?'Play film':'Pause film');
-  }
-  reel.onplay=reel.onpause=updateFilm;
+  const reel = $('#reel');
+  let inView = false;
   function syncFilm(){
-    if (inView && !document.hidden && !reel.hasAttribute('src')) {
-      const compact = matchMedia('(max-width: 720px)').matches || navigator.connection?.saveData;
-      reel.src = compact ? reel.dataset.compact : reel.dataset.film;
-      if (reduce.matches) reel.preload = 'metadata';
+    if (!inView || document.hidden) {
+      reel.pause();
+      return;
     }
-    if (autoplay && inView && !document.hidden) reel.play().catch(updateFilm);
-    else reel.pause();
+    if (!reel.hasAttribute('src')) {
+      const connection = navigator.connection;
+      const compact = matchMedia('(max-width: 720px)').matches || connection?.saveData ||
+        (connection?.downlink > 0 && connection.downlink < 5);
+      reel.src = compact ? reel.dataset.compact : reel.dataset.film;
+    }
+    // A browser that blocks muted autoplay can still display the poster.
+    reel.play().catch(() => {});
   }
-  film.onclick=()=>{
-    autoplay=reel.paused;
-    syncFilm();
-  };
   new IntersectionObserver(([e])=>{
-    inView=e.intersectionRatio>=.35;
-    if (inView && location.hash) setTimeout(syncFilm,220);
+    inView=e.isIntersecting;
+    if (inView && location.hash && !reel.hasAttribute('src')) setTimeout(syncFilm,220);
     else syncFilm();
-  },{threshold:.35}).observe(reel);
+  }).observe(reel);
   document.addEventListener('visibilitychange',syncFilm);
+  window.addEventListener('pageshow',syncFilm);
 }

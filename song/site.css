@@ -144,8 +144,8 @@ select,.arrows button,#domain button{font-size:13px;padding:6px 8px}
 .film{position:relative;isolation:isolate;height:100svh;max-height:82vw;overflow:hidden;background:#141719;color:white}
 #reel,.film:after{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 30%;z-index:-2}
 .film:after{content:'';z-index:-1;background:linear-gradient(0deg,#090c10e6,transparent 37%),radial-gradient(ellipse 85% 51% at 0 0,#070a0ec4,transparent)}
-#filmToggle{position:absolute;inset:0;width:100%;height:100%;background:transparent}
-#filmToggle:focus-visible,.filmLinks a:focus-visible{outline:3px solid white;outline-offset:-5px}
+#reel{pointer-events:none}
+.filmLinks a:focus-visible{outline:3px solid white;outline-offset:-5px}
 .filmFooter,.filmCaption{pointer-events:none}
 .filmCaption{position:absolute;top:6%;left:5%;width:90%;font-size:clamp(15px,1.24vw,22px);line-height:1.4;font-weight:450;text-shadow:0 1px 6px #0009}
 .filmCaption strong{display:block;font-size:1.48em;font-weight:640;letter-spacing:-.03em;margin-bottom:2px}
