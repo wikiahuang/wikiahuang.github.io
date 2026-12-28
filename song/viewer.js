@@ -1,4 +1,4 @@
-{
+onApproach($('#replays .viewer'),()=>{
   const root=$('#replays'), videos=[...root.querySelectorAll('video')];
   const tabs=[...root.querySelectorAll('#examples button')];
   const play=$('#play'), slider=$('#timeline');
@@ -87,4 +87,4 @@
   document.addEventListener('visibilitychange',auto);
   select(0,false);
   new IntersectionObserver(([e])=>{visible=e.intersectionRatio>=.3;auto()},{threshold:[0,.3]}).observe(root.querySelector('.viewer'));
-}
+});

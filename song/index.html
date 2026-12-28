@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="landing">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SONG — A Scenario-Driven Benchmark For Visual Social Navigation</title>
@@ -17,18 +17,18 @@
 <meta name="citation_author_institution" content="School of Computer Science &amp; Technology, Beijing Institute of Technology">
 <meta name="description" content="Can robots navigate around people without interrupting them? Explore four navigation tasks, five visual policies and physical trials on a Unitree Go2.">
 <link rel="canonical" href="https://wikiahuang.github.io/song/"><meta property="og:image" content="https://wikiahuang.github.io/song/media/cover-hd.jpg?v=clear28"><meta property="og:title" content="SONG · Visual Social Navigation"><meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="site.css?v=links24">
+<link rel="stylesheet" href="site.css?v=fast28">
 <link rel="stylesheet" href="library.css?v=20">
 <script defer src="library.js?v=mv21"></script>
-<script defer src="data.js"></script><script defer src="app.js?v=cite24"></script><script defer src="trials.js?v=bench14"></script><script defer src="fullscreen.js?v=trials23"></script><script defer src="viewer.js?v=trials23"></script><script defer src="field.js?v=clear28"></script>
-<script defer src="cases.js?v=trials23"></script>
+<script defer src="data.js"></script><script defer src="app.js?v=cite24"></script><script defer src="trials.js?v=bench14"></script><script defer src="fullscreen.js?v=fast28"></script><script defer src="viewer.js?v=fast28"></script><script defer src="field.js?v=fast28"></script>
+<script defer src="cases.js?v=fast28"></script>
 <link rel="stylesheet" href="scenes.css?v=28">
 <script defer src="scenes.js?v=28"></script>
 </head>
 <body id="top">
 <main>
 <div class="film">
-<video id="reel" muted playsinline loop poster="media/cover-hd.jpg?v=clear28" src="media/go2-1080p.mp4?v=clear28" aria-label="Nine physical trials of NavDP fine-tuned on SONG"></video>
+<video id="reel" preload="none" muted playsinline loop poster="media/cover-hd.jpg?v=clear28" data-film="media/go2-1080p.mp4?v=clear28" data-compact="media/go2-720p.mp4?v=clear28" aria-label="Nine physical trials of NavDP fine-tuned on SONG"></video>
 <button id="filmToggle" type="button" aria-label="Play film" aria-controls="reel"></button>
 <p class="filmCaption"><strong>NavDP In The Real World</strong> Fine-tuned on social navigation data from SONG</p>
 <div class="filmFooter">
@@ -72,11 +72,11 @@
 <div id="fieldWindow" role="region" aria-label="Real-world navigation comparisons" aria-roledescription="carousel">
 <div class="physical">
 <figure>
-  <video muted playsinline preload="auto" poster="media/takes/15.jpg?v=clear28" src="media/takes/15.mp4?v=clear28" aria-label="Go2 before fine-tuning"></video>
+  <video muted playsinline preload="none" aria-label="Go2 before fine-tuning"></video>
   <figcaption>Before Fine-Tuning</figcaption>
 </figure>
 <figure>
-  <video muted playsinline preload="auto" poster="media/takes/19.jpg?v=clear28" src="media/takes/19.mp4?v=clear28" aria-label="Go2 after fine-tuning"></video>
+  <video muted playsinline preload="none" aria-label="Go2 after fine-tuning"></video>
   <figcaption>After Fine-Tuning On SONG</figcaption>
 </figure>
 </div>
@@ -86,7 +86,7 @@
 <section class="wrap" id="method">
 <h2>The SONG Bench</h2>
 <h3 class="part">Scenes, Avatars And Expert Demonstrations</h3>
-<a href="media/pipeline.jpg?v=crowd20" target="_blank"><img class="pipeline" src="media/pipeline.jpg?v=crowd20" alt="SONG pipeline from 200 Gaussian scenes and 247 avatars through activity generation to demonstrations and evaluation"></a>
+<a href="media/pipeline.jpg?v=crowd20" target="_blank"><img class="pipeline" width="3200" height="1049" loading="lazy" decoding="async" src="media/pipeline-small.webp" alt="SONG pipeline from 200 Gaussian scenes and 247 avatars through activity generation to demonstrations and evaluation"></a>
 <div class="method"><div class="steps">
 <div><h4>Scenes And Avatars</h4><p>We represent 200 indoor scenes and 247 human avatars with 3D Gaussian splatting. LHM++ reconstructs animatable avatars from images. A library of 73 motion clips covers 20 everyday actions, each reusable across avatars.</p></div>
 <div><h4>Pedestrian Activities</h4><p>A vision-language model reads a semantic map and proposes activities, such as browsing an aisle and joining a checkout queue. Path planning and local collision avoidance coordinate the pedestrians.</p></div>
@@ -129,13 +129,13 @@
   <div class="sceneGallery">
     <div class="sceneMain">
       <div class="sceneScreen">
-        <video id="sceneFilm" muted playsinline preload="none" width="1920" height="1080" poster="media/social/showroom.jpg" aria-label="Car Showroom"></video>
+        <video id="sceneFilm" muted playsinline preload="none" width="1920" height="1080" poster="media/social/showroom-seat.jpg" aria-label="Car Showroom"></video>
         <button type="button" class="sceneStart" aria-label="Play scene" aria-controls="sceneFilm" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg></button>
       </div>
       <div class="controls">
         <button type="button" class="scenePlay" aria-label="Play scene" aria-controls="sceneFilm">▶</button>
-        <input type="range" aria-label="Scene playback position" min="0" step="0.01" value="0" max="8">
-        <output>0.0 / 8.0 s</output>
+        <input type="range" aria-label="Scene playback position" min="0" step="0.01" value="0" max="9.2">
+        <output>0.0 / 9.2 s</output>
         <button type="button" class="scenePrev" aria-label="Previous scene">←</button>
         <button type="button" class="sceneNext" aria-label="Next scene">→</button>
       </div>
@@ -143,7 +143,7 @@
       <div class="sceneError" role="status" hidden>Video unavailable. <button type="button">Try again</button></div>
     </div>
     <div class="sceneList" role="group" aria-label="Choose a social scene">
-      <button type="button" aria-pressed="true" data-clip="showroom" data-frames="240"><img loading="lazy" width="480" height="270" src="media/social/showroom.jpg" alt=""><span>Car Showroom</span></button>
+      <button type="button" aria-pressed="true" data-clip="showroom-seat" data-frames="276"><img loading="lazy" width="480" height="270" src="media/social/showroom-seat.jpg" alt=""><span>Car Showroom</span></button>
       <button type="button" aria-pressed="false" data-clip="promenade" data-frames="240"><img loading="lazy" width="480" height="270" src="media/social/promenade.jpg" alt=""><span>Shopping Promenade</span></button>
       <button type="button" aria-pressed="false" data-clip="lobby" data-frames="240"><img loading="lazy" width="480" height="270" src="media/social/lobby.jpg" alt=""><span>Hotel Lobby</span></button>
       <button type="button" aria-pressed="false" data-clip="tickets" data-frames="240"><img loading="lazy" width="480" height="270" src="media/social/tickets.jpg" alt=""><span>Ticket Hall</span></button>
@@ -162,7 +162,7 @@
 <p class="sceneActions" hidden></p>
 <div class="caseWindow">
 <div class="caseTrack">
-<video muted playsinline preload="metadata"></video>
+<video muted playsinline preload="none"></video>
 <canvas width="960" height="720" aria-label="Overhead replay"></canvas>
 </div><div class="caseLabels"><b>Onboard View</b><b>Expert Trajectory</b></div></div>
 <div class="controls"><button class="casePlay" aria-label="Play demonstration replay">▶</button><input type="range" min="0" step=".01" value="0" aria-label="Expert replay position"><output></output><button class="caseAgain" aria-label="Restart demonstration">↺</button></div>
@@ -177,8 +177,8 @@
 <div id="examples" aria-label="Simulation model"><button>NavDP</button><button>SocialNav</button><button>FlowNav</button><button>CityWalker</button><button>NoMaD</button></div>
 <div class="slideNav"><button id="simPrev" aria-label="Previous simulation">←</button><div><strong id="simScene"></strong><span id="simIndex"></span></div><button id="simNext" aria-label="Next simulation">→</button></div>
 <div class="viewer">
-<figure><figcaption><b>Before Fine-Tuning</b><span id="before"></span></figcaption><video muted playsinline preload="metadata" aria-label="Original policy with predicted waypoints"></video></figure>
-<figure><figcaption><b>After Fine-Tuning</b><span id="after"></span></figcaption><video muted playsinline preload="metadata" aria-label="Fine-tuned policy with predicted waypoints"></video></figure>
+<figure><figcaption><b>Before Fine-Tuning</b><span id="before"></span></figcaption><video muted playsinline preload="none" aria-label="Original policy with predicted waypoints"></video></figure>
+<figure><figcaption><b>After Fine-Tuning</b><span id="after"></span></figcaption><video muted playsinline preload="none" aria-label="Fine-tuned policy with predicted waypoints"></video></figure>
 </div>
 <div class="controls"><button id="play" aria-label="Pause">Ⅱ</button><input id="timeline" type="range" aria-label="Playback position" step="0.01" min="0" value="0"><output id="time"></output><button id="restart" aria-label="Restart replay">↺</button></div>
 </section>
@@ -198,7 +198,7 @@
 <div class="slideNav"><button class="casePrev" aria-label="Previous failure">←</button><div aria-live="polite" aria-atomic="true"><strong></strong><span class="caseCount"></span></div><button class="caseNext" aria-label="Next failure">→</button></div>
 <div class="caseWindow">
 <div class="caseTrack">
-<video muted playsinline preload="metadata"></video>
+<video muted playsinline preload="none"></video>
 <canvas width="960" height="720" aria-label="Overhead replay"></canvas>
 </div><div class="caseLabels"><b>Onboard View</b><b>Overhead View</b></div></div>
 <div class="controls"><button class="casePlay" aria-label="Play failure replay">▶</button><input type="range" min="0" step=".01" value="0" aria-label="Failure replay position"><output></output><button class="caseAgain" aria-label="Restart failure">↺</button></div>

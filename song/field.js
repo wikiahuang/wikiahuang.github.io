@@ -1,4 +1,5 @@
 {
+  onApproach($('#fieldWindow'),()=>{
   const videos = [...document.querySelectorAll('.physical video')];
   let [first,master] = videos;
   const comparisons = [
@@ -177,6 +178,8 @@
     visible=e.isIntersecting && e.intersectionRatio>=.35;
     auto();
   },{threshold:[0,.35]}).observe(deck);
+  });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const reel = $('#reel'), film = $('#filmToggle');
   let autoplay = !reduce.matches, inView = false;
   function updateFilm(){
@@ -184,6 +187,11 @@
   }
   reel.onplay=reel.onpause=updateFilm;
   function syncFilm(){
+    if (inView && !document.hidden && !reel.hasAttribute('src')) {
+      const compact = matchMedia('(max-width: 720px)').matches || navigator.connection?.saveData;
+      reel.src = compact ? reel.dataset.compact : reel.dataset.film;
+      if (reduce.matches) reel.preload = 'metadata';
+    }
     if (autoplay && inView && !document.hidden) reel.play().catch(updateFilm);
     else reel.pause();
   }
@@ -193,7 +201,8 @@
   };
   new IntersectionObserver(([e])=>{
     inView=e.intersectionRatio>=.35;
-    syncFilm();
+    if (inView && location.hash) setTimeout(syncFilm,220);
+    else syncFilm();
   },{threshold:.35}).observe(reel);
   document.addEventListener('visibilitychange',syncFilm);
 }

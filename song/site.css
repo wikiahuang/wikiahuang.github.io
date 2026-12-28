@@ -355,3 +355,6 @@ video:fullscreen{width:100%;height:100%;object-fit:contain!important;object-posi
 @media(max-width:354px){
  .affiliation{font-size:13px}
 }
+
+:root.landing{scroll-behavior:auto}
+img.pipeline{height:auto}

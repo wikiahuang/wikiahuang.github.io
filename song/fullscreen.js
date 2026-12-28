@@ -47,3 +47,24 @@ function addFullScreen(host, video, suspend, resume) {
     }
   });
 }
+
+// Do not stream videos from sections crossed during a jump or fast scroll.
+function onApproach(target, init) {
+  let timer, mounted = false;
+  const mount = () => {
+    if (mounted) return;
+    mounted = true;
+    observer.disconnect();
+    target.removeEventListener('focusin',mount);
+    target.removeEventListener('pointerdown',mount,true);
+    init();
+  };
+  const observer = new IntersectionObserver(([e]) => {
+    clearTimeout(timer);
+    if (e.isIntersecting) timer = setTimeout(mount,110);
+  },{rootMargin:'40px 0px'});
+  target.addEventListener('focusin',mount);
+  target.addEventListener('pointerdown',mount,true);
+  observer.observe(target);
+}
+window.addEventListener('load',()=>requestAnimationFrame(()=>document.documentElement.classList.remove('landing')));

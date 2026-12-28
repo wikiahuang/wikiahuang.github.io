@@ -362,5 +362,5 @@ function mountGallery(id, items, folder){
   },{threshold:[0,.3]}).observe(windowEl);
 }
 
-mountGallery('tasks',expertDemos,'experts17');
-mountGallery('failures',failureCases,'cases');
+onApproach($('#tasks .caseWindow'),()=>mountGallery('tasks',expertDemos,'experts17'));
+onApproach($('#failures .caseWindow'),()=>mountGallery('failures',failureCases,'cases'));
