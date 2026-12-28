@@ -9,6 +9,10 @@
   const start = find('.sceneStart');
   const seek = find('input');
   const error = find('.sceneError');
+  const quality = find('.sceneQuality');
+  const connection = navigator.connection;
+  if (matchMedia('(max-width: 720px)').matches || connection?.saveData ||
+      (connection?.downlink > 0 && connection.downlink < 5)) quality.value = '720';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const pad = n => String(n).padStart(2, '0');
   let current = 0, visible = false, resume = !reduced.matches;
@@ -29,7 +33,8 @@
     generation++;
     video.setAttribute('aria-label', item.textContent);
     video.poster = item.querySelector('img').src;
-    video.src = 'media/social/' + item.dataset.clip + '.mp4';
+    const variant = quality.value === '720' ? '-720' : '';
+    video.src = 'media/social/' + item.dataset.clip + variant + '.mp4';
     video.preload = 'metadata';
     loaded = true;
     error.hidden = true;
@@ -72,6 +77,17 @@
     setSource();
     autoPlay();
   }
+
+  quality.onchange = () => {
+    const previousTime = video.currentTime;
+    setSource();
+    const token = generation;
+    video.addEventListener('loadedmetadata', () => {
+      if (token !== generation) return;
+      if (previousTime > 0 && previousTime < video.duration) video.currentTime = previousTime;
+      autoPlay();
+    }, {once: true});
+  };
 
   function toggle() {
     if (video.controls) return;

@@ -45,3 +45,7 @@
  .sceneCaption span{font-size:13px}
  .sceneScreen .sceneStart{width:42px;height:42px}
 }
+
+.sceneCaption strong{margin-right:auto}
+.sceneQuality{font-weight:500;font-family:inherit;font-size:13px;color:var(--blue);padding:3px 5px;border:1px solid var(--line);border-radius:5px;background:white;cursor:pointer}
+@media(max-width:480px){.sceneCaption{gap:6px}.sceneQuality{font-size:12px;padding:3px 1px}.sceneCaption strong{font-size:14px}}
